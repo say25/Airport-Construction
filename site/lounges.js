@@ -6,7 +6,7 @@ window.LoungeView = (function () {
   const FIRST_YEAR = 2013;
   const LAST_YEAR = 2030;
   const POS_ALL = LAST_YEAR + 1;
-  const TODAY_YEAR = 2026;
+  const TODAY_YEAR = Math.min(new Date().getFullYear(), LAST_YEAR);
   const GROUPS = [["card", "Card issuers"], ["airline", "Airlines"], ["other", "Other operators"]];
   const ORDER = ["Amex", "Chase", "Capital One", "United", "American", "Delta", "Alaska", "Southwest", "JetBlue", "Hawaiian"];
 
@@ -26,6 +26,9 @@ window.LoungeView = (function () {
   const tooltip = document.getElementById("lounge-tooltip");
   const panel = document.getElementById("lounge-panel");
   const slider = document.getElementById("lounge-year");
+  slider.value = TODAY_YEAR;
+  slider.setAttribute("aria-valuetext", TODAY_YEAR);
+  document.getElementById("lounge-year-out").textContent = TODAY_YEAR;
   const projection = d3.geoConicEqualArea().parallels([29.5, 45.5]).rotate([98, 0]).center([0, 38]);
   const path = d3.geoPath(projection);
   const radius = d3.scaleSqrt().domain([0, 150000]).range([5, 30]).clamp(true);
