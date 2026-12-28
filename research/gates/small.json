@@ -1,0 +1,303 @@
+[
+ {
+  "iata": "MSO",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://missoulacurrent.com/airport-new-concourse/",
+  "note": "Planned total was eight gates once the East Concourse is fully finished; no source confirms the open count, and one article says seven excluding ground boarding."
+ },
+ {
+  "iata": "BZN",
+  "gates_now": 12,
+  "as_of": "2025",
+  "source": "https://megaproject.com/news/airport/bozeman-yellowstone-international-airport-east-terminal-expansion-project",
+  "note": "Pre-expansion count (expansion described as 12 to 15); an early piece of the East Terminal Expansion has opened but no added gates were confirmed."
+ },
+ {
+  "iata": "DSM",
+  "gates_now": 13,
+  "as_of": "2026",
+  "source": "https://www.weitz.com/?p=9323",
+  "note": "Existing terminal; contractor update says 13 existing gates, older reports say 12. New terminal opens January 2027."
+ },
+ {
+  "iata": "GRR",
+  "gates_now": 22,
+  "as_of": "2023",
+  "source": "https://www.aviationpros.com/airport-business/airport-infrastructure-operations/press-release/53063654/gerald-r-ford-international-airport-ford-international-airport-unveils-newly-expanded-concourse-a",
+  "note": "Sum of Concourse A (14 after 2023 expansion) and Concourse B (8); no source states the total directly."
+ },
+ {
+  "iata": "COS",
+  "gates_now": 12,
+  "as_of": "2026",
+  "source": "https://www.axios.com/local/colorado-springs/2026/09/08/colorado-spring-airports-63million-upgrades",
+  "note": null
+ },
+ {
+  "iata": "FAT",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://www.kvpr.org/business-economy/2025-12-19/great-cities-have-great-airports-fresno-yosemite-international-airport-unveils-new-terminal",
+  "note": "December 2025 expansion added two gates; no source found for the airport-wide total."
+ },
+ {
+  "iata": "PSP",
+  "gates_now": 18,
+  "as_of": "2025",
+  "source": "https://calmatters.org/economy/2025/02/palm-springs-airport-upgrade/",
+  "note": null
+ },
+ {
+  "iata": "SRQ",
+  "gates_now": 18,
+  "as_of": "2025",
+  "source": "https://aviationweek.com/air-transport/airports-networks/sarasota-bradenton-airport-begins-73-million-expansion-project",
+  "note": "13 gates plus the five-gate Concourse A that opened January 2025."
+ },
+ {
+  "iata": "MYR",
+  "gates_now": 18,
+  "as_of": "2025-12",
+  "source": "https://horrycountysc.gov/news/articles/myr-terminal-expansion-lands-under-budget-ahead-of-schedule/",
+  "note": null
+ },
+ {
+  "iata": "PNS",
+  "gates_now": 12,
+  "as_of": "2025",
+  "source": "https://en.wikipedia.org/wiki/Pensacola_International_Airport",
+  "note": "12 gates with 10 loading bridges; one 2024 post says 10. Five-gate addition not yet open."
+ },
+ {
+  "iata": "ECP",
+  "gates_now": 7,
+  "as_of": null,
+  "source": "https://en.wikipedia.org/wiki/Northwest_Florida_Beaches_International_Airport",
+  "note": "Wikipedia figure (gates 1-5 with jet bridges, 6-7 at ramp level), undated; three-gate expansion still under construction."
+ },
+ {
+  "iata": "AVL",
+  "gates_now": 7,
+  "as_of": "2025",
+  "source": "https://www.wfae.org/2025-06-25/asheville-regional-airport-opens-the-doors-to-its-new-136-000-square-foot-terminal",
+  "note": "North Concourse only (opened June 2025); south concourse under construction. Any legacy-terminal gates still in use are not counted."
+ },
+ {
+  "iata": "GSP",
+  "gates_now": 13,
+  "as_of": null,
+  "source": "https://en.wikipedia.org/wiki/Greenville%E2%80%93Spartanburg_International_Airport",
+  "note": "Concourse A 9 plus Concourse B 4."
+ },
+ {
+  "iata": "TYS",
+  "gates_now": 12,
+  "as_of": "2023",
+  "source": "https://news.yahoo.com/knoxvilles-airport-plans-more-flights-091431260.html",
+  "note": null
+ },
+ {
+  "iata": "XNA",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://talkbusiness.net/2026/08/xna-approves-78-million-project-to-add-111000-square-feet-to-terminal/",
+  "note": "No reliable current total found; sources give only the net gain of five from the Western Concourse."
+ },
+ {
+  "iata": "FSD",
+  "gates_now": 7,
+  "as_of": "2025",
+  "source": "https://siouxfalls.business/?p=171661",
+  "note": "Five new gates under construction, first expected summer 2027."
+ },
+ {
+  "iata": "MRY",
+  "gates_now": 5,
+  "as_of": null,
+  "source": "https://www.montereyairport.com/faqs",
+  "note": "Airport planning language refers to the current 5 passenger gates; third-party travel sites say 6. Exact source page not re-read."
+ },
+ {
+  "iata": "RDM",
+  "gates_now": 5,
+  "as_of": "2026",
+  "source": "https://flyrdm.com/terminal-expansion/",
+  "note": "Interim count during construction: airport says gates 6-8 close and all boarding uses gates 1-5. Eight gates before construction; timing of the closure not confirmed."
+ },
+ {
+  "iata": "FAR",
+  "gates_now": 9,
+  "as_of": "2026-02",
+  "source": "https://kfgo.com/2026/02/04/four-more-passenger-gates-opening-at-hector-international-airport-next-week/",
+  "note": null
+ },
+ {
+  "iata": "ASE",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://www.aspenairport.com/fact-sheet/",
+  "note": "No authoritative count found; third-party travel pages conflict (3 versus 7)."
+ },
+ {
+  "iata": "BFM",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://en.wikipedia.org/wiki/Mobile_Regional_Airport",
+  "note": "The BFM terminal has not opened; commercial service is still at Mobile Regional (MOB), which Wikipedia lists with 6 jetway gates."
+ },
+ {
+  "iata": "PVU",
+  "gates_now": 4,
+  "as_of": "2025",
+  "source": "https://www.heraldextra.com/news/local/2025/apr/15/ground-broken-on-3-year-provo-airport-expansion-project/",
+  "note": null
+ },
+ {
+  "iata": "FWA",
+  "gates_now": 9,
+  "as_of": "2026-08",
+  "source": "https://constructionreviewonline.com/fort-wayne-international-airport-completes-140-million-project-gateway-terminal-overhaul/",
+  "note": "Single trade-press source; not confirmed on the airport's own site."
+ },
+ {
+  "iata": "ATW",
+  "gates_now": 10,
+  "as_of": "2025-04",
+  "source": "https://airportimprovement.com/article/appleton-intl-handles-nfl-draft-traffic-during-major-expansion-project/",
+  "note": null
+ },
+ {
+  "iata": "XWA",
+  "gates_now": 4,
+  "as_of": "2019",
+  "source": "https://www.burnsmcd.com/news/williston-basin-international-airport-opens-oct-10",
+  "note": "Four gates, three with jet bridges."
+ },
+ {
+  "iata": "PAE",
+  "gates_now": 2,
+  "as_of": "2026",
+  "source": "https://www.heraldnet.com/news/council-approves-paine-field-plan-with-297m-in-potential-improvements",
+  "note": null
+ },
+ {
+  "iata": "SAV",
+  "gates_now": 15,
+  "as_of": "2026-09",
+  "source": "https://www.wtoc.com/2026/09/02/savannah-airport-terminal-expansion-nears-next-milestone/",
+  "note": "Derived: source says 19 gates once the four-gate expansion is in use, expected early 2027; no opening confirmed."
+ },
+ {
+  "iata": "ILM",
+  "gates_now": 8,
+  "as_of": "2023",
+  "source": "https://en.wikipedia.org/wiki/Wilmington_International_Airport",
+  "note": "Wikipedia figure; four-gate expansion still planned."
+ },
+ {
+  "iata": "GEG",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://en.wikipedia.org/wiki/Spokane_International_Airport",
+  "note": "No stated total. Wikipedia lists A 5, B 8, C 9 (22) but it is unclear whether that reflects the TREX Concourse C changes completed in 2026."
+ },
+ {
+  "iata": "MTJ",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://www.montrosebusinesstimes.com/2023/09/20/montrose-regional-airport-unveils-north-terminal-expansion",
+  "note": "No gate count found."
+ },
+ {
+  "iata": "HSV",
+  "gates_now": 12,
+  "as_of": null,
+  "source": "https://en.wikipedia.org/wiki/Huntsville_International_Airport",
+  "note": null
+ },
+ {
+  "iata": "IDA",
+  "gates_now": 5,
+  "as_of": "2021",
+  "source": "https://www.eastidahonews.com/2020/06/expansion-begins-on-idaho-falls-airport/",
+  "note": "Count after the 2020-21 expansion; three have jet bridges."
+ },
+ {
+  "iata": "CHA",
+  "gates_now": 8,
+  "as_of": "2024",
+  "source": "https://en.wikipedia.org/wiki/Chattanooga_Metropolitan_Airport",
+  "note": "Some airport material describes three new gates in 2024 instead of two, but totals agree on eight."
+ },
+ {
+  "iata": "FCA",
+  "gates_now": 7,
+  "as_of": "2026",
+  "source": "https://www.airport-technology.com/projects/glacier-park-international-airport-terminal-expansion-montana-us/",
+  "note": "Design total (six with jet bridges); completion was reported for summer 2026 but the as-built count was not confirmed."
+ },
+ {
+  "iata": "PUW",
+  "gates_now": 3,
+  "as_of": "2024",
+  "source": "https://www.cantwell.senate.gov/news/press-releases/pullman-moscow-airport-celebrates-opening-of-new-terminal-thanks-in-part-to-cantwell-authored-grant-programs",
+  "note": null
+ },
+ {
+  "iata": "TXK",
+  "gates_now": 2,
+  "as_of": "2024",
+  "source": "https://www.aviationpros.com/airport-business/airport-infrastructure-operations/article/55280393/how-texarkana-regional-airport-used-infrastructure-investment-to-build-a-future-ready-terminal",
+  "note": "Inferred from two jet-bridge gates in the new terminal; no official count found."
+ },
+ {
+  "iata": "LFT",
+  "gates_now": 5,
+  "as_of": "2022",
+  "source": "https://airportimprovement.com/article/new-terminal-lafayette-regional-was-true-community-effort/",
+  "note": null
+ },
+ {
+  "iata": "EUG",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://www.opb.org/article/2026/07/08/eugene-airport-expansion-construction-concourse-project-underway/",
+  "note": "No gate count found for the existing A and B gates."
+ },
+ {
+  "iata": "BTV",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://www.vermontpublic.org/local-news/2026-03-30/new-terminal-burlington-international-airport",
+  "note": "Count is in flux: four new gates opened in 2026 while old first-floor gates 11-15 are being removed. Wikipedia's last figure is 15 gates in 2020."
+ },
+ {
+  "iata": "BIL",
+  "gates_now": 9,
+  "as_of": "2024",
+  "source": "https://ktvq.com/news/local-news/billings-logan-airport-completes-terminal-expansion-will-it-attract-passengers",
+  "note": "Eight with jet bridges."
+ },
+ {
+  "iata": "TVC",
+  "gates_now": 5,
+  "as_of": "2026",
+  "source": "https://www.interlochenpublicradio.org/ipr-news/2026-09-07/more-flight-gates-indoor-outdoor-fireplace-and-cherry-pies-inside-tvcs-190m-expansion",
+  "note": null
+ },
+ {
+  "iata": "RAP",
+  "gates_now": 7,
+  "as_of": "2026",
+  "source": "https://www.constructionowners.com/news/mcgough-selected-to-deliver-rapid-city-regional-airport-terminal-expansion",
+  "note": null
+ },
+ {
+  "iata": "STS",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://sonomacountyairport.org/about-sts",
+  "note": "Sources conflict (4, 6 or 8); the 2022 modernization added four gates but no reliable total was found."
+ }
+]

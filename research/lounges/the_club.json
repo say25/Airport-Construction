@@ -1,0 +1,38 @@
+[
+ {
+  "iata": "JAX",
+  "provider": "The Club",
+  "brand": "The Club",
+  "name": "The Club JAX",
+  "location": null,
+  "sqft": null,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Relocation, more than doubles"
+ },
+ {
+  "iata": "SFO",
+  "provider": "The Club",
+  "brand": "The Club",
+  "name": "The Club SFO (expansion)",
+  "location": "Terminal 1",
+  "sqft": 14912,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Expansion of existing lounge"
+ },
+ {
+  "iata": "SEA",
+  "provider": "The Club",
+  "brand": "The Club",
+  "name": "The Club at SEA (relocation)",
+  "location": "Concourse A, near A9",
+  "sqft": null,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Moves from A12 to A9; 2027-28"
+ }
+]

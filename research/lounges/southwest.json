@@ -1,0 +1,98 @@
+[
+ {
+  "iata": "AUS",
+  "provider": "Southwest",
+  "brand": "Icon Lounge",
+  "name": "Southwest Icon Lounge",
+  "location": "Above new west checkpoint",
+  "sqft": 20000,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Q3 2027"
+ },
+ {
+  "iata": "AUS",
+  "provider": "Southwest",
+  "brand": "Southwest lounge",
+  "name": "Southwest permanent lounge",
+  "location": "New Concourse B",
+  "sqft": null,
+  "open_year": 2031,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Described as likely; 2031-32"
+ },
+ {
+  "iata": "BWI",
+  "provider": "Southwest",
+  "brand": "Icon Lounge",
+  "name": "Southwest Icon Lounge",
+  "location": "Two levels, observation gallery area",
+  "sqft": 33000,
+  "open_year": 2028,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Approximate size"
+ },
+ {
+  "iata": "DEN",
+  "provider": "Southwest",
+  "brand": "Icon Lounge",
+  "name": "Southwest Icon Lounge",
+  "location": "Concourse C center mezzanine",
+  "sqft": 70000,
+  "open_year": 2029,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Approximate size"
+ },
+ {
+  "iata": "HNL",
+  "provider": "Southwest",
+  "brand": "Icon Lounge",
+  "name": "Southwest Icon Lounge",
+  "location": "Old Garden Conference Center",
+  "sqft": 12241,
+  "open_year": 2028,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": null
+ },
+ {
+  "iata": "BNA",
+  "provider": "Southwest",
+  "brand": "Icon Lounge",
+  "name": "Southwest Icon Lounge",
+  "location": "Above Acme Feed & Seed",
+  "sqft": 30000,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Approximate size; Q3 2027"
+ },
+ {
+  "iata": "MCO",
+  "provider": "Southwest",
+  "brand": "Southwest lounge",
+  "name": "Southwest lounge",
+  "location": "Airside 2, Level 3",
+  "sqft": null,
+  "open_year": null,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "In airport planning documents; not officially confirmed by Southwest"
+ },
+ {
+  "iata": "DCA",
+  "provider": "Southwest",
+  "brand": "Southwest lounge",
+  "name": "Southwest lounge",
+  "location": "Old Terminal 1",
+  "sqft": 10000,
+  "open_year": 2032,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Operator described as likely Southwest; around 2032"
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "iata": "DFW",
+  "provider": "Capital One",
+  "brand": "Capital One Lounge",
+  "name": "Capital One Lounge",
+  "location": "Terminal D, near gate D22",
+  "sqft": 10000,
+  "open_year": 2021,
+  "status": "open",
+  "source": "https://onemileatatime.com/guides/capital-one-lounges",
+  "note": "Opened Nov 4, 2021; 10,000 sq ft per OMAAT (one guide says 10,800)"
+ },
+ {
+  "iata": "IAD",
+  "provider": "Capital One",
+  "brand": "Capital One Lounge",
+  "name": "Capital One Lounge",
+  "location": "Main terminal, just past security",
+  "sqft": 8500,
+  "open_year": 2023,
+  "status": "open",
+  "source": "https://onemileatatime.com/guides/capital-one-lounges",
+  "note": "Opened Sept 7, 2023"
+ },
+ {
+  "iata": "DEN",
+  "provider": "Capital One",
+  "brand": "Capital One Lounge",
+  "name": "Capital One Lounge",
+  "location": "Concourse A mezzanine, near gate A34",
+  "sqft": 10800,
+  "open_year": 2023,
+  "status": "open",
+  "source": "https://onemileatatime.com/guides/capital-one-lounges",
+  "note": "Opened Nov 3, 2023"
+ },
+ {
+  "iata": "LAS",
+  "provider": "Capital One",
+  "brand": "Capital One Lounge",
+  "name": "Capital One Lounge",
+  "location": "Terminal 1, Concourse D atrium, 2nd level near gate D50",
+  "sqft": 8200,
+  "open_year": 2025,
+  "status": "open",
+  "source": "https://onemileatatime.com/guides/capital-one-lounges",
+  "note": "Opened Feb 21, 2025"
+ },
+ {
+  "iata": "JFK",
+  "provider": "Capital One",
+  "brand": "Capital One Lounge",
+  "name": "Capital One Lounge",
+  "location": "Terminal 4, Level 3 retail hall",
+  "sqft": 13500,
+  "open_year": 2025,
+  "status": "open",
+  "source": "https://awardwallet.com/blog/capital-one-airport-lounges",
+  "note": "Opened June 19, 2025; 'about 13,500' sq ft per AwardWallet (13,000 in pre-opening coverage)"
+ },
+ {
+  "iata": "DCA",
+  "provider": "Capital One",
+  "brand": "Capital One Landing",
+  "name": "Capital One Landing",
+  "location": "Terminal 2, National Hall near Concourse D",
+  "sqft": null,
+  "open_year": 2024,
+  "status": "open",
+  "source": "https://thepointsguy.com/guide/capital-one-lounge/",
+  "note": "Opened Nov 19, 2024; dining concept; size not stated"
+ },
+ {
+  "iata": "LGA",
+  "provider": "Capital One",
+  "brand": "Capital One Landing",
+  "name": "Capital One Landing",
+  "location": "Terminal B, bridge to gates 11-31",
+  "sqft": 12500,
+  "open_year": 2026,
+  "status": "open",
+  "source": "https://awardwallet.com/blog/capital-one-airport-lounges",
+  "note": "Opened Feb 18, 2026; 'about 12,500' sq ft; dining concept"
+ },
+ {
+  "iata": "CLT",
+  "provider": "Capital One",
+  "brand": "Capital One Lounge",
+  "name": "Capital One Lounge",
+  "location": null,
+  "sqft": 14000,
+  "open_year": 2028,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": null
+ }
+]

@@ -1,0 +1,458 @@
+[
+ {
+  "iata": "ATL",
+  "name": "Concourse D widening",
+  "start_year": 2023,
+  "basis": "Commencement event Dec 14, 2023; utility enabling work began Nov 2023 (design began 2022). https://www.atlantanewsfirst.com/2023/12/14/concourse-d-expansion-project-underway-atlanta-airport/"
+ },
+ {
+  "iata": "ATL",
+  "name": "Concourse E domestic gate addition",
+  "start_year": 2023,
+  "basis": "Contractor page: construction began Dec 2023 with auger cast piles; AJC had said work would start in July. https://newsouthconstruction.com/project/concourse-e-ramp-6"
+ },
+ {
+  "iata": "DFW",
+  "name": "Terminal F",
+  "start_year": 2024,
+  "basis": "Groundbreaking Nov 19, 2024. https://www.axios.com/local/dallas/2024/11/19/dfw-airport-terminal-f-groundbreaking"
+ },
+ {
+  "iata": "DFW",
+  "name": "Terminal C reconstruction",
+  "start_year": 2024,
+  "basis": "Wall-breaking ceremony Aug 29, 2024. https://www.dfwairport.com/dfwnewsroom/dfw-airport-announces-start-of-work-on-9b-capital-plan-with-terminal-c/"
+ },
+ {
+  "iata": "DFW",
+  "name": "DFW Forward capital plan",
+  "start_year": 2024,
+  "basis": "Airport announced start of work on the capital plan with Terminal C, Aug 29, 2024. https://www.dfwairport.com/dfwnewsroom/dfw-airport-announces-start-of-work-on-9b-capital-plan-with-terminal-c/"
+ },
+ {
+  "iata": "DEN",
+  "name": "Great Hall Project (Jeppesen Terminal)",
+  "start_year": 2018,
+  "basis": "Construction kicked off July 2018. https://www.flydenver.com/press-release/den-and-great-hall-partners-kick-off-construction-project-to-renovate-jeppesen-terminal/"
+ },
+ {
+  "iata": "DEN",
+  "name": "Gate Expansion Program",
+  "start_year": 2018,
+  "basis": "Groundbreaking May 29, 2018 (summary's 2020-2022 is when gates opened). https://airportimprovement.com/article/denver-int-l-nearing-end-23-billion-gate-expansion-program/"
+ },
+ {
+  "iata": "ORD",
+  "name": "Concourse D (satellite)",
+  "start_year": 2025,
+  "basis": "Summary: construction began August 2025 (groundbreaking Aug 18, 2025)."
+ },
+ {
+  "iata": "ORD",
+  "name": "Concourse E (satellite)",
+  "start_year": 2026,
+  "basis": "Groundbreaking Nov 2026. https://chicago.suntimes.com/architecture-design/2026/11/17/construction-groundbreaking-ohare-917-million-concourse-e-terminal-2"
+ },
+ {
+  "iata": "ORD",
+  "name": "O'Hare Global Terminal",
+  "start_year": 2029,
+  "basis": "Summary: construction scheduled to begin in 2029."
+ },
+ {
+  "iata": "ORD",
+  "name": "ORDNext / Terminal Area Plan",
+  "start_year": 2025,
+  "basis": "Program-level: first terminal element (Concourse D) broke ground Aug 2025; no separate program start date published. https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2025/august/Concourse-D-Groundbreaking.html"
+ },
+ {
+  "iata": "LAX",
+  "name": "Automated People Mover",
+  "start_year": 2019,
+  "basis": "Summary: construction began in 2019."
+ },
+ {
+  "iata": "LAX",
+  "name": "Midfield Satellite Concourse South",
+  "start_year": 2023,
+  "basis": "Groundbreaking June 28, 2023. https://lawa.org/news-releases/2023/news-release-021"
+ },
+ {
+  "iata": "LAX",
+  "name": "Airfield and Terminal Modernization Project (Concourse 0 and Terminal 9)",
+  "start_year": null,
+  "basis": "No current construction start published; older 2023 projections lapsed and project still listed as upcoming."
+ },
+ {
+  "iata": "JFK",
+  "name": "New Terminal One",
+  "start_year": 2022,
+  "basis": "Groundbreaking Sept 8, 2022. https://www.governor.ny.gov/news/governor-hochul-announces-groundbreaking-95-billion-new-terminal-one-major-step-forward-port"
+ },
+ {
+  "iata": "JFK",
+  "name": "Terminal 6",
+  "start_year": 2023,
+  "basis": "Groundbreaking Feb 23, 2023. https://www.governor.ny.gov/news/governor-hochul-celebrates-final-phase-jfk-transformation-groundbreaking-new-42-billion"
+ },
+ {
+  "iata": "JFK",
+  "name": "JFK redevelopment program",
+  "start_year": null,
+  "basis": "Program-level: no program construction start found (first component, the Terminal 8 expansion, finished Nov 2022; its start date was not found)."
+ },
+ {
+  "iata": "CLT",
+  "name": "Fourth Parallel Runway",
+  "start_year": 2023,
+  "basis": "Summary: broke ground June 2023."
+ },
+ {
+  "iata": "CLT",
+  "name": "Terminal Lobby Expansion",
+  "start_year": 2019,
+  "basis": "Groundbreaking Dec 10, 2019. https://www.axios.com/local/charlotte/2025/09/22/charlotte-airport-terminal-expansion-complete-destination-clt"
+ },
+ {
+  "iata": "CLT",
+  "name": "Concourse A Expansion Phase II",
+  "start_year": 2022,
+  "basis": "Construction began May 10, 2022. https://www.axios.com/local/charlotte/2024/09/12/charlotte-airport-concourse-a-expansion-delta-frontier"
+ },
+ {
+  "iata": "CLT",
+  "name": "CLT Beyond (Concourse C expansion and passenger tunnel)",
+  "start_year": null,
+  "basis": "Proposed in Oct 2026 airline agreement; no start year published."
+ },
+ {
+  "iata": "LAS",
+  "name": "Terminal 1 modernization",
+  "start_year": 2029,
+  "basis": "Summary: construction expected to start around 2029 (planning target, after federal decision aimed for May 2028)."
+ },
+ {
+  "iata": "LAS",
+  "name": "Southern Nevada Supplemental Airport",
+  "start_year": null,
+  "basis": "No official start; federal EIS due 2028. Wikipedia cites construction by 2029 and opening 2037, not confirmed by an official schedule."
+ },
+ {
+  "iata": "MCO",
+  "name": "Terminal C (South Terminal Phase 1)",
+  "start_year": 2017,
+  "basis": "Construction began in 2017. https://constructiondive.com/news/orlando-international-airport-high-tech-low-touch-terminal/620033/"
+ },
+ {
+  "iata": "MCO",
+  "name": "Terminal C Phase 1 Expansion (gate wing)",
+  "start_year": null,
+  "basis": "Start not found; funded March 2023 and under way by May 2024, opened June 30, 2026."
+ },
+ {
+  "iata": "MCO",
+  "name": "Terminal C Phase 2",
+  "start_year": null,
+  "basis": "Early planning; no start year published."
+ },
+ {
+  "iata": "MIA",
+  "name": "Concourse K",
+  "start_year": 2025,
+  "basis": "Summary: ground broken June 2025 (ceremony June 24, 2025)."
+ },
+ {
+  "iata": "MIA",
+  "name": "Concourse D West Extension (D60)",
+  "start_year": 2027,
+  "basis": "Summary: groundbreaking planned for 2027."
+ },
+ {
+  "iata": "MIA",
+  "name": "Central Terminal Redevelopment Phase 1",
+  "start_year": null,
+  "basis": "In design; construction bid expected 2028 per summary, no construction start year published."
+ },
+ {
+  "iata": "MIA",
+  "name": "MIA capital improvement program",
+  "start_year": null,
+  "basis": "Program-level: no program construction start published (first terminal expansion, Concourse K, broke ground June 2025)."
+ },
+ {
+  "iata": "PHX",
+  "name": "Terminal 3 North 2 Concourse",
+  "start_year": 2025,
+  "basis": "Summary: construction began spring 2025."
+ },
+ {
+  "iata": "PHX",
+  "name": "West Terminal",
+  "start_year": 2029,
+  "basis": "Airport schedule lists construction 2029-2033 (Axios, Nov 2026, says 2028). https://www.skyharbor.com/future-west-terminal/"
+ },
+ {
+  "iata": "SEA",
+  "name": "SAMP near-term projects (second terminal, 19 gates)",
+  "start_year": null,
+  "basis": "Package of 31 projects; no start year published (state SEPA review still under way, complete or under construction by 2032)."
+ },
+ {
+  "iata": "SEA",
+  "name": "C Concourse Expansion",
+  "start_year": 2024,
+  "basis": "Major construction began 2024; early work began summer 2022. https://www.portseattle.org/projects/c-concourse-expansion"
+ },
+ {
+  "iata": "SEA",
+  "name": "S Concourse Evolution",
+  "start_year": 2027,
+  "basis": "Major construction scheduled to start in 2027. https://www.portseattle.org/projects/s-concourse-evolution"
+ },
+ {
+  "iata": "SFO",
+  "name": "Harvey Milk Terminal 1",
+  "start_year": 2016,
+  "basis": "Groundbreaking June 29, 2016. https://www.aviationpros.com/airports/press-release/12226916/san-francisco-international-airport-sfo-terminal-1-renovation-breaks-ground-at-sfo"
+ },
+ {
+  "iata": "SFO",
+  "name": "Terminal 3 West Modernization",
+  "start_year": 2024,
+  "basis": "Summary: work began in 2024."
+ },
+ {
+  "iata": "SFO",
+  "name": "Recommended Airport Development Plan (Boarding Area H)",
+  "start_year": null,
+  "basis": "Long-range plan; no start year published."
+ },
+ {
+  "iata": "EWR",
+  "name": "Terminal A",
+  "start_year": 2018,
+  "basis": "Ceremonial groundbreaking Oct 2018. https://www.constructionequipmentguide.com/newark-airport-getting-new-27b-terminal/42285"
+ },
+ {
+  "iata": "EWR",
+  "name": "AirTrain Newark replacement",
+  "start_year": 2025,
+  "basis": "Summary: ground broken October 2025."
+ },
+ {
+  "iata": "EWR",
+  "name": "Terminal A gate expansion",
+  "start_year": 2027,
+  "basis": "Southern expansion construction set to begin in 2027. https://njbiz.com/newark-airport-terminal-a-expansion-110m/"
+ },
+ {
+  "iata": "EWR",
+  "name": "New Terminal B (EWR Vision Plan)",
+  "start_year": null,
+  "basis": "Preliminary design only; no timeline set."
+ },
+ {
+  "iata": "IAH",
+  "name": "IAH Terminal Redevelopment Program (international terminal)",
+  "start_year": 2019,
+  "basis": "New construction began 2019; enabling projects started 2015. https://www.constructionequipmentguide.com/billion-dollar-upgrades-press-on-at-george-bush-intercontinental-airport/57061"
+ },
+ {
+  "iata": "IAH",
+  "name": "Terminal B Transformation (United)",
+  "start_year": 2023,
+  "basis": "Groundbreaking Nov 30, 2023. https://communityimpact.com/houston/lake-houston-humble-kingwood/development/2024/01/25/united-airlines-to-complete-26b-terminal-b-transformation-by-2028"
+ },
+ {
+  "iata": "BOS",
+  "name": "Terminal E Modernization",
+  "start_year": 2019,
+  "basis": "Construction began spring 2019. https://aecom.com/press-releases/boston-logan-international-airports-terminal-e-opens-reimagines-passenger-experience-for-international-travel/"
+ },
+ {
+  "iata": "BOS",
+  "name": "Terminal B to C Connector",
+  "start_year": null,
+  "basis": "Exact start not found; sources place it around 2019-2020, opened Aug 2022."
+ },
+ {
+  "iata": "MSP",
+  "name": "Terminal 1 Concourse G expansion",
+  "start_year": 2024,
+  "basis": "Phase began in earnest in 2024 (preliminary foundation and utility work in 2023). https://metroairports.org/terminal-1-concourse-g-expansion"
+ },
+ {
+  "iata": "MSP",
+  "name": "Terminal 2 north expansion",
+  "start_year": 2024,
+  "basis": "Construction had begun by Aug 2024. https://www.axios.com/local/twin-cities/2024/08/06/msp-airport-terminal-2-renovation-expansion"
+ },
+ {
+  "iata": "MSP",
+  "name": "2040 Long-Term Plan",
+  "start_year": null,
+  "basis": "Long-term plan; no start year published."
+ },
+ {
+  "iata": "FLL",
+  "name": "Terminal 5",
+  "start_year": 2023,
+  "basis": "Summary: 2023 groundbreaking (Oct 9, 2023)."
+ },
+ {
+  "iata": "LGA",
+  "name": "Terminal B",
+  "start_year": 2016,
+  "basis": "Ground broken June 2016. https://constructiondive.com/news/construction-kicks-off-to-replace-third-world-laguardia-airport-terminal/421022"
+ },
+ {
+  "iata": "LGA",
+  "name": "Terminal C (Delta)",
+  "start_year": 2017,
+  "basis": "Ground broken 2017. https://www.constructiondive.com/news/crews-break-ground-on-deltas-4b-laguardia-terminal/449052/"
+ },
+ {
+  "iata": "LGA",
+  "name": "LaGuardia redevelopment program",
+  "start_year": 2016,
+  "basis": "Program construction started with the Terminal B groundbreaking, June 2016. https://constructiondive.com/news/construction-kicks-off-to-replace-third-world-laguardia-airport-terminal/421022"
+ },
+ {
+  "iata": "DTW",
+  "name": "Runway 9R/27L reconstruction",
+  "start_year": null,
+  "basis": "No start year found; grant record and bid notice give no schedule."
+ },
+ {
+  "iata": "DTW",
+  "name": "FY2024-2028 Capital Improvement Plan",
+  "start_year": null,
+  "basis": "Five-year plan of many small projects; no single construction start."
+ },
+ {
+  "iata": "PHL",
+  "name": "Transform PHL capital program",
+  "start_year": null,
+  "basis": "Program of 130+ projects; no single construction start year found."
+ },
+ {
+  "iata": "PHL",
+  "name": "Airport Master Plan Update",
+  "start_year": null,
+  "basis": "Summary: construction is 7 to 15 years out; no start year published."
+ },
+ {
+  "iata": "SLC",
+  "name": "The New SLC redevelopment program",
+  "start_year": 2014,
+  "basis": "Program began in 2014. https://kutv.com/newsletter-daily/salt-lake-city-international-airport-celebrates-completion-of-12-year-construction-project"
+ },
+ {
+  "iata": "SLC",
+  "name": "Phase 4: Concourse B east extension",
+  "start_year": 2023,
+  "basis": "Airport newsletter, fall 2023: Phase 4 now under construction (steel erection began May 2024). https://slcairport.com/assets/pdfDocuments/E-Mail-Alert-Archive/The-New-SLC-Fall-2023.pdf"
+ },
+ {
+  "iata": "SLC",
+  "name": "Concourse C",
+  "start_year": null,
+  "basis": "Under study; no start year published."
+ },
+ {
+  "iata": "BWI",
+  "name": "Concourse A/B Connector and Baggage Handling System",
+  "start_year": 2022,
+  "basis": "Construction kicked off in early 2022 per governor's office (major construction contract approved for late 2022). https://governor.maryland.gov/news/press-releases/governor-moore-celebrates-major-terminal-enhancement-bwi-thurgood-marshall-airport"
+ },
+ {
+  "iata": "DCA",
+  "name": "Project Journey (new concourse and security checkpoints)",
+  "start_year": 2017,
+  "basis": "Construction began 2017. https://constructiondive.com/news/turner-starts-374m-reagan-national-airport-expansion/524776"
+ },
+ {
+  "iata": "DCA",
+  "name": "Terminal 1 replacement concourse",
+  "start_year": 2027,
+  "basis": "FAA outlook: construction fall 2027 through summer 2031, pending environmental approval. https://thepointsguy.com/news/washington-reagan-national-airport-dca-expansion/"
+ },
+ {
+  "iata": "SAN",
+  "name": "New Terminal 1",
+  "start_year": 2021,
+  "basis": "Construction began Nov 1, 2021; groundbreaking ceremony Dec 13, 2021. https://www.kpbs.org/news/local/2021/12/13/san-diego-airport-authority-breaks-ground-on-project-to-replace-terminal-1"
+ },
+ {
+  "iata": "IAD",
+  "name": "Concourse E (Tier 2 East)",
+  "start_year": 2023,
+  "basis": "Work kicked off Nov 2023. https://www.constructiondive.com/news/turner-construction-745m-dulles-airport-concourse-e/876307/"
+ },
+ {
+  "iata": "IAD",
+  "name": "Dulles master plan build-out",
+  "start_year": null,
+  "basis": "Long-range master plan; no start year published."
+ },
+ {
+  "iata": "TPA",
+  "name": "Airside D",
+  "start_year": 2024,
+  "basis": "Groundbreaking Dec 18, 2024. https://www.enr.com/articles/60095-work-starts-on-15b-airside-d-at-tampa-international-airport"
+ },
+ {
+  "iata": "BNA",
+  "name": "Concourse D Extension",
+  "start_year": 2023,
+  "basis": "Scheduled to begin late 2023 per 2022 plan; actual start date not confirmed (under construction by 2024). https://www.passengerterminaltoday.com/news/construction-architecture/new-horizon-expansion-plans-unveiled-for-nashville-international-airport.html"
+ },
+ {
+  "iata": "BNA",
+  "name": "Concourse A Reconstruction",
+  "start_year": 2025,
+  "basis": "Enabling work May 2025; demolition and reconstruction start Nov 2025 per contractor schedule. https://bnacca.henselphelps.com/"
+ },
+ {
+  "iata": "BNA",
+  "name": "New Horizon program",
+  "start_year": 2023,
+  "basis": "Program-level: first project (Concourse D extension) was scheduled to start late 2023; design began 2022; actual start not confirmed. https://www.passengerterminaltoday.com/news/construction-architecture/new-horizon-expansion-plans-unveiled-for-nashville-international-airport.html"
+ },
+ {
+  "iata": "AUS",
+  "name": "Concourse B and tunnel",
+  "start_year": 2027,
+  "basis": "Airport aims to begin significant construction in 2027, after midfield taxiways. https://www.austintexas.gov/AUSJourney"
+ },
+ {
+  "iata": "AUS",
+  "name": "West Gate Expansion",
+  "start_year": 2024,
+  "basis": "Summary: construction began in 2024."
+ },
+ {
+  "iata": "AUS",
+  "name": "Arrivals and Departures Hall",
+  "start_year": null,
+  "basis": "2024 reports projected a 2026 start but no confirmed start was found."
+ },
+ {
+  "iata": "HNL",
+  "name": "Mauka Concourse",
+  "start_year": 2018,
+  "basis": "Groundbreaking May 30, 2018; construction began June 1, 2018. https://www.hawaiinewsnow.com/story/38312692/official-break-ground-on-220m-mauka-concourse"
+ },
+ {
+  "iata": "HNL",
+  "name": "Diamond Head Extension Program",
+  "start_year": 2029,
+  "basis": "Summary: construction to begin in 2029."
+ },
+ {
+  "iata": "MDW",
+  "name": "Runway 13C/31C rehabilitation",
+  "start_year": 2025,
+  "basis": "Summary: broke ground June 2025."
+ }
+]

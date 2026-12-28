@@ -1,0 +1,302 @@
+[
+ {
+  "iata": "MSO",
+  "name": "New passenger terminal, Phase 1 (South Concourse)",
+  "start_year": 2018,
+  "basis": "ENR: 'The project broke ground in 2018' (demolition Jan 2019, vertical late 2019 per Missoula Current) https://enr.com/articles/51164-missoulas-new-airport-will-improve-passenger-service-in-western-montana"
+ },
+ {
+  "iata": "MSO",
+  "name": "New passenger terminal, Phase 2 (East Concourse)",
+  "start_year": 2023,
+  "basis": "Missoula Current Jan 2023: old terminal razed, vertical construction expected summer 2023; $42.3M Martel contract approved in March https://missoulacurrent.com/east-concourse-missoula/"
+ },
+ {
+  "iata": "BZN",
+  "name": "East Terminal Expansion",
+  "start_year": 2025,
+  "basis": "summary: began spring 2025"
+ },
+ {
+  "iata": "DSM",
+  "name": "New terminal",
+  "start_year": 2023,
+  "basis": "Groundbreaking Oct 4, 2023 (foundations spring 2024) https://www.flydsm.com/airport-business/news/groundbreaking-marks-a-milestone-for-dsms-terminal-expansion-project"
+ },
+ {
+  "iata": "GRR",
+  "name": "Concourse A expansion (ELEVATE)",
+  "start_year": 2021,
+  "basis": "Airport Improvement: groundbreaking occurred November 2021 https://airportimprovement.com/article/ford-intl-kicks-off-expansion-program-in-concourse-a/"
+ },
+ {
+  "iata": "GRR",
+  "name": "Terminal Enhancement Project (ticketing and baggage)",
+  "start_year": 2024,
+  "basis": "Groundbreaking April 10, 2024 https://www.grr.org/news/terminal-enhancement-project-groundbreaking"
+ },
+ {
+  "iata": "COS",
+  "name": "Concourse Modernization (ElevateCOS)",
+  "start_year": 2023,
+  "basis": "Phase 1 construction began September 2023 (Gazette) https://www.coloradopolitics.com/2023/09/06/colorado-springs-airport-embarks-on-multi-year-renovation-to-boost-efficiency-accessibility-485a5cf0-4e98-5fc3-9520-bb8e1d7f604f"
+ },
+ {
+  "iata": "FAT",
+  "name": "Terminal expansion (FATforward)",
+  "start_year": 2023,
+  "basis": "Groundbreaking May 19, 2023 https://abc30.com/post/fresno-airport-expansion-project-new-terminal-concourse-wing/13270691/"
+ },
+ {
+  "iata": "PSP",
+  "name": "Master plan terminal expansion",
+  "start_year": null,
+  "basis": "No firm start year: 2025 reports said 2027 or 2028; Dec 2026 revision pushes North Concourse to early 2030s and beyond https://thepalmspringspost.com/airport-expansion-timeline-comes-into-focus-as-officials-weigh-costs-demand/"
+ },
+ {
+  "iata": "SRQ",
+  "name": "Concourse A (ground boarding facility)",
+  "start_year": 2023,
+  "basis": "Groundbreaking late March 2023 https://www.sarasotamagazine.com/travel-and-outdoors/2023/03/srq-breaks-ground-on-new-five-gate-terminal-expansion"
+ },
+ {
+  "iata": "MYR",
+  "name": "Concourse A expansion",
+  "start_year": 2024,
+  "basis": "Groundbreaking release June 5, 2024 https://www.flymyrtlebeach.com/media/news/the-myrtle-beach-international-airport-breaks-ground-on-concourse-a-terminal-expansion-project/"
+ },
+ {
+  "iata": "PNS",
+  "name": "Passenger terminal expansion",
+  "start_year": 2025,
+  "basis": "summary: ground broken October 15, 2025"
+ },
+ {
+  "iata": "ECP",
+  "name": "North Terminal Expansion",
+  "start_year": 2026,
+  "basis": "summary: broke ground January 9, 2026"
+ },
+ {
+  "iata": "AVL",
+  "name": "AVL Forward terminal replacement",
+  "start_year": 2023,
+  "basis": "Groundbreaking August 11, 2023 https://www.wfae.org/2023-08-14/asheville-regional-airport-breaks-ground-on-400-million-expansion-project"
+ },
+ {
+  "iata": "GSP",
+  "name": "Concourse B terminal expansion",
+  "start_year": 2029,
+  "basis": "summary: capital plan calls for the expansion in 2029-30 (planned, not firm)"
+ },
+ {
+  "iata": "TYS",
+  "name": "Six-gate terminal expansion (Flight Plan)",
+  "start_year": 2027,
+  "basis": "summary: construction expected to start in 2027"
+ },
+ {
+  "iata": "XNA",
+  "name": "West Concourse expansion",
+  "start_year": 2026,
+  "basis": "summary + airport project page: construction target September 2026 (actual groundbreaking not confirmed) https://www.flyxna.com/projects/western-concourse"
+ },
+ {
+  "iata": "FSD",
+  "name": "Concourse expansion",
+  "start_year": 2025,
+  "basis": "summary: construction started September 2025"
+ },
+ {
+  "iata": "MRY",
+  "name": "Replacement passenger terminal (Metamorphosis)",
+  "start_year": 2025,
+  "basis": "summary: broke ground June 6, 2025"
+ },
+ {
+  "iata": "RDM",
+  "name": "Terminal expansion",
+  "start_year": 2025,
+  "basis": "summary: ground broken June 2025"
+ },
+ {
+  "iata": "FAR",
+  "name": "Terminal expansion",
+  "start_year": 2024,
+  "basis": "Groundbreaking July 1, 2024 https://www.valleynewslive.com/2024/07/01/gov-burgum-features-groundbreaking-ceremony-hector-airport-expansion/"
+ },
+ {
+  "iata": "ASE",
+  "name": "Runway widening and shift",
+  "start_year": 2027,
+  "basis": "summary: runway closure and work in 2027"
+ },
+ {
+  "iata": "ASE",
+  "name": "New passenger terminal",
+  "start_year": 2027,
+  "basis": "summary: terminal construction scheduled to start April 2027"
+ },
+ {
+  "iata": "BFM",
+  "name": "New Mobile International Airport terminal at Brookley (replaces MOB)",
+  "start_year": 2022,
+  "basis": "Groundbreaking December 9, 2022 https://www.fox10tv.com/2022/12/10/groundbreaking-ceremony-held-mobile-international-airport-terminal-project/"
+ },
+ {
+  "iata": "PVU",
+  "name": "New passenger terminal",
+  "start_year": 2019,
+  "basis": "Groundbreaking November 6, 2019 https://www.deseret.com/utah/2019/11/6/20952069/provo-breaks-ground-for-new-40-million-airport-terminal"
+ },
+ {
+  "iata": "PVU",
+  "name": "Terminal expansion",
+  "start_year": 2025,
+  "basis": "summary: ground broken April 2025"
+ },
+ {
+  "iata": "FWA",
+  "name": "Project Gateway terminal expansion and renovation",
+  "start_year": 2021,
+  "basis": "West Terminal groundbreaking May 13, 2021 (East Terminal phase June 2023) https://fwairport.com/news/fort-wayne-international-airport-breaks-ground-on-project-gateways-47-milli"
+ },
+ {
+  "iata": "ATW",
+  "name": "Concourse expansion, Phase 1",
+  "start_year": 2023,
+  "basis": "Groundbreaking November 29, 2023 https://insightonbusiness.com/appleton-international-airport-launches-66m-expansion/"
+ },
+ {
+  "iata": "XWA",
+  "name": "Williston Basin International Airport (replaced Sloulin Field)",
+  "start_year": 2016,
+  "basis": "Groundbreaking October 10, 2016 https://aero.nd.gov/news/williston-breaks-ground-on-new-airport"
+ },
+ {
+  "iata": "PAE",
+  "name": "Passenger terminal expansion (master plan)",
+  "start_year": null,
+  "basis": "No start year published; private operator decides if and when to build"
+ },
+ {
+  "iata": "SAV",
+  "name": "Terminal concourse expansion",
+  "start_year": 2024,
+  "basis": "WTOC May 2026: construction began in late 2024 with demolition https://www.wtoc.com/2026/05/07/savannahhilton-head-international-airport-terminal-concourse-expansion-nears-completion/"
+ },
+ {
+  "iata": "ILM",
+  "name": "Terminal expansion (new concourse)",
+  "start_year": 2018,
+  "basis": "Multi-phase expansion program started 2018 (first contract); concourse phase itself began 2020 https://www.wilmingtonbiz.com/more_news/2018/07/19/airport_terminal_expansion_project_set_to_move_forward_ahead_of_schedule/17750"
+ },
+ {
+  "iata": "ILM",
+  "name": "Terminal expansion (four additional gates)",
+  "start_year": null,
+  "basis": "No terminal construction start published; only preparatory apron work due fall 2026"
+ },
+ {
+  "iata": "GEG",
+  "name": "TREX Concourse C expansion",
+  "start_year": 2022,
+  "basis": "Groundbreaking October 2022 https://www.spokesman.com/stories/2022/oct/20/spokane-international-airport-breaks-ground-on-fir"
+ },
+ {
+  "iata": "MTJ",
+  "name": "Terminal expansion",
+  "start_year": 2022,
+  "basis": "Passenger Terminal Today, Jan 2022: expansion has begun (county approval Sept 2021; exact groundbreaking date not found) https://www.passengerterminaltoday.com/?p=27887"
+ },
+ {
+  "iata": "HSV",
+  "name": "Concourse renovation",
+  "start_year": 2023,
+  "basis": "Huntsville Business Journal: concourse renovation began April 2023 https://huntsvillebusinessjournal.com/news/2024/02/14/two-new-airport-projects-begin-as-13m-upgrades-continue-as-planned/"
+ },
+ {
+  "iata": "IDA",
+  "name": "Terminal expansion (2020 project)",
+  "start_year": 2020,
+  "basis": "summary: expansion began June 2020"
+ },
+ {
+  "iata": "IDA",
+  "name": "Multi-phase terminal expansion",
+  "start_year": null,
+  "basis": "No start date published for phase one; earlier 2024/2025 start targets lapsed https://www.eastidahonews.com/?p=809315"
+ },
+ {
+  "iata": "CHA",
+  "name": "Terminal expansion",
+  "start_year": 2022,
+  "basis": "Construction kickoff June 21, 2022 https://chattairport.com/news-media/chattanooga-airport-and-elected-officials-kick-off-28-million-terminal-renovation-and-expansion"
+ },
+ {
+  "iata": "FCA",
+  "name": "Terminal expansion",
+  "start_year": 2021,
+  "basis": "Groundbreaking ceremony July 2021; construction began 2021 after pandemic delay https://www.kpax.com/news/local-news/flathead-county/glacier-park-international-airport-holds-groundbreaking-ceremony-for-terminal-expansion"
+ },
+ {
+  "iata": "PUW",
+  "name": "New passenger terminal",
+  "start_year": 2022,
+  "basis": "Groundbreaking August 2022 https://news.wsu.edu/news/2022/08/11/pullman-moscow-regional-airport-breaks-ground-on-new-terminal-project/"
+ },
+ {
+  "iata": "TXK",
+  "name": "New passenger terminal (Jim E. Yates Terminal)",
+  "start_year": 2021,
+  "basis": "Groundbreaking June 12, 2021 https://www.txkmag.com/news/community-culture/texarkana-regional-airport-authority-groundbreaking-ceremony/"
+ },
+ {
+  "iata": "LFT",
+  "name": "New passenger terminal",
+  "start_year": 2018,
+  "basis": "Groundbreaking November 2018 https://clayhiggins.house.gov/2018/11/08/groundbreaking-lft-terminal-officials-say-shorter-lines-come"
+ },
+ {
+  "iata": "EUG",
+  "name": "Concourse A renovation and expansion (Lift Off EUG, Phase 1)",
+  "start_year": 2026,
+  "basis": "summary: construction began July 2026"
+ },
+ {
+  "iata": "EUG",
+  "name": "Concourse C (Lift Off EUG, Phase 2)",
+  "start_year": null,
+  "basis": "No start year published; phase not yet funded"
+ },
+ {
+  "iata": "BTV",
+  "name": "Project NexT north terminal",
+  "start_year": 2024,
+  "basis": "Kickoff March 2024; officials said in Oct 2024 they would break ground within two weeks https://vtdigger.org/2024/10/01/frontier-airlines-to-bring-back-florida-flights-to-burlington-airport/"
+ },
+ {
+  "iata": "BIL",
+  "name": "Terminal expansion (Concourses A and B)",
+  "start_year": 2019,
+  "basis": "Groundbreaking September 23, 2019 https://flybillings.com/1899/Terminal-Expansion-Project"
+ },
+ {
+  "iata": "TVC",
+  "name": "Gates to the Future terminal expansion",
+  "start_year": 2026,
+  "basis": "summary: ground broken April 2026"
+ },
+ {
+  "iata": "RAP",
+  "name": "Terminal expansion",
+  "start_year": null,
+  "basis": "No confirmed construction start; contractor selected Dec 2026 https://www.constructionowners.com/news/mcgough-selected-to-deliver-rapid-city-regional-airport-terminal-expansion"
+ },
+ {
+  "iata": "STS",
+  "name": "Terminal modernization and expansion",
+  "start_year": 2020,
+  "basis": "Airport notice: groundbreaking ceremony November 9, 2020 (one Press Democrat piece says under construction since 2019) https://www.northbaybusinessjournal.com/article/industrynews/sonoma-county-airport-begins-construction-on-terminal-improvement-project/"
+ }
+]

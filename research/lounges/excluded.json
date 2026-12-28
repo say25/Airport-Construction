@@ -1,0 +1,122 @@
+[
+ {
+  "iata": "BUF",
+  "provider": "Common-use",
+  "brand": "Independent lounge",
+  "name": "Independent lounge renovation/expansion",
+  "location": null,
+  "sqft": null,
+  "open_year": null,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Expansion of existing lounge, out for bid; operator not named"
+ },
+ {
+  "iata": "BNA",
+  "provider": "Gameway",
+  "brand": "Gameway",
+  "name": "Gameway video game lounge",
+  "location": null,
+  "sqft": null,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Proposed August 2027; gaming lounge"
+ },
+ {
+  "iata": "JFK",
+  "provider": "Virgin Atlantic",
+  "brand": "Clubhouse",
+  "name": "Virgin Atlantic Clubhouse (refurbishment)",
+  "location": "Terminal 4",
+  "sqft": null,
+  "open_year": 2028,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Refurbishment of existing lounge; by 2028"
+ },
+ {
+  "iata": "ORF",
+  "provider": "Common-use",
+  "brand": "Lounge",
+  "name": "Lounge (terminal remodel)",
+  "location": null,
+  "sqft": null,
+  "open_year": null,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Sourced only to a reader comment; operator not named"
+ },
+ {
+  "iata": "PHX",
+  "provider": "American",
+  "brand": "Admirals Club",
+  "name": "Admirals Clubs (three renovations)",
+  "location": "A and B gates",
+  "sqft": null,
+  "open_year": null,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Renovation of three existing clubs (two A-gate, one B-gate); single entry"
+ },
+ {
+  "iata": "SFO",
+  "provider": "Other",
+  "brand": "Wait N' Rest",
+  "name": "Wait N' Rest / The Lost Gate speakeasy",
+  "location": "Near B6",
+  "sqft": null,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "September 2027; rest pods and bar, not a traditional lounge"
+ },
+ {
+  "iata": "SFO",
+  "provider": "Other",
+  "brand": "Video game lounge",
+  "name": "Video game lounge",
+  "location": "Terminal 3 East",
+  "sqft": null,
+  "open_year": 2028,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Operator not named"
+ },
+ {
+  "iata": "SFO",
+  "provider": "United",
+  "brand": "United Club / Polaris",
+  "name": "United clubs incl. Polaris (renovated or replaced)",
+  "location": null,
+  "sqft": null,
+  "open_year": 2028,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Multiple existing lounges; 2028-29"
+ },
+ {
+  "iata": "IAD",
+  "provider": "Lufthansa",
+  "brand": "Lufthansa lounge",
+  "name": "Lufthansa Group lounge (renovated, reopening)",
+  "location": "Concourse B",
+  "sqft": null,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Reopening of renovated lounge; January 2027"
+ },
+ {
+  "iata": "DCA",
+  "provider": "American",
+  "brand": "Admirals Club",
+  "name": "Admirals Club (reopening)",
+  "location": "Near D36",
+  "sqft": null,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Reopening with about 50% more seats"
+ }
+]

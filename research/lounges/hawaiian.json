@@ -1,0 +1,98 @@
+[
+ {
+  "iata": "HNL",
+  "provider": "Hawaiian",
+  "brand": "Plumeria Lounge",
+  "name": "Plumeria Lounge, Terminal 1, 3rd floor",
+  "location": "Terminal 1, 3rd floor",
+  "sqft": null,
+  "open_year": null,
+  "status": "open",
+  "source": "https://hawaiicalling.com/guide-to-hawaiian-airlines-lounges",
+  "note": "Listed on Alaska's lounge page in 2026; larger replacement lounge planned 2027-28"
+ },
+ {
+  "iata": "HNL",
+  "provider": "Hawaiian",
+  "brand": "Premier Club",
+  "name": "Premier Club, Terminal 1, 2nd floor near Gate A18",
+  "location": "Terminal 1, 2nd floor near Gate A18",
+  "sqft": null,
+  "open_year": null,
+  "status": "open",
+  "source": "https://hawaiicalling.com/guide-to-hawaiian-airlines-lounges",
+  "note": null
+ },
+ {
+  "iata": "OGG",
+  "provider": "Hawaiian",
+  "brand": "Premier Club",
+  "name": "Premier Club, Main terminal, near Gate 17",
+  "location": "Main terminal, near Gate 17",
+  "sqft": null,
+  "open_year": null,
+  "status": "open",
+  "source": "https://hawaiicalling.com/guide-to-hawaiian-airlines-lounges",
+  "note": "Original Kahului club; exact gate per third-party guide"
+ },
+ {
+  "iata": "OGG",
+  "provider": "Hawaiian",
+  "brand": "Premier Club",
+  "name": "Premier Club, Across from Gate 15",
+  "location": "Across from Gate 15",
+  "sqft": 1175,
+  "open_year": 2024,
+  "status": "open",
+  "source": "https://news.alaskaair.com/guest-experience/hawaiian-airlines-opens-second-premier-club-at-maui-s-kahului-airport/",
+  "note": "Second Kahului club, opened Dec 13, 2024"
+ },
+ {
+  "iata": "KOA",
+  "provider": "Hawaiian",
+  "brand": "Premier Club",
+  "name": "Premier Club, Near Gate 10",
+  "location": "Near Gate 10",
+  "sqft": null,
+  "open_year": null,
+  "status": "open",
+  "source": "https://hawaiicalling.com/guide-to-hawaiian-airlines-lounges",
+  "note": null
+ },
+ {
+  "iata": "LIH",
+  "provider": "Hawaiian",
+  "brand": "Premier Club",
+  "name": "Premier Club, Near Gate 5",
+  "location": "Near Gate 5",
+  "sqft": null,
+  "open_year": null,
+  "status": "open",
+  "source": "https://hawaiicalling.com/guide-to-hawaiian-airlines-lounges",
+  "note": null
+ },
+ {
+  "iata": "ITO",
+  "provider": "Hawaiian",
+  "brand": "Premier Club",
+  "name": "Premier Club, Below Gate 6",
+  "location": "Below Gate 6",
+  "sqft": null,
+  "open_year": null,
+  "status": "open",
+  "source": "https://hawaiicalling.com/guide-to-hawaiian-airlines-lounges",
+  "note": null
+ },
+ {
+  "iata": "HNL",
+  "provider": "Hawaiian",
+  "brand": "Premium lounge",
+  "name": "Hawaiian Airlines premium lounge",
+  "location": null,
+  "sqft": 13000,
+  "open_year": 2028,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Approximate size, about 200 seats; first half 2028"
+ }
+]

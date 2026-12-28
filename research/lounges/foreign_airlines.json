@@ -1,0 +1,74 @@
+[
+ {
+  "iata": "JFK",
+  "provider": "Qatar Airways",
+  "brand": "Qatar Airways lounge",
+  "name": "Qatar Airways Lounge",
+  "location": "New Terminal 1",
+  "sqft": 15000,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Early 2027"
+ },
+ {
+  "iata": "JFK",
+  "provider": "Korean Air",
+  "brand": "Korean Air lounge",
+  "name": "Korean Air Lounge",
+  "location": "New Terminal 1",
+  "sqft": 16000,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Early 2027"
+ },
+ {
+  "iata": "JFK",
+  "provider": "Turkish Airlines",
+  "brand": "Turkish Airlines lounge",
+  "name": "Turkish Airlines Lounge",
+  "location": "New Terminal 1",
+  "sqft": null,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Roughly double current space; by March 2027"
+ },
+ {
+  "iata": "JFK",
+  "provider": "Lufthansa",
+  "brand": "Lufthansa lounge",
+  "name": "Lufthansa Group flagship lounge",
+  "location": "Terminal 6",
+  "sqft": 21500,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "About 290 seats; Q2 2027"
+ },
+ {
+  "iata": "JFK",
+  "provider": "Air France",
+  "brand": "Air France lounge",
+  "name": "Air France Lounge",
+  "location": "New Terminal 1",
+  "sqft": 29000,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Two levels"
+ },
+ {
+  "iata": "JFK",
+  "provider": "Air India",
+  "brand": "Maharaja Lounge",
+  "name": "Air India Maharaja Lounge",
+  "location": "Terminal 6",
+  "sqft": null,
+  "open_year": 2028,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": null
+ }
+]

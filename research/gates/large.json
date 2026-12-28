@@ -1,0 +1,219 @@
+[
+ {
+  "iata": "ATL",
+  "gates_now": 198,
+  "as_of": "FY ended 2025-06-30",
+  "source": "https://aerocorner.com/blog/how-many-gates-does-atlanta-airport-have/",
+  "note": "155 domestic + 43 international per City of Atlanta FY2025 report / ATL fact sheet (atl.com/about-atl/atl-factsheet). Count is in flux during Concourse D rebuild; Wikipedia states 237 (likely gate numbers, not gates)."
+ },
+ {
+  "iata": "DFW",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://www.dfwairport.com/business/about/facts/",
+  "note": "Official facts page (updated Sep 2026) says only '160+ gates'; third-party figures range 165-171. No exact current total found."
+ },
+ {
+  "iata": "DEN",
+  "gates_now": 172,
+  "as_of": "2026 (fast facts page with 2025 traffic data)",
+  "source": "https://www.flydenver.com/?page_id=1646",
+  "note": "Official DEN fast facts. Wikipedia says 169 in operation as of early 2025."
+ },
+ {
+  "iata": "ORD",
+  "gates_now": 199,
+  "as_of": "2026-04-01",
+  "source": "https://www.flychicago.com/business/CDA/factsfigures/pages/facility.aspx",
+  "note": null
+ },
+ {
+  "iata": "LAX",
+  "gates_now": 143,
+  "as_of": "2026-11",
+  "source": "https://aerocorner.com/blog/how-many-terminals-does-lax-have/",
+  "note": "Gates in the 8 open terminals; Terminal 5 (17 gates) closed Oct 2025 for rebuild. Wikipedia's 161 includes Terminal 5. TBIT's 48 includes 6 bus gates."
+ },
+ {
+  "iata": "JFK",
+  "gates_now": 124,
+  "as_of": "2026-12",
+  "source": "https://en.wikipedia.org/wiki/John_F._Kennedy_International_Airport",
+  "note": "Sum of Wikipedia per-terminal counts for open terminals: T1 11 + T4 48 + T5 29 + T6 5 (opened Dec 2026) + T8 31; Terminal 7 (12 gates) closed 2026. Same article's overview says 135; PANYNJ 2024 traffic report said 125. Uncertain."
+ },
+ {
+  "iata": "CLT",
+  "gates_now": 124,
+  "as_of": "2026",
+  "source": "https://www.cltairport.com/news/press-releases/item/concourse-a-expansion-phase-ii-to-open-sept-17/",
+  "note": "Total after Concourse A Phase II; matches the project summary in large.json."
+ },
+ {
+  "iata": "LAS",
+  "gates_now": 110,
+  "as_of": "2026",
+  "source": "https://harryreidairport.com/Terminals",
+  "note": null
+ },
+ {
+  "iata": "MCO",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://en.wikipedia.org/wiki/Orlando_International_Airport",
+  "note": "No stated airport-wide total found. Terminal C has 15 gates + 4 opened 2026-06-30; North Terminal airside figures conflict (93 vs 119 by gate-number ranges)."
+ },
+ {
+  "iata": "MIA",
+  "gates_now": 135,
+  "as_of": "2026-02",
+  "source": "https://www.miami-airport.com/library/pdfdoc/Facts at a Glance/Facts-at-a-Glance February 2026.pdf",
+  "note": "Official Facts at a Glance; one third-party source says 131."
+ },
+ {
+  "iata": "PHX",
+  "gates_now": 114,
+  "as_of": "2026",
+  "source": "https://www.skyharbor.com/about-phx/news-media/media-kit/facts-numbers/",
+  "note": "Terminal 3: 20, Terminal 4: 94. Terminal 3 north concourse (+6) under construction, not counted."
+ },
+ {
+  "iata": "SEA",
+  "gates_now": 89,
+  "as_of": "2026 (also stated July 2024)",
+  "source": "https://www.portseattle.org/page/sea-airport-basics",
+  "note": "Port of Seattle figure; Wikipedia per-concourse counts sum higher (99)."
+ },
+ {
+  "iata": "SFO",
+  "gates_now": 121,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/San_Francisco_International_Airport",
+  "note": "Wikipedia total; its per-boarding-area counts sum to 111, and third-party guides say 120. No official SFO figure found."
+ },
+ {
+  "iata": "EWR",
+  "gates_now": 125,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Newark_Liberty_International_Airport",
+  "note": "Terminal A 33, B 24, C 68. One 2026 guide says 121."
+ },
+ {
+  "iata": "IAH",
+  "gates_now": 138,
+  "as_of": "2026-10",
+  "source": "https://en.wikipedia.org/wiki/George_Bush_Intercontinental_Airport",
+  "note": "Derived: Wikipedia's 116 total (A 21, B south 26, C 30, D 16, E 23) plus the 22-gate Terminal B North Concourse opened 2026-10-22. Not a single stated figure."
+ },
+ {
+  "iata": "BOS",
+  "gates_now": 107,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Logan_International_Airport",
+  "note": "Terminal A 21, B 41, C 27, E 18. A March 2026 Logan fact sheet (signatureboston) says 101."
+ },
+ {
+  "iata": "MSP",
+  "gates_now": 113,
+  "as_of": "2026",
+  "source": "https://www.mspairport.com/node/841",
+  "note": "Official MSP page: Terminal 1 99, Terminal 2 14. Wikipedia says 131; MAC draft 2040 plan cited 118. Terminal 2 north expansion (+2) not yet complete."
+ },
+ {
+  "iata": "FLL",
+  "gates_now": 66,
+  "as_of": "2026-06",
+  "source": "https://www.broward.org/Airport/Business/about/Documents/FLL_factsheet_ada_06112026.pdf",
+  "note": null
+ },
+ {
+  "iata": "LGA",
+  "gates_now": 72,
+  "as_of": "2026",
+  "source": "https://www.nerdwallet.com/travel/learn/laguardia-airport-guide",
+  "note": "Consensus third-party figure (Terminal B 35, Terminal C 37, remainder Terminal A); no single Port Authority total found."
+ },
+ {
+  "iata": "DTW",
+  "gates_now": 129,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Detroit_Metropolitan_Airport",
+  "note": "Wikipedia lead: 129 in-service gates; its facilities section says 151 total (McNamara 122, Evans 29). Uncertain which reflects gates in use."
+ },
+ {
+  "iata": "PHL",
+  "gates_now": 125,
+  "as_of": "2026",
+  "source": "https://phl.org/about/news/fast-facts",
+  "note": "Official PHL fast facts."
+ },
+ {
+  "iata": "SLC",
+  "gates_now": 94,
+  "as_of": "2026-10-27",
+  "source": "https://www.aviationpros.com/airport-business/airport-infrastructure-operations/news/55414988/salt-lake-city-international-airport-completes-51-billion-redevelopment",
+  "note": "Final 7 Concourse B-east gates opened 2026-10-27; matches large.json. Excludes 4 hardstands."
+ },
+ {
+  "iata": "BWI",
+  "gates_now": 75,
+  "as_of": "2026",
+  "source": "https://www.bwiairport.com/flying-with-us/about-bwi/facts-figures",
+  "note": "Official: 73 jet gates + 2 commuter gates. One third-party guide says 78."
+ },
+ {
+  "iata": "DCA",
+  "gates_now": 58,
+  "as_of": "2026",
+  "source": "https://www.flyreagan.com/airport-overview",
+  "note": "Terminal 1: 9, Terminal 2: 49."
+ },
+ {
+  "iata": "SAN",
+  "gates_now": 52,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/San_Diego_International_Airport",
+  "note": "Terminal 1: 21 in use (19 at Sept 2025 opening plus spring 2026 additions; 9 more by 2028); Terminal 2: 31."
+ },
+ {
+  "iata": "IAD",
+  "gates_now": 137,
+  "as_of": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Dulles_International_Airport",
+  "note": "Jet-bridge gates incl. the 14-gate Concourse E opened 2026-11-10 (Z 4, A 47, B 28, C 22, D 22, E 14). Wikipedia's headline 153 adds 16 hardstands. Unclear whether any Concourse A outdoor regional positions were retired when E opened."
+ },
+ {
+  "iata": "TPA",
+  "gates_now": 59,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Tampa_International_Airport",
+  "note": "Airsides A 16, C 16, E 13, F 14; E and F counts match the official TPA facts sheet. Airside D not open until 2029."
+ },
+ {
+  "iata": "BNA",
+  "gates_now": 53,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Nashville_International_Airport",
+  "note": "Operational gates with Concourse A closed for rebuild (B 10, C 26, D 11, T 6). Some sources quote 54-55."
+ },
+ {
+  "iata": "AUS",
+  "gates_now": 34,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Austin%E2%80%93Bergstrom_International_Airport",
+  "note": "Barbara Jordan Terminal only; the 3-gate South Terminal closed 2026-03-31."
+ },
+ {
+  "iata": "HNL",
+  "gates_now": 60,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Daniel_K._Inouye_International_Airport",
+  "note": "54 jet-bridge gates (Terminal 1: 25, Terminal 2: 29) + 6 hardstands; large.json summary cites 54."
+ },
+ {
+  "iata": "MDW",
+  "gates_now": 43,
+  "as_of": "2025-01",
+  "source": "https://www.flychicago.com/business/CDA/factsfigures/pages/facility.aspx",
+  "note": "Concourse A 17, B 23, C 3."
+ }
+]

@@ -1,0 +1,989 @@
+[
+ {
+  "iata": "MSO",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "New passenger terminal, Phase 1 (South Concourse)",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2022,
+    "cost_usd_m": 67,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "Replacement terminal with four gates opened in June 2022 at a reported cost of about $67 million.",
+    "source": "https://www.aviationpros.com/airport-business/airport-infrastructure-operations/news/21270475/first-passengers-welcomed-at-brand-new-67-million-missoula-airport-terminal"
+   },
+   {
+    "name": "New passenger terminal, Phase 2 (East Concourse)",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2025,
+    "cost_usd_m": 42,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "East Concourse with additional jet bridges, ground-boarding gates, baggage claim, and rental cars opened in May 2025; the $42 million figure is the pre-construction estimate, and sources disagree on the gate count.",
+    "source": "https://www.mtpr.org/montana-news/2025-05-16/missoula-airport-opens-new-concourse-as-air-travel-grows-statewide"
+   }
+  ]
+ },
+ {
+  "iata": "BZN",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": "No design capacity found for the current expansion. A 2009-era expansion was designed for 1.5 million passengers a year, a historical figure not recorded as current capacity.",
+  "capacity_source": "https://bozemanairport.com/article-66",
+  "projects": [
+   {
+    "name": "East Terminal Expansion",
+    "type": "terminal",
+    "status": "construction",
+    "open_year": null,
+    "cost_usd_m": 180,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "Expansion from about 300,000 to almost 500,000 square feet that began in spring 2025; the airport CEO put the cost at about $180 million. Reports differ on whether it adds four or five gates and on the finish date.",
+    "source": "https://www.ktvh.com/news/bozeman-airport-sees-record-passenger-surge-prompts-terminal-expansion"
+   }
+  ]
+ },
+ {
+  "iata": "DSM",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "New terminal",
+    "type": "terminal",
+    "status": "construction",
+    "open_year": 2027,
+    "cost_usd_m": 557,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 6,
+    "summary": "Replacement terminal expected to open in January 2027 with six new gates, growing to 11 new gates by 2030 as later phases open. The Business Record reported the project cost as $557 million in January 2026; other outlets cite roughly $600 million.",
+    "source": "https://www.businessrecord.com/airport-ceo-new-terminal-to-open-in-january-2027/"
+   }
+  ]
+ },
+ {
+  "iata": "GRR",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Concourse A expansion (ELEVATE)",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2023,
+    "cost_usd_m": 110,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 8,
+    "summary": "Phase 1 of the widened and lengthened Concourse A opened in June 2023, adding eight gates as part of a $110 million project.",
+    "source": "https://www.aviationpros.com/airport-business/airport-infrastructure-operations/press-release/53063654/gerald-r-ford-international-airport-ford-international-airport-unveils-newly-expanded-concourse-a"
+   },
+   {
+    "name": "Terminal Enhancement Project (ticketing and baggage)",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2026,
+    "cost_usd_m": 135,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "Rebuilt ticketing hall, expanded passenger processing, and a new checked baggage handling system opened in August 2026.",
+    "source": "https://www.grr.org/news/ford-international-airport-celebrates-the-opening-of-the-terminal-enhancement-project"
+   }
+  ]
+ },
+ {
+  "iata": "COS",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Concourse Modernization (ElevateCOS)",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2026,
+    "cost_usd_m": 63,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 0,
+    "summary": "Gate-by-gate remodel of the 12-gate concourse that adds no gates. Axios reported a $63 million makeover in September 2026, up from the $36 million cited earlier; a formal completion announcement was not found.",
+    "source": "https://www.axios.com/local/colorado-springs/2026/09/08/colorado-spring-airports-63million-upgrades"
+   }
+  ]
+ },
+ {
+  "iata": "FAT",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Terminal expansion (FATforward)",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2025,
+    "cost_usd_m": 150,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "New upper-level concourse with domestic and international gates and an expanded checkpoint opened on December 17, 2025, at a reported $150 million.",
+    "source": "https://costa.house.gov/media/in-the-news/fats-150m-fresnos-largest-public-works-investment-generation-opens"
+   }
+  ]
+ },
+ {
+  "iata": "PSP",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": "No design capacity in MAP found. The master plan forecasts demand of 4 million passengers in 2027 and 6.43 million in 2042; the airport handled a record 3.3 million in 2025.",
+  "capacity_source": "https://thepalmspringspost.com/airport-expansion-timeline-comes-into-focus-as-officials-weigh-costs-demand/",
+  "projects": [
+   {
+    "name": "Master plan terminal expansion",
+    "type": "terminal",
+    "status": "planned",
+    "open_year": null,
+    "cost_usd_m": 2200,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 14,
+    "summary": "City-approved four-phase plan estimated at $2.2 billion that would raise the gate count from 18 to 32; phase one is a new North Concourse. Environmental review is pending and the timeline was revised in December 2026.",
+    "source": "https://calmatters.org/economy/2025/02/palm-springs-airport-upgrade/"
+   }
+  ]
+ },
+ {
+  "iata": "SRQ",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Concourse A (ground boarding facility)",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2025,
+    "cost_usd_m": 72,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 5,
+    "summary": "Five ground-level gates opened January 15, 2025, the first new gates at SRQ in 35 years. Reported costs range from $72 million to $120 million depending on the source.",
+    "source": "https://www.sarasotamagazine.com/news-and-profiles/2025/01/sarasota-bradenton-international-airport-new-concourse"
+   }
+  ]
+ },
+ {
+  "iata": "MYR",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Concourse A expansion",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2025,
+    "cost_usd_m": 93.5,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 6,
+    "summary": "Six new gates opened December 1, 2025, taking the airport from 12 to 18 gates; the work finished ahead of schedule and under budget.",
+    "source": "https://horrycountysc.gov/news/articles/myr-terminal-expansion-lands-under-budget-ahead-of-schedule/"
+   }
+  ]
+ },
+ {
+  "iata": "PNS",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Passenger terminal expansion",
+    "type": "terminal",
+    "status": "construction",
+    "open_year": 2029,
+    "cost_usd_m": null,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 5,
+    "summary": "Five-gate concourse addition and expanded security checkpoint; ground was broken October 15, 2025, with completion expected by 2029. Published cost figures conflict ($70 million to $387 million depending on scope), so none is recorded.",
+    "source": "https://www.fox10tv.com/2025/10/15/pensacola-international-airport-breaks-ground-terminal-expansion-project/"
+   }
+  ]
+ },
+ {
+  "iata": "ECP",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "North Terminal Expansion",
+    "type": "terminal",
+    "status": "construction",
+    "open_year": null,
+    "cost_usd_m": 80,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 3,
+    "summary": "An 80,000-square-foot expansion adding three gates broke ground January 9, 2026, as the first of three phases; the $80 million figure comes from trade press.",
+    "source": "https://www.iflybeaches.com/documents/northwest-florida-beaches-international-airport-breaks-ground-on-new-80-000-square-foot-north-terminal-expansion"
+   }
+  ]
+ },
+ {
+  "iata": "AVL",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "AVL Forward terminal replacement",
+    "type": "terminal",
+    "status": "construction",
+    "open_year": null,
+    "cost_usd_m": 400,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "A $400 million program replacing the terminal with a 12-gate, two-concourse building. The North Concourse opened June 25, 2025, and the south concourse topped out in October 2026.",
+    "source": "https://www.wfae.org/2025-06-25/asheville-regional-airport-opens-the-doors-to-its-new-136-000-square-foot-terminal"
+   }
+  ]
+ },
+ {
+  "iata": "GSP",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Concourse B terminal expansion",
+    "type": "terminal",
+    "status": "planned",
+    "open_year": null,
+    "cost_usd_m": 250,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "Capital plan calls for a $250 million terminal expansion in 2029-30 that could add six to eight gates to Concourse B, following the new Garage C and roadway work.",
+    "source": "https://www.southcarolinapublicradio.org/sc-news/2024-02-28/gsp-breaks-ground-on-new-97m-garage-rental-car-facility"
+   }
+  ]
+ },
+ {
+  "iata": "TYS",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Six-gate terminal expansion (Flight Plan)",
+    "type": "terminal",
+    "status": "planned",
+    "open_year": null,
+    "cost_usd_m": null,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 6,
+    "summary": "Announced in 2023 to take the terminal from 12 to 18 gates; construction is expected to start in 2027 after a new parking garage, with completion reported as 2028 or 2029.",
+    "source": "https://news.yahoo.com/knoxvilles-airport-plans-more-flights-091431260.html"
+   }
+  ]
+ },
+ {
+  "iata": "XNA",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "West Concourse expansion",
+    "type": "terminal",
+    "status": "planned",
+    "open_year": null,
+    "cost_usd_m": 78.78,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 5,
+    "summary": "Board approved a $78.78 million bid in August 2026 for a 111,000-square-foot, seven-gate concourse; two existing gates are removed, for a net gain of five. Construction was due to start in fall 2026.",
+    "source": "https://talkbusiness.net/2026/08/xna-approves-78-million-project-to-add-111000-square-feet-to-terminal/"
+   }
+  ]
+ },
+ {
+  "iata": "FSD",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Concourse expansion",
+    "type": "terminal",
+    "status": "construction",
+    "open_year": 2027,
+    "cost_usd_m": null,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 5,
+    "summary": "About 70,000 square feet of new concourse with five gates; construction started in September 2025 and the first new gates are expected in summer 2027. Cost estimates have shifted, so none is recorded.",
+    "source": "https://www.weitz.com/projects/sioux-falls-regional-airport-concourse-expansion/"
+   }
+  ]
+ },
+ {
+  "iata": "MRY",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Replacement passenger terminal (Metamorphosis)",
+    "type": "terminal",
+    "status": "construction",
+    "open_year": 2027,
+    "cost_usd_m": 100,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "A 62,754-square-foot, five-gate replacement terminal on a new site broke ground June 6, 2025, and is targeted to open in 2027; the cost is an estimate of about $100 million.",
+    "source": "https://www.aviationpros.com/airport-business/airport-infrastructure-operations/press-release/55295652/monterey-regional-airport-breaks-ground-on-new-passenger-terminal"
+   }
+  ]
+ },
+ {
+  "iata": "RDM",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Terminal expansion",
+    "type": "terminal",
+    "status": "construction",
+    "open_year": 2027,
+    "cost_usd_m": 180,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "More than 80,000 square feet of new space with a second-level concourse and seven jet bridges; ground was broken in June 2025 and the airport lists November 2027 completion.",
+    "source": "https://flyrdm.com/terminal-expansion/"
+   }
+  ]
+ },
+ {
+  "iata": "FAR",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Terminal expansion",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2026,
+    "cost_usd_m": null,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 4,
+    "summary": "Four new gates opened in February 2026, taking the terminal from five to nine gates; the skyway and renovation of the existing terminal continue into 2027. Reported costs range from $125 million to nearly $200 million depending on scope.",
+    "source": "https://kfgo.com/2026/02/04/four-more-passenger-gates-opening-at-hector-international-airport-next-week/"
+   }
+  ]
+ },
+ {
+  "iata": "ASE",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Runway widening and shift",
+    "type": "runway",
+    "status": "planned",
+    "open_year": 2027,
+    "cost_usd_m": null,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "The runway will be widened from 100 to 150 feet and its centerline moved about 80 feet west during a roughly seven-month closure in 2027. It is part of a modernization program the airport estimates at $575 million in total.",
+    "source": "https://www.aspenairport.com/fact-sheet/"
+   },
+   {
+    "name": "New passenger terminal",
+    "type": "terminal",
+    "status": "planned",
+    "open_year": 2029,
+    "cost_usd_m": null,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "Terminal construction is scheduled to start in April 2027 with completion anticipated in 2029, after which the existing terminal is removed.",
+    "source": "https://www.aspenairport.com/fact-sheet/"
+   }
+  ]
+ },
+ {
+  "iata": "BFM",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "New Mobile International Airport terminal at Brookley (replaces MOB)",
+    "type": "new_airport",
+    "status": "construction",
+    "open_year": 2027,
+    "cost_usd_m": 362,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 5,
+    "summary": "A new five-gate terminal, expandable to 12 gates, at the downtown Brookley site will take over commercial service from Mobile Regional Airport (MOB). The opening slipped from fall 2026 to early 2027.",
+    "source": "https://www.fox10tv.com/2026/05/21/roadshow-visit-highlights-progress-new-mobile-airport-terminal-officials-hold-off-firm-opening-date/"
+   }
+  ]
+ },
+ {
+  "iata": "PVU",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "New passenger terminal",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2022,
+    "cost_usd_m": 40,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "A four-gate, 75,000-square-foot terminal opened in 2022 at a cost of about $40 million.",
+    "source": "https://www.ksl.com/article/50575263/new-provo-airport-discussing-expansion-after-year-of-rapid-growth"
+   },
+   {
+    "name": "Terminal expansion",
+    "type": "terminal",
+    "status": "construction",
+    "open_year": 2028,
+    "cost_usd_m": 78,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 6,
+    "summary": "Ground was broken in April 2025 on an expansion from four to 10 gates, due by the end of 2028; the funding package totals about $78 million.",
+    "source": "https://www.heraldextra.com/news/local/2025/apr/15/ground-broken-on-3-year-provo-airport-expansion-project/"
+   }
+  ]
+ },
+ {
+  "iata": "FWA",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Project Gateway terminal expansion and renovation",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2026,
+    "cost_usd_m": 140,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "A roughly $140 million, multi-year West and East Terminal expansion and renovation was completed in August 2026; the West phase added two gates.",
+    "source": "https://fwairport.com/news/fort-wayne-international-airport-celebrates-completion-of-project-gateway-terminal-expansion-and-renovation"
+   }
+  ]
+ },
+ {
+  "iata": "ATW",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Concourse expansion, Phase 1",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2025,
+    "cost_usd_m": 66,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 4,
+    "summary": "A 47,000-square-foot addition that takes the airport from six to 10 gates opened in April 2025 ahead of the NFL Draft.",
+    "source": "https://airportimprovement.com/article/appleton-intl-handles-nfl-draft-traffic-during-major-expansion-project/"
+   }
+  ]
+ },
+ {
+  "iata": "XWA",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Williston Basin International Airport (replaced Sloulin Field)",
+    "type": "new_airport",
+    "status": "completed",
+    "open_year": 2019,
+    "cost_usd_m": 273,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "An entirely new airport opened October 10, 2019, replacing Sloulin Field, which no longer met FAA design standards. Reported costs range from $240 million to $275 million.",
+    "source": "https://rebusinessonline.com/cardon-global-opens-273m-williston-basin-international-airport-in-north-dakota/"
+   }
+  ]
+ },
+ {
+  "iata": "PAE",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": "No design capacity found. The master plan forecasts 1.5 million passengers by 2030, which is a demand forecast.",
+  "capacity_source": "https://www.heraldnet.com/news/council-approves-paine-field-plan-with-297m-in-potential-improvements",
+  "projects": [
+   {
+    "name": "Passenger terminal expansion (master plan)",
+    "type": "terminal",
+    "status": "planned",
+    "open_year": null,
+    "cost_usd_m": null,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "The county-approved master plan reserves space for seven contact gates, up from the two-gate terminal that opened in 2019; the private operator decides if and when to build.",
+    "source": "https://www.heraldnet.com/news/council-approves-paine-field-plan-with-297m-in-potential-improvements"
+   }
+  ]
+ },
+ {
+  "iata": "SAV",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Terminal concourse expansion",
+    "type": "terminal",
+    "status": "construction",
+    "open_year": 2026,
+    "cost_usd_m": 26,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 4,
+    "summary": "Four new gates with a shared hold room, restrooms, and concessions, costing about $26 million. It was reported as nearing completion in September 2026; an opening was not confirmed.",
+    "source": "https://www.wtoc.com/2026/09/02/savannah-airport-terminal-expansion-nears-next-milestone/"
+   }
+  ]
+ },
+ {
+  "iata": "ILM",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": "The planned expansion is described as providing space for 1.9 million annual enplanements (boardings only), so it is not recorded as MAP.",
+  "capacity_source": "https://wilmingtonbiz.com/hospitality/2026/03/10/ilm_plans_for_future_growth_with_243m_in_capital_projects/27300",
+  "projects": [
+   {
+    "name": "Terminal expansion (new concourse)",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2022,
+    "cost_usd_m": 69,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 3,
+    "summary": "The expanded concourse opened February 8, 2022, adding three gates; cost figures vary by source, with about $69 million the most common.",
+    "source": "https://www.wilmingtonbiz.com/more_news/2022/02/07/ilms_terminal_expansion_increases_airports_space_by_75/22849"
+   },
+   {
+    "name": "Terminal expansion (four additional gates)",
+    "type": "terminal",
+    "status": "planned",
+    "open_year": null,
+    "cost_usd_m": null,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 4,
+    "summary": "A March 2026 capital plan calls for a 25,000-square-foot expansion adding four gates; apron work to prepare for it was due to start in fall 2026.",
+    "source": "https://wilmingtonbiz.com/hospitality/2026/03/10/ilm_plans_for_future_growth_with_243m_in_capital_projects/27300"
+   }
+  ]
+ },
+ {
+  "iata": "GEG",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "TREX Concourse C expansion",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2026,
+    "cost_usd_m": 150,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 3,
+    "summary": "A roughly 140,000-square-foot addition and renovation valued at $150 million. The west side opened in May 2024 with three new gates, and the airport announced the full Concourse C project complete in May 2026.",
+    "source": "https://business.cdachamber.com/cda-news/Details/spokane-international-airport-completes-concourse-c-expansion-project-334667"
+   }
+  ]
+ },
+ {
+  "iata": "MTJ",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Terminal expansion",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2023,
+    "cost_usd_m": null,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "The expansion doubled the terminal to 75,000 square feet with a new concourse level and indoor baggage claim, unveiled in September 2023. Reported costs range from $33 million to $40 million.",
+    "source": "https://www.montrosebusinesstimes.com/2023/09/20/montrose-regional-airport-unveils-north-terminal-expansion"
+   }
+  ]
+ },
+ {
+  "iata": "HSV",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Concourse renovation",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2025,
+    "cost_usd_m": 14,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "A $14 million renovation of the concourse with new elevators, escalators, and a concourse connector was completed in October 2025; no gates were added.",
+    "source": "https://huntsvillebusinessjournal.com/news/2025/10/14/robins-morton-completes-14m-concourse-renovation-at-huntsville-international-airport/"
+   }
+  ]
+ },
+ {
+  "iata": "IDA",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Terminal expansion (2020 project)",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": null,
+    "cost_usd_m": 12,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 2,
+    "summary": "A $12 million, 38,000-square-foot expansion that began in June 2020 added two gates for five in total, plus a new jet bridge.",
+    "source": "https://www.eastidahonews.com/2020/06/expansion-begins-on-idaho-falls-airport/"
+   },
+   {
+    "name": "Multi-phase terminal expansion",
+    "type": "terminal",
+    "status": "planned",
+    "open_year": null,
+    "cost_usd_m": 60,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "A 2026 report says a $12 million federal award funds the first phase of a terminal expansion whose overall cost is estimated at $60 million.",
+    "source": "https://www.eastidahonews.com/?p=809315"
+   }
+  ]
+ },
+ {
+  "iata": "CHA",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Terminal expansion",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2024,
+    "cost_usd_m": 28,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 2,
+    "summary": "A $28 million project that added 26,000 square feet and two gates and renovated 36,000 square feet opened in March 2024.",
+    "source": "https://chattairport.com/news-media/chattanooga-airport-unveils-28million-expansion"
+   }
+  ]
+ },
+ {
+  "iata": "FCA",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Terminal expansion",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2026,
+    "cost_usd_m": 160,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "A three-phase expansion to about 210,000 square feet with six new passenger boarding bridges; phase one opened in March 2024 and trade press reported completion in summer 2026 at $160 million.",
+    "source": "https://airportimprovement.com/digital-edition/2026-09/inc/html/page8.html"
+   }
+  ]
+ },
+ {
+  "iata": "PUW",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "New passenger terminal",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2024,
+    "cost_usd_m": 89.1,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 2,
+    "summary": "A 47,000-square-foot terminal with three gates, replacing a one-gate building, opened May 22, 2024. It followed a runway realignment reported at $150 million.",
+    "source": "https://www.cantwell.senate.gov/news/press-releases/pullman-moscow-airport-celebrates-opening-of-new-terminal-thanks-in-part-to-cantwell-authored-grant-programs"
+   }
+  ]
+ },
+ {
+  "iata": "TXK",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "New passenger terminal (Jim E. Yates Terminal)",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2024,
+    "cost_usd_m": 49,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "A 40,000-square-foot replacement terminal with jet bridges opened July 1, 2024; the cost grew from a projected $25 million to $49 million.",
+    "source": "https://www.aviationpros.com/airport-business/airport-infrastructure-operations/article/55280393/how-texarkana-regional-airport-used-infrastructure-investment-to-build-a-future-ready-terminal"
+   }
+  ]
+ },
+ {
+  "iata": "LFT",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "New passenger terminal",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2022,
+    "cost_usd_m": 150,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "A 120,000-square-foot, five-gate replacement terminal opened January 20, 2022. The $150 million program figure includes enabling work and demolition; the building itself cost about $65 million.",
+    "source": "https://airportimprovement.com/article/new-terminal-lafayette-regional-was-true-community-effort/"
+   }
+  ]
+ },
+ {
+  "iata": "EUG",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Concourse A renovation and expansion (Lift Off EUG, Phase 1)",
+    "type": "terminal",
+    "status": "construction",
+    "open_year": null,
+    "cost_usd_m": null,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": null,
+    "summary": "Construction began in July 2026 on the first phase of a program estimated at $450 million in total.",
+    "source": "https://www.opb.org/article/2026/07/08/eugene-airport-expansion-construction-concourse-project-underway/"
+   },
+   {
+    "name": "Concourse C (Lift Off EUG, Phase 2)",
+    "type": "terminal",
+    "status": "planned",
+    "open_year": null,
+    "cost_usd_m": 240,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 8,
+    "summary": "A new concourse with eight mainline gates is planned as the second phase, estimated at $240 million and not yet funded.",
+    "source": "https://www.opb.org/article/2026/07/08/eugene-airport-expansion-construction-concourse-project-underway/"
+   }
+  ]
+ },
+ {
+  "iata": "BTV",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Project NexT north terminal",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2026,
+    "cost_usd_m": 68,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 4,
+    "summary": "A $68 million north terminal with four new gates opened to passengers March 31, 2026; two gates were in use at first pending demolition of the old north concourse.",
+    "source": "https://www.vermontpublic.org/local-news/2026-03-30/new-terminal-burlington-international-airport"
+   }
+  ]
+ },
+ {
+  "iata": "BIL",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Terminal expansion (Concourses A and B)",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2024,
+    "cost_usd_m": 60,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 4,
+    "summary": "A $60 million rebuild that took the terminal from five gates to nine (eight with jet bridges); Concourse A opened in June 2022 and the final phase was completed in 2024.",
+    "source": "https://ktvq.com/news/local-news/billings-logan-airport-completes-terminal-expansion-will-it-attract-passengers"
+   }
+  ]
+ },
+ {
+  "iata": "TVC",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Gates to the Future terminal expansion",
+    "type": "terminal",
+    "status": "construction",
+    "open_year": 2028,
+    "cost_usd_m": 190,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 4,
+    "summary": "Ground was broken in April 2026 on an expansion from five to nine gates, with four gates due by spring 2028 and a fifth later. A September 2026 report put the total at $190 million; earlier coverage said up to $120 million.",
+    "source": "https://www.interlochenpublicradio.org/ipr-news/2026-09-07/more-flight-gates-indoor-outdoor-fireplace-and-cherry-pies-inside-tvcs-190m-expansion"
+   }
+  ]
+ },
+ {
+  "iata": "RAP",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Terminal expansion",
+    "type": "terminal",
+    "status": "planned",
+    "open_year": null,
+    "cost_usd_m": 121,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 5,
+    "summary": "An approximately 82,000-square-foot expansion taking the concourse from seven to 12 gates; a contractor was selected in December 2026. An August 2026 board briefing lists it as a $121 million project.",
+    "source": "https://www.constructionowners.com/news/mcgough-selected-to-deliver-rapid-city-regional-airport-terminal-expansion"
+   }
+  ]
+ },
+ {
+  "iata": "STS",
+  "airport_capacity_now_map": null,
+  "airport_capacity_future_map": null,
+  "capacity_note": null,
+  "capacity_source": null,
+  "projects": [
+   {
+    "name": "Terminal modernization and expansion",
+    "type": "terminal",
+    "status": "completed",
+    "open_year": 2022,
+    "cost_usd_m": 40,
+    "capacity_before_map": null,
+    "capacity_after_map": null,
+    "gates_added": 4,
+    "summary": "The modernized terminal opened November 16, 2022, at $40 million and added four boarding gates.",
+    "source": "https://sonomacounty.gov/charles-m-schulz---sonoma-county-airport-celebrates-completion-of-40-million-modernized-air-terminal"
+   }
+  ]
+ }
+]

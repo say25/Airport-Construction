@@ -1,0 +1,38 @@
+[
+ {
+  "iata": "JFK",
+  "provider": "JetBlue",
+  "brand": "BlueHouse",
+  "name": "BlueHouse, Terminal 5, across from Gate 526",
+  "location": "Terminal 5, across from Gate 526",
+  "sqft": 9000,
+  "open_year": 2025,
+  "status": "open",
+  "source": "https://awardwallet.com/airlines/jetblue-trueblue/jetblue-bluehouse-lounges/",
+  "note": "'Roughly 9,000 sq ft'; opened Dec 18, 2025"
+ },
+ {
+  "iata": "BOS",
+  "provider": "JetBlue",
+  "brand": "BlueHouse",
+  "name": "BlueHouse, Terminal C, across from Gate C25",
+  "location": "Terminal C, across from Gate C25",
+  "sqft": 12000,
+  "open_year": 2026,
+  "status": "open",
+  "source": "https://awardwallet.com/airlines/jetblue-trueblue/jetblue-bluehouse-lounges/",
+  "note": "Opened Aug 27, 2026; single source for 12,000 (pre-opening coverage said 11,000)"
+ },
+ {
+  "iata": "FLL",
+  "provider": "JetBlue",
+  "brand": "BlueHouse",
+  "name": "BlueHouse",
+  "location": null,
+  "sqft": null,
+  "open_year": null,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Not formally confirmed; JetBlue still seeking space; article cites 2027 or 2028 as executive suggestion"
+ }
+]

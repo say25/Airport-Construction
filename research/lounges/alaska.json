@@ -1,0 +1,122 @@
+[
+ {
+  "iata": "SEA",
+  "provider": "Alaska",
+  "brand": "Alaska Lounge",
+  "name": "Alaska Lounge, Concourse C, mezzanine next to Gate C16",
+  "location": "Concourse C, mezzanine next to Gate C16",
+  "sqft": null,
+  "open_year": null,
+  "status": "open",
+  "source": "https://upgradedpoints.com/travel/airports/alaska-airlines-lounges",
+  "note": "Expanded by ~3,000 sq ft c. 2022-23; total not stated. Replacement 41,000 sq ft lounge due late 2027"
+ },
+ {
+  "iata": "SEA",
+  "provider": "Alaska",
+  "brand": "Alaska Lounge",
+  "name": "Alaska Lounge, Concourse D",
+  "location": "Concourse D",
+  "sqft": null,
+  "open_year": 2023,
+  "status": "open",
+  "source": "https://news.alaskaair.com/guest-experience/alaska-airlines-reopens-renovated-d-concourse-lounge-in-seattle",
+  "note": "Reopened after full renovation Jun 21, 2023; size not stated"
+ },
+ {
+  "iata": "SEA",
+  "provider": "Alaska",
+  "brand": "Alaska Lounge",
+  "name": "Alaska Lounge, North Satellite (Concourse N), mezzanine above Gates N13-N18",
+  "location": "North Satellite (Concourse N), mezzanine above Gates N13-N18",
+  "sqft": 15800,
+  "open_year": 2019,
+  "status": "open",
+  "source": "https://www.airlinereporter.com/2019/07/alaska-airlines-kicks-it-up-several-notches-with-new-flagship-lounge-at-sea-tac-airport/",
+  "note": null
+ },
+ {
+  "iata": "PDX",
+  "provider": "Alaska",
+  "brand": "Alaska Lounge",
+  "name": "Alaska Lounge, Top of Concourse C, near Gates C4-C5",
+  "location": "Top of Concourse C, near Gates C4-C5",
+  "sqft": 14000,
+  "open_year": 2026,
+  "status": "open",
+  "source": "https://news.alaskaair.com/guest-experience/alaska-airlines-debuts-lounge-in-portland-for-premium-west-coast-travel/",
+  "note": "'Approximately 14,000 sq ft'; opened Jun 4, 2026, replacing the old Concourse C lounge and (reportedly) the Concourse B Express lounge"
+ },
+ {
+  "iata": "LAX",
+  "provider": "Alaska",
+  "brand": "Alaska Lounge",
+  "name": "Alaska Lounge, Terminal 6, mezzanine near Gate 64",
+  "location": "Terminal 6, mezzanine near Gate 64",
+  "sqft": null,
+  "open_year": null,
+  "status": "open",
+  "source": "https://upgradedpoints.com/travel/airports/alaska-airlines-lounges",
+  "note": null
+ },
+ {
+  "iata": "SFO",
+  "provider": "Alaska",
+  "brand": "Alaska Lounge",
+  "name": "Alaska Lounge, Harvey Milk Terminal 1, across from Gate B6",
+  "location": "Harvey Milk Terminal 1, across from Gate B6",
+  "sqft": 11000,
+  "open_year": 2024,
+  "status": "open",
+  "source": "https://news.alaskaair.com/guest-experience/alaska-airlines-unveils-stunning-lounge-world-class-terminal-in-san-francisco/",
+  "note": null
+ },
+ {
+  "iata": "ANC",
+  "provider": "Alaska",
+  "brand": "Alaska Lounge",
+  "name": "Alaska Lounge, Concourse C, near Gate C1",
+  "location": "Concourse C, near Gate C1",
+  "sqft": null,
+  "open_year": 2025,
+  "status": "open",
+  "source": "https://news.alaskaair.com/guest-experience/alaska-airlines-transforms-anchorage-lounge/",
+  "note": "Reopened early 2025 after expansion adding 2,600 sq ft; total not stated"
+ },
+ {
+  "iata": "SAN",
+  "provider": "Alaska",
+  "brand": "Alaska Lounge",
+  "name": "Alaska Lounge",
+  "location": "Terminal 2 East",
+  "sqft": 13300,
+  "open_year": 2028,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": null
+ },
+ {
+  "iata": "SEA",
+  "provider": "Alaska",
+  "brand": "Alaska Lounge",
+  "name": "Alaska Lounge",
+  "location": "Concourse C",
+  "sqft": 41000,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://onemileatatime.com/news/new-alaska-lounge-aurora-lounge-seattle/",
+  "note": "~41,000 sq ft is the whole two-level complex including the adjoining Aurora Lounge; about 700 seats total; late 2027"
+ },
+ {
+  "iata": "SEA",
+  "provider": "Alaska",
+  "brand": "Aurora Lounge",
+  "name": "Aurora Lounge",
+  "location": "Concourse C, adjoining Alaska Lounge",
+  "sqft": null,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://onemileatatime.com/news/new-alaska-lounge-aurora-lounge-seattle/",
+  "note": "About 200 seats; its area is included in the 41,000 sq ft Alaska Lounge entry"
+ }
+]

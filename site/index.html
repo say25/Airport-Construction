@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US airport buildout map</title>
+<meta name="claude:search" content="An interactive dark map of North America showing development at every US commercial airport. Markers are sized by 2025 passengers and colored by the reported dollar cost of their projects. Click an airport to see its capacity strain, gate counts, terminal, runway and new-airport projects, costs, federal terminal grants and traffic since 2019. A year slider shows which projects are under construction each year, with extra stops for unscheduled plans and for all projects. Another view lays out every construction project on a timeline from start to opening. A further view charts every airport by 2025 passengers, and a third maps airport lounges by card issuer and airline, sized by square footage, with provider checkboxes and its own year slider, plus a lounge timeline of openings by provider or airport. Also an airport construction tracker or airport capacity dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="menu-wrap">
+    <button type="button" id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="site-menu" aria-label="Site" hidden>
+      <a href="#map" data-view="map">Construction map</a>
+      <a href="#timeline" data-view="timeline">Construction timeline</a>
+      <a href="#passengers" data-view="passengers">Passenger chart</a>
+      <a href="#lounges" data-view="lounges">Lounge map</a>
+      <a href="#lounge-timeline" data-view="lounge-timeline">Lounge timeline</a>
+    </nav>
+  </div>
+  <div class="brand">
+    <h1>US airport buildout</h1>
+    <p>Capacity, construction and funding at every US commercial airport</p>
+  </div>
+  <div class="search">
+    <label for="airport-search" class="visually-hidden">Find an airport</label>
+    <input id="airport-search" type="search" placeholder="Find an airport or code" autocomplete="off" spellcheck="false">
+    <ul id="search-results" class="search-results" hidden></ul>
+  </div>
+</header>
+
+<main class="layout" id="view-map">
+  <section class="map-wrap" aria-label="Map of North America">
+    <svg id="map" role="img" aria-label="US commercial airports, sized by passengers and colored by project spend"></svg>
+    <div id="tooltip" class="tooltip" hidden></div>
+    <div id="map-status" class="map-status">Loading airports…</div>
+
+    <div class="map-controls">
+      <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+      <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+      <button id="zoom-reset" type="button" aria-label="Reset map view">⟲</button>
+    </div>
+
+    <div class="legend" aria-label="Legend">
+      <div class="legend-title">Project spend <span>reported cost at this slider stop</span></div>
+      <div class="legend-ramp"></div>
+      <div class="legend-ticks"><span>$10M</span><span>$100M</span><span>$1B</span><span>$10B+</span></div>
+      <div class="legend-rows">
+        <span><i class="dot dot-unknown"></i>No reported project cost</span>
+        <span><i class="dot dot-ring dashed"></i>Has projects at this slider stop</span>
+      </div>
+      <div class="legend-note">Marker size shows 2025 passengers</div>
+    </div>
+
+    <div class="timeline">
+      <label for="year">Projects in <output id="year-out" for="year">2026</output></label>
+      <input id="year" type="range" min="2020" max="2037" step="1" value="2026" aria-valuetext="2026">
+      <div class="timeline-ends"><span>2020</span><span>2035 · 2035+ · All</span></div>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+
+<main class="layout" id="view-lounges" hidden>
+  <section class="map-wrap" aria-label="Map of airport lounges">
+    <svg id="lounge-map" class="map-svg" role="img" aria-label="US airports sized by total lounge square footage"></svg>
+    <div id="lounge-tooltip" class="tooltip" hidden></div>
+    <div id="lounge-status" class="map-status">Loading lounges…</div>
+
+    <div class="map-controls">
+      <button id="lounge-zoom-in" type="button" aria-label="Zoom in">+</button>
+      <button id="lounge-zoom-out" type="button" aria-label="Zoom out">−</button>
+      <button id="lounge-zoom-reset" type="button" aria-label="Reset map view">⟲</button>
+    </div>
+
+    <div class="legend" aria-label="Legend">
+      <div class="legend-title">Lounge space <span>total published square feet at the airport</span></div>
+      <div class="size-legend">
+        <span><i style="width:23px;height:23px"></i>10K</span>
+        <span><i style="width:39px;height:39px"></i>50K</span>
+        <span><i style="width:51px;height:51px"></i>100K</span>
+      </div>
+      <div class="legend-rows">
+        <span><i class="dot dot-hollow"></i>Lounges with no published size</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <label for="lounge-year">Lounges in <output id="lounge-year-out" for="lounge-year">2026</output></label>
+      <input id="lounge-year" type="range" min="2013" max="2031" step="1" value="2026" aria-valuetext="2026">
+      <div class="timeline-ends"><span>2013</span><span>2030 · All</span></div>
+    </div>
+  </section>
+
+  <aside class="panel" id="lounge-panel" aria-live="polite"></aside>
+</main>
+
+<main class="chart-view" id="view-timeline" hidden>
+  <div class="chart-head">
+    <h2>Airport construction timeline</h2>
+    <p class="muted">One bar per project, from the year construction starts through the year it opens. Hover a bar for details; select a row to open that airport on the map.</p>
+    <div class="chips" id="tl-controls" role="group" aria-label="Sort and filter projects"></div>
+    <div class="tl-legend" aria-label="Legend">
+      <span><i class="tl-swatch completed"></i>Open</span>
+      <span><i class="tl-swatch construction"></i>Under construction</span>
+      <span><i class="tl-swatch planned"></i>Planned</span>
+      <span><i class="tl-swatch construction open-ended"></i>No opening year yet</span>
+      <span><i class="tl-swatch construction no-start"></i>Start year not known</span>
+    </div>
+    <p class="muted small" id="tl-count"></p>
+  </div>
+  <div class="tl" id="tl-rows"></div>
+  <div id="tl-tip" class="tooltip" hidden></div>
+</main>
+
+<main class="chart-view" id="view-lounge-timeline" hidden>
+  <div class="chart-head">
+    <h2>Airport lounge timeline</h2>
+    <p class="muted">One dot per lounge, placed in the year it opened or is due to open. Hover a dot for details; select it to open that airport on the lounge map.</p>
+    <div class="chips" id="ltl-controls" role="group" aria-label="Group and filter lounges"></div>
+    <div class="tl-legend" aria-label="Legend">
+      <span><i class="ltl-dot open" style="width:12px;height:12px"></i>Open</span>
+      <span><i class="ltl-dot planned" style="width:12px;height:12px"></i>Announced</span>
+      <span><i class="ltl-dot open no-size" style="width:12px;height:12px"></i>Size not published</span>
+      <span><i class="ltl-dot open" style="width:8px;height:8px"></i><i class="ltl-dot open" style="width:15px;height:15px"></i><i class="ltl-dot open" style="width:24px;height:24px"></i>2,500 · 15,000 · 40,000+ sq ft</span>
+    </div>
+    <p class="muted small" id="ltl-count"></p>
+  </div>
+  <div class="ltl" id="ltl-rows"></div>
+  <div id="ltl-tip" class="tooltip" hidden></div>
+</main>
+
+<main class="chart-view" id="view-passengers" hidden>
+  <div class="chart-head">
+    <h2>2025 passengers by airport</h2>
+    <p class="muted">Every US commercial airport, ranked left to right, with passengers on the vertical axis. Passengers are estimated as twice the boardings the FAA reports. Hover a bar for the airport; select it to open the airport on the map.</p>
+    <div class="chips" id="hub-filter" role="group" aria-label="Filter by airport size"></div>
+    <p class="muted small" id="chart-count"></p>
+  </div>
+  <div class="bars" id="bars"></div>
+  <div id="chart-tip" class="tooltip" hidden></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="app.js"></script>
+<script src="lounges.js"></script>
+</body>
+</html>

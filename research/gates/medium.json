@@ -1,0 +1,296 @@
+[
+ {
+  "iata": "PDX",
+  "gates_now": 60,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Portland_International_Airport",
+  "note": "Total cited to PDX terminal map; no per-concourse breakdown; includes ground-loading positions on Concourse B."
+ },
+ {
+  "iata": "MCI",
+  "gates_now": 39,
+  "as_of": "2023",
+  "source": "https://www.constructiondive.com/news/15b-airport-terminal-opens-in-kansas-city-clark-construction/644337/",
+  "note": "Most sources say 39 at the 2023 opening; Wikipedia says 40 (A 13 + B 27)."
+ },
+ {
+  "iata": "PIT",
+  "gates_now": 61,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Pittsburgh_International_Airport",
+  "note": "Wikipedia: A 23, B 25, C 6, D 7. The Points Guy and a guide site report 63 after the Nov 2025 terminal opening; A/B concourses being reconfigured."
+ },
+ {
+  "iata": "STL",
+  "gates_now": 54,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/St._Louis_Lambert_International_Airport",
+  "note": "Terminal 1: 36 (A, C); Terminal 2: 18 (E)."
+ },
+ {
+  "iata": "RDU",
+  "gates_now": 45,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Raleigh%E2%80%93Durham_International_Airport",
+  "note": "Terminal 1: 9; Terminal 2: 36 (apron limits simultaneous use to about 33)."
+ },
+ {
+  "iata": "SMF",
+  "gates_now": 32,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Sacramento_International_Airport",
+  "note": "Terminal A 13 + Terminal B 19. An enabling project was to add 3 gates (2 in B, 1 in A) by spring 2025; opening not confirmed, so not counted."
+ },
+ {
+  "iata": "CMH",
+  "gates_now": 29,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/John_Glenn_Columbus_International_Airport",
+  "note": "29 usable gates; per-concourse listing (A 7, B 16, C 11) sums to 34."
+ },
+ {
+  "iata": "SAT",
+  "gates_now": 27,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/San_Antonio_International_Airport",
+  "note": "27 jet-bridge gates (A 17, B 10). A 3-position ground-load facility at Terminal A has also opened and is not included."
+ },
+ {
+  "iata": "BUR",
+  "gates_now": 14,
+  "as_of": "2026-10",
+  "source": "https://en.wikipedia.org/wiki/Hollywood_Burbank_Airport",
+  "note": "New replacement terminal opened Oct 13, 2026 with 14 gates, same as the old terminal."
+ },
+ {
+  "iata": "MEM",
+  "gates_now": 23,
+  "as_of": "2022",
+  "source": "https://en.wikipedia.org/wiki/Memphis_International_Airport",
+  "note": "Modernized Concourse B only; unrenovated southwest leg not counted."
+ },
+ {
+  "iata": "CVG",
+  "gates_now": 51,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Cincinnati/Northern_Kentucky_International_Airport",
+  "note": "Concourse A 23 + Concourse B 28."
+ },
+ {
+  "iata": "CLE",
+  "gates_now": 46,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Cleveland_Hopkins_International_Airport",
+  "note": "Active concourses A, B, C; closed Concourse D excluded."
+ },
+ {
+  "iata": "DAL",
+  "gates_now": 20,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Dallas_Love_Field",
+  "note": "Federal 20-gate cap; excludes the separate JSX private terminal."
+ },
+ {
+  "iata": "HOU",
+  "gates_now": 29,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/William_P._Hobby_Airport",
+  "note": "Central 24 + West 5; 7-gate West Concourse expansion still under construction, not counted."
+ },
+ {
+  "iata": "MSY",
+  "gates_now": 35,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Louis_Armstrong_New_Orleans_International_Airport",
+  "note": null
+ },
+ {
+  "iata": "SJC",
+  "gates_now": 36,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/San_Jose_International_Airport",
+  "note": "Terminal A 16 + Terminal B 20 (sum of per-terminal figures); includes 6 interim-facility gates 31-36."
+ },
+ {
+  "iata": "OAK",
+  "gates_now": 29,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Oakland_San_Francisco_Bay_Airport",
+  "note": "Terminal 1: 16; Terminal 2: 13."
+ },
+ {
+  "iata": "RSW",
+  "gates_now": 27,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Southwest_Florida_International_Airport",
+  "note": "Terminal section says 27 (B 9, C 9, D 9); other sections of the same article and older sources say 28. Concourse E (14 gates) not open."
+ },
+ {
+  "iata": "IND",
+  "gates_now": 39,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Indianapolis_International_Airport",
+  "note": "Concourse A 20 + Concourse B 19."
+ },
+ {
+  "iata": "PBI",
+  "gates_now": 31,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Palm_Beach_International_Airport",
+  "note": "27 jet-bridge gates plus 4 hardstands (A 4, B 13, C 14)."
+ },
+ {
+  "iata": "JAX",
+  "gates_now": 20,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Jacksonville_International_Airport",
+  "note": "Concourses A and C, 10 each; new 6-gate Concourse B scheduled to open Jan 28, 2027, not counted."
+ },
+ {
+  "iata": "OGG",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://en.wikipedia.org/wiki/Kahului_Airport",
+  "note": "No reliable total found: gate numbers run 1-39 but many are not boarding gates; Wikipedia cites 16 jetways, iFly says 22 gates."
+ },
+ {
+  "iata": "KOA",
+  "gates_now": 10,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Kona_International_Airport",
+  "note": "Gates 1-10 in Terminals 1 and 2; commuter Terminal 3 not counted. One site (Kayak) says 12."
+ },
+ {
+  "iata": "LIH",
+  "gates_now": 8,
+  "as_of": "2026",
+  "source": "https://airports.hawaii.gov/lih/airport-info/",
+  "note": "Hawaii DOT figure; third-party sites say 9 or 10."
+ },
+ {
+  "iata": "BDL",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://bradleyairport.com/2026/01/23/bradley-international-airport-caps-off-terminal-expansion-with-unveiling-of-newly-constructed-concourse/",
+  "note": "No sourced total found. Three gates were added in early 2026; Wikipedia gate ranges imply roughly 23-26 but give no stated total."
+ },
+ {
+  "iata": "MKE",
+  "gates_now": 38,
+  "as_of": "2020",
+  "source": "https://en.wikipedia.org/wiki/Milwaukee_Mitchell_International_Airport",
+  "note": "Concourses C and D; figure cites a 2020 terminal guide. Concourse E international gates under construction, not counted."
+ },
+ {
+  "iata": "ONT",
+  "gates_now": 26,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Ontario_International_Airport",
+  "note": "Terminal 2: 12; Terminal 4: 14. Two more arrivals-only gates at the international arrivals facility are excluded."
+ },
+ {
+  "iata": "ANC",
+  "gates_now": 32,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Ted_Stevens_Anchorage_International_Airport",
+  "note": "South Terminal 24 + North Terminal 8."
+ },
+ {
+  "iata": "CHS",
+  "gates_now": 18,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Charleston_International_Airport",
+  "note": "Sum of Concourse A 8 + Concourse B 10; a 2015 report gave 15 after the redevelopment. West Gates (4-5 gates) not open."
+ },
+ {
+  "iata": "ABQ",
+  "gates_now": 25,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Albuquerque_International_Sunport",
+  "note": "Listed gates sum to 24 (A 13, B 9, C 2); the 25th appears to be a pre-security regional gate."
+ },
+ {
+  "iata": "OMA",
+  "gates_now": 20,
+  "as_of": "2026",
+  "source": "https://www.wowt.com/2026/03/29/eppley-airfield-terminal-expansion-project-over-50-complete-officials-say/",
+  "note": "Pre-project baseline of 20; count is in flux during Build OMA (gate B20 removed, four new south gates opened Nov 4, 2026). Wikipedia currently lists 19."
+ },
+ {
+  "iata": "BOI",
+  "gates_now": 24,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Boise_Airport",
+  "note": "Concourse B 13 + Concourse C 11 (13 jet bridges); the article's infobox says 23."
+ },
+ {
+  "iata": "RNO",
+  "gates_now": 23,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Reno%E2%80%93Tahoe_International_Airport",
+  "note": "23 jet-bridge gates on Concourses B and C; replacement concourses under construction."
+ },
+ {
+  "iata": "RIC",
+  "gates_now": 28,
+  "as_of": "2026",
+  "source": "https://flyrichmond.com/wp-content/uploads/2026/07/2026_Tarmac_Delay_Plan_Update.pdf",
+  "note": "Airport's 2026 tarmac delay plan; notes the number may vary. Third-party map sites list 23."
+ },
+ {
+  "iata": "BUF",
+  "gates_now": 24,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Buffalo_Niagara_International_Airport",
+  "note": "Figure dates from the 2001 expansion; airport history page says 25, some listings 26."
+ },
+ {
+  "iata": "SDF",
+  "gates_now": 24,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Louisville_Muhammad_Ali_International_Airport",
+  "note": "Concourse A 12 + Concourse B 12."
+ },
+ {
+  "iata": "OKC",
+  "gates_now": 21,
+  "as_of": "2021",
+  "source": "https://www.greateroklahomacity.com/news/2021/03/19/aviation/will-rogers-world-airport-prepares-to-open-expansion/",
+  "note": "21 after the 2021 east concourse opened; Wikipedia text still says 17 in one place."
+ },
+ {
+  "iata": "ELP",
+  "gates_now": 15,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/El_Paso_International_Airport",
+  "note": "A1-A4 and B1-B11."
+ },
+ {
+  "iata": "TUS",
+  "gates_now": 21,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Tucson_International_Airport",
+  "note": "Sum of Concourse A 9 + Concourse B 11 + Concourse C 1."
+ },
+ {
+  "iata": "GEG",
+  "gates_now": 22,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Spokane_International_Airport",
+  "note": "A 5 + B 8 + C 9 per Wikipedia, but its Concourse C list names 10 and it is unclear whether gates from the 2024-2026 Concourse C expansion are all included."
+ },
+ {
+  "iata": "PVD",
+  "gates_now": 22,
+  "as_of": "2026",
+  "source": "https://en.wikipedia.org/wiki/Rhode_Island_T._F._Green_International_Airport",
+  "note": "South Concourse 8 + North Concourse 14."
+ },
+ {
+  "iata": "ORF",
+  "gates_now": null,
+  "as_of": null,
+  "source": "https://www.aviationpros.com/airport-business/airport-infrastructure-operations/news/55372606/norfolk-airport-opens-concourse-expansion-advances-terminal-upgrades",
+  "note": "No sourced current total found. Gates A10-A12 opened April 2026; Wikipedia gate ranges (A 1-12, B 16-30) imply up to 27."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "iata": "JFK",
+  "provider": "Plaza Premium",
+  "brand": "Plaza Premium Lounge",
+  "name": "Plaza Premium Lounge (pre-security)",
+  "location": "New Terminal 1",
+  "sqft": null,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Early 2027"
+ },
+ {
+  "iata": "JFK",
+  "provider": "Plaza Premium",
+  "brand": "Plaza Premium First",
+  "name": "Plaza Premium First (post-security)",
+  "location": "New Terminal 1",
+  "sqft": null,
+  "open_year": 2027,
+  "status": "planned",
+  "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
+  "note": "Early 2027"
+ }
+]
