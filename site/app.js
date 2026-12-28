@@ -2,8 +2,11 @@
 (function () {
   "use strict";
 
-  const TODAY_YEAR = 2026;
   const LAST_YEAR = 2035;
+  const NOW = new Date();
+  const TODAY_YEAR = Math.min(NOW.getFullYear(), LAST_YEAR);
+  // Position of today on a year axis, e.g. 2026.5 for the start of July.
+  const TODAY_POS = Math.min(LAST_YEAR + 1, TODAY_YEAR + (NOW - new Date(TODAY_YEAR, 0, 1)) / (new Date(TODAY_YEAR + 1, 0, 1) - new Date(TODAY_YEAR, 0, 1)));
   // The slider runs past the last year into two extra stops.
   const POS_LATER = LAST_YEAR + 1;
   const POS_ALL = LAST_YEAR + 2;
@@ -478,6 +481,9 @@
   });
 
   const yearInput = document.getElementById("year");
+  yearInput.value = TODAY_YEAR;
+  yearInput.setAttribute("aria-valuetext", TODAY_YEAR);
+  document.getElementById("year-out").textContent = TODAY_YEAR;
   yearInput.addEventListener("input", () => {
     const pos = +yearInput.value;
     state.mode = pos === POS_ALL ? "all" : pos === POS_LATER ? "later" : "year";
@@ -687,17 +693,17 @@
     const pos = (y) => ((Math.min(Math.max(y, y0), TL_END) - y0) / (TL_END - y0)) * 100;
     const years = d3.range(y0, TL_END + 1);
     const grid = years.map((y) => `<i style="left:${pos(y)}%"></i>`).join("") +
-      `<i class="today" style="left:${pos(TODAY_YEAR + 1)}%"></i>`;
+      `<i class="today" style="left:${pos(TODAY_POS)}%"></i>`;
     document.getElementById("tl-count").textContent =
       `${items.length} projects shown. ${all.length - dated.length} tracked projects have no start or opening year and are left out, as are whole-airport programs.`;
 
     const axis = `<div class="tl-row tl-axis" aria-hidden="true"><span></span><span></span>
       <div class="tl-track">${years.filter((y) => y % 2 === 0 && y < TL_END).map((y) => `<b style="left:${pos(y)}%">${y}</b>`).join("")}
-        <b class="today-label" style="left:${pos(TODAY_YEAR + 1)}%">Today</b></div><span></span></div>`;
+        <b class="today-label" style="left:${pos(TODAY_POS)}%">Today</b></div><span></span></div>`;
     tlRows.innerHTML = axis + items.map(({ a, p }, i) => {
       const from = p.start_year ?? p.open_year;
       const done = p.status === "completed";
-      const to = p.open_year != null ? p.open_year + 1 : done ? Math.max(from + 1, TODAY_YEAR + 1) : TL_END;
+      const to = p.open_year != null ? p.open_year + 1 : done ? Math.max(from + 1, TODAY_POS) : TL_END;
       const cls = `tl-bar ${p.status}${p.open_year == null && !done ? " open-ended" : ""}${p.start_year == null ? " no-start" : ""}`;
       return `<button type="button" class="tl-row" data-i="${i}">
         <span class="code">${esc(a.iata)}</span><span class="name">${esc(p.name)}</span>
