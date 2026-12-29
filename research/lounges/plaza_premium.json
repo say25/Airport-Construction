@@ -1,5 +1,53 @@
 [
  {
+  "iata": "DFW",
+  "provider": "Plaza Premium",
+  "brand": "Plaza Premium Lounge",
+  "name": "Plaza Premium Lounge DFW (Terminal E)",
+  "location": "Terminal E",
+  "sqft": 1400,
+  "open_year": 2020,
+  "status": "open",
+  "source": "https://onemileatatime.com/news/plaza-premium-lounge-dfw-airport",
+  "note": "First US Plaza Premium lounge; no closure reported, but current operation not confirmed on operator site (403)"
+ },
+ {
+  "iata": "DFW",
+  "provider": "Plaza Premium",
+  "brand": "Plaza Premium Lounge",
+  "name": "Plaza Premium Lounge DFW (Terminal D)",
+  "location": "Terminal D, near Gate D15",
+  "sqft": null,
+  "open_year": 2026,
+  "status": "open",
+  "source": "https://www.aviationpros.com/airport-business/airport-infrastructure-operations/news/55372616/plaza-premium-opens-two-lounges-at-dfw-airport",
+  "note": "Opened March 2026"
+ },
+ {
+  "iata": "DFW",
+  "provider": "Plaza Premium",
+  "brand": "Plaza Premium First",
+  "name": "Plaza Premium First DFW",
+  "location": "Terminal D, near Gate D15",
+  "sqft": null,
+  "open_year": 2026,
+  "status": "open",
+  "source": "https://www.aviationpros.com/airport-business/airport-infrastructure-operations/news/55372616/plaza-premium-opens-two-lounges-at-dfw-airport",
+  "note": "Opened March 2026; first Plaza Premium First in the US"
+ },
+ {
+  "iata": "MCO",
+  "provider": "Plaza Premium",
+  "brand": "Plaza Premium Lounge",
+  "name": "Plaza Premium Lounge MCO",
+  "location": "Terminal C, level 2 overlooking Palm Court, near Gates 240-241",
+  "sqft": 10000,
+  "open_year": 2022,
+  "status": "open",
+  "source": "https://moodiedavittreport.com/?p=397374",
+  "note": "Opened December 2022"
+ },
+ {
   "iata": "JFK",
   "provider": "Plaza Premium",
   "brand": "Plaza Premium Lounge",
