@@ -345,3 +345,24 @@ button.ltl-dot:hover { outline: 2px solid var(--text); outline-offset: 1px; }
   .ltl-row { min-width: 820px; }
   .ltl-head { position: static; }
 }
+
+/* ---------- airline hub map ---------- */
+.hub-mark { cursor: pointer; }
+.hub-hit { fill: transparent; stroke: none; }
+.hub-mark:hover .hub-hit { fill: rgba(244, 247, 253, .08); }
+.hub-mark.selected .hub-hit { fill: rgba(244, 247, 253, .1); stroke: #fff; stroke-width: 1.2; }
+.hub-leader { stroke: var(--muted); stroke-width: 1; pointer-events: none; }
+.hub-anchor { fill: var(--text); stroke: var(--ink); stroke-width: 1; pointer-events: none; }
+.hub-code { font: 500 9px var(--font-mono); fill: var(--text); paint-order: stroke; stroke: var(--ink); stroke-width: 2.5px; stroke-linejoin: round; pointer-events: none; }
+.hub-badge-rect { fill: var(--c); stroke: var(--ink); stroke-width: 1; }
+.hub-badge-rect.focus { fill: var(--ink); stroke: var(--c); stroke-width: 1.5; }
+.hub-badge-text { font: 600 8.5px var(--font-mono); fill: #0b1220; pointer-events: none; }
+.hub-badge-text.focus { fill: var(--text); }
+.hub-badge { display: inline-block; flex: none; min-width: 26px; padding: 1px 4px; border-radius: 3px; background: var(--c); color: #0b1220; font: 600 10.5px/1.4 var(--font-mono); font-style: normal; text-align: center; }
+.hub-badge.focus { background: none; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--c); }
+.hub-airline { margin-top: 14px; }
+.hub-airline-head { display: flex; align-items: center; gap: 8px; }
+.hub-airline-head .num { margin-left: auto; }
+.hub-airline .chips { margin-top: 6px; }
+.chip.dashed { border-style: dashed; }
+.hub-checks label { grid-template-columns: auto auto 1fr; }

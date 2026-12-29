@@ -20,6 +20,7 @@
       <a href="#map" data-view="map">Construction map</a>
       <a href="#timeline" data-view="timeline">Construction timeline</a>
       <a href="#passengers" data-view="passengers">Passenger chart</a>
+      <a href="#hubs" data-view="hubs">Airline hub map</a>
       <a href="#lounges" data-view="lounges">Lounge map</a>
       <a href="#lounge-timeline" data-view="lounge-timeline">Lounge timeline</a>
       <a href="#lounge-airports" data-view="lounge-airports">Lounges by airport</a>
@@ -103,6 +104,31 @@
   <aside class="panel" id="lounge-panel" aria-live="polite"></aside>
 </main>
 
+<main class="layout" id="view-hubs" hidden>
+  <section class="map-wrap" aria-label="Map of airline hubs">
+    <svg id="hub-map" class="map-svg" role="img" aria-label="US airports marked with the airlines that use them as hubs"></svg>
+    <div id="hub-tooltip" class="tooltip" hidden></div>
+    <div id="hub-status" class="map-status">Loading hubs…</div>
+
+    <div class="map-controls">
+      <button id="hub-zoom-in" type="button" aria-label="Zoom in">+</button>
+      <button id="hub-zoom-out" type="button" aria-label="Zoom out">−</button>
+      <button id="hub-zoom-reset" type="button" aria-label="Reset map view">⟲</button>
+    </div>
+
+    <div class="legend" aria-label="Legend">
+      <div class="legend-title">Airline hubs <span>one badge per airline at each airport</span></div>
+      <div class="legend-rows">
+        <span><i class="hub-badge" style="--c:#3d85f0">UA</i>Hub or main base</span>
+        <span><i class="hub-badge focus" style="--c:#9a6cf0">DL</i>Secondary focus city</span>
+      </div>
+      <div class="legend-note">Zoom in to separate crowded cities; zoom out for Alaska, Hawaii and San Juan.</div>
+    </div>
+  </section>
+
+  <aside class="panel" id="hub-panel" aria-live="polite"></aside>
+</main>
+
 <main class="chart-view" id="view-timeline" hidden>
   <div class="chart-head">
     <h2>Airport construction timeline</h2>
@@ -175,5 +201,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script src="app.js"></script>
 <script src="lounges.js"></script>
+<script src="hubs.js"></script>
 </body>
 </html>

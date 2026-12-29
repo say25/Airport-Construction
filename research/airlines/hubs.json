@@ -1,0 +1,159 @@
+[
+  {
+    "airline": "American",
+    "code": "AA",
+    "note": "Ten hubs named by the airline.",
+    "hubs": [
+      {"iata": "DFW", "role": "hub", "label": "Hub", "note": "Largest hub and headquarters"},
+      {"iata": "CLT", "role": "hub", "label": "Hub"},
+      {"iata": "ORD", "role": "hub", "label": "Hub"},
+      {"iata": "PHL", "role": "hub", "label": "Hub", "note": "Main transatlantic gateway"},
+      {"iata": "MIA", "role": "hub", "label": "Hub", "note": "Latin America and Caribbean gateway"},
+      {"iata": "PHX", "role": "hub", "label": "Hub"},
+      {"iata": "DCA", "role": "hub", "label": "Hub"},
+      {"iata": "LAX", "role": "hub", "label": "Hub"},
+      {"iata": "JFK", "role": "hub", "label": "Hub"},
+      {"iata": "LGA", "role": "hub", "label": "Hub"}
+    ]
+  },
+  {
+    "airline": "Delta",
+    "code": "DL",
+    "note": "Nine hubs; Austin, Raleigh-Durham and Cincinnati are focus cities.",
+    "hubs": [
+      {"iata": "ATL", "role": "hub", "label": "Hub", "note": "Largest hub and headquarters"},
+      {"iata": "DTW", "role": "hub", "label": "Hub"},
+      {"iata": "MSP", "role": "hub", "label": "Hub"},
+      {"iata": "SLC", "role": "hub", "label": "Hub"},
+      {"iata": "JFK", "role": "hub", "label": "Hub"},
+      {"iata": "LGA", "role": "hub", "label": "Hub"},
+      {"iata": "BOS", "role": "hub", "label": "Hub"},
+      {"iata": "LAX", "role": "hub", "label": "Hub"},
+      {"iata": "SEA", "role": "hub", "label": "Hub"},
+      {"iata": "AUS", "role": "focus", "label": "Focus city"},
+      {"iata": "RDU", "role": "focus", "label": "Focus city"},
+      {"iata": "CVG", "role": "focus", "label": "Focus city", "note": "Former hub"}
+    ]
+  },
+  {
+    "airline": "United",
+    "code": "UA",
+    "note": "Seven mainland hubs plus Guam.",
+    "hubs": [
+      {"iata": "ORD", "role": "hub", "label": "Hub", "note": "Headquarters"},
+      {"iata": "DEN", "role": "hub", "label": "Hub"},
+      {"iata": "IAH", "role": "hub", "label": "Hub"},
+      {"iata": "EWR", "role": "hub", "label": "Hub"},
+      {"iata": "SFO", "role": "hub", "label": "Hub", "note": "Main transpacific gateway"},
+      {"iata": "IAD", "role": "hub", "label": "Hub"},
+      {"iata": "LAX", "role": "hub", "label": "Hub"},
+      {"iata": "GUM", "role": "hub", "label": "Hub", "note": "Pacific island hub"}
+    ]
+  },
+  {
+    "airline": "Southwest",
+    "code": "WN",
+    "note": "Southwest does not name hubs; these are its operating bases.",
+    "source": "https://en.wikipedia.org/wiki/Southwest_Airlines",
+    "hubs": [
+      {"iata": "ATL", "role": "hub", "label": "Operating base"},
+      {"iata": "AUS", "role": "hub", "label": "Operating base", "note": "Crew base announced December 2025"},
+      {"iata": "BWI", "role": "hub", "label": "Operating base"},
+      {"iata": "MDW", "role": "hub", "label": "Operating base"},
+      {"iata": "DAL", "role": "hub", "label": "Operating base", "note": "Headquarters"},
+      {"iata": "DEN", "role": "hub", "label": "Operating base"},
+      {"iata": "HOU", "role": "hub", "label": "Operating base"},
+      {"iata": "LAS", "role": "hub", "label": "Operating base"},
+      {"iata": "LAX", "role": "hub", "label": "Operating base"},
+      {"iata": "BNA", "role": "hub", "label": "Operating base"},
+      {"iata": "OAK", "role": "hub", "label": "Operating base"},
+      {"iata": "MCO", "role": "hub", "label": "Operating base"},
+      {"iata": "PHX", "role": "hub", "label": "Operating base"}
+    ]
+  },
+  {
+    "airline": "Alaska",
+    "code": "AS",
+    "note": "West Coast hubs. Hawaiian is part of the same group and is listed separately.",
+    "hubs": [
+      {"iata": "SEA", "role": "hub", "label": "Hub", "note": "Largest hub and headquarters"},
+      {"iata": "PDX", "role": "hub", "label": "Hub"},
+      {"iata": "ANC", "role": "hub", "label": "Hub"},
+      {"iata": "SFO", "role": "hub", "label": "Hub"},
+      {"iata": "LAX", "role": "hub", "label": "Hub"},
+      {"iata": "SAN", "role": "hub", "label": "Hub"}
+    ]
+  },
+  {
+    "airline": "JetBlue",
+    "code": "B6",
+    "note": "JetBlue calls its main bases focus cities.",
+    "hubs": [
+      {"iata": "JFK", "role": "hub", "label": "Focus city", "note": "Largest base and headquarters"},
+      {"iata": "BOS", "role": "hub", "label": "Focus city"},
+      {"iata": "FLL", "role": "hub", "label": "Focus city"},
+      {"iata": "MCO", "role": "hub", "label": "Focus city"},
+      {"iata": "SJU", "role": "hub", "label": "Focus city"}
+    ]
+  },
+  {
+    "airline": "Hawaiian",
+    "code": "HA",
+    "note": "Part of Alaska Air Group.",
+    "hubs": [
+      {"iata": "HNL", "role": "hub", "label": "Hub"},
+      {"iata": "OGG", "role": "focus", "label": "Secondary hub"}
+    ]
+  },
+  {
+    "airline": "Frontier",
+    "code": "F9",
+    "note": "Operating bases; Frontier does not name hubs.",
+    "source": "https://en.wikipedia.org/wiki/Frontier_Airlines",
+    "hubs": [
+      {"iata": "ATL", "role": "hub", "label": "Operating base"},
+      {"iata": "MDW", "role": "hub", "label": "Operating base"},
+      {"iata": "ORD", "role": "hub", "label": "Operating base"},
+      {"iata": "CVG", "role": "hub", "label": "Operating base"},
+      {"iata": "CLE", "role": "hub", "label": "Operating base"},
+      {"iata": "DFW", "role": "hub", "label": "Operating base"},
+      {"iata": "DEN", "role": "hub", "label": "Operating base", "note": "Headquarters"},
+      {"iata": "LAS", "role": "hub", "label": "Operating base"},
+      {"iata": "MIA", "role": "hub", "label": "Operating base"},
+      {"iata": "MCO", "role": "hub", "label": "Operating base"},
+      {"iata": "PHL", "role": "hub", "label": "Operating base"},
+      {"iata": "PHX", "role": "hub", "label": "Operating base"},
+      {"iata": "SJU", "role": "hub", "label": "Operating base"},
+      {"iata": "TPA", "role": "hub", "label": "Operating base"},
+      {"iata": "TTN", "role": "hub", "label": "Operating base"}
+    ]
+  },
+  {
+    "airline": "Allegiant",
+    "code": "G4",
+    "note": "Operating bases, mostly at smaller airports.",
+    "source": "https://en.wikipedia.org/wiki/Allegiant_Air",
+    "hubs": [
+      {"iata": "ABE", "role": "hub", "label": "Operating base"},
+      {"iata": "ATW", "role": "hub", "label": "Operating base"},
+      {"iata": "AVL", "role": "hub", "label": "Operating base"},
+      {"iata": "CVG", "role": "hub", "label": "Operating base"},
+      {"iata": "VPS", "role": "hub", "label": "Operating base"},
+      {"iata": "DSM", "role": "hub", "label": "Operating base"},
+      {"iata": "FNT", "role": "hub", "label": "Operating base"},
+      {"iata": "FLL", "role": "hub", "label": "Operating base"},
+      {"iata": "GRR", "role": "hub", "label": "Operating base"},
+      {"iata": "IND", "role": "hub", "label": "Operating base"},
+      {"iata": "TYS", "role": "hub", "label": "Operating base"},
+      {"iata": "LAS", "role": "hub", "label": "Operating base", "note": "Headquarters"},
+      {"iata": "BNA", "role": "hub", "label": "Operating base"},
+      {"iata": "SFB", "role": "hub", "label": "Operating base"},
+      {"iata": "AZA", "role": "hub", "label": "Operating base"},
+      {"iata": "PIT", "role": "hub", "label": "Operating base"},
+      {"iata": "PVU", "role": "hub", "label": "Operating base"},
+      {"iata": "PGD", "role": "hub", "label": "Operating base"},
+      {"iata": "SRQ", "role": "hub", "label": "Operating base"},
+      {"iata": "PIE", "role": "hub", "label": "Operating base"}
+    ]
+  }
+]

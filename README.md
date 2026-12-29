@@ -6,7 +6,7 @@ airport lounges.
 
 ## Views
 
-The hamburger menu switches between five views. Each has its own URL hash, so a view can be
+The hamburger menu switches between seven views. Each has its own URL hash, so a view can be
 linked directly.
 
 | View | Hash | What it shows |
@@ -14,6 +14,7 @@ linked directly.
 | Construction map | `#map` (or an airport code such as `#RSW`) | Airports sized by 2025 passengers and colored by project spend. Select an airport for its gates, capacity, projects, grants, and traffic. |
 | Construction timeline | `#timeline` | One bar per project from construction start to opening. Sort by start year, cost, or airport; filter by status. |
 | Passenger chart | `#passengers` | Every airport as a bar by 2025 passengers, on a linear or log scale, with hub-size filters. |
+| Airline hub map | `#hubs` | One badge per airline at each airport it uses as a hub, main base, or focus city, with airline checkboxes. Covers American, Delta, United, Southwest, Alaska, JetBlue, Hawaiian, Frontier, and Allegiant. |
 | Lounge map | `#lounges` | Airports sized by total lounge square footage, with provider checkboxes and a year slider. |
 | Lounge timeline | `#lounge-timeline` | One dot per lounge in the year it opened or is due to open, grouped by provider or airport. Filter by provider type or by single provider. |
 | Lounges by airport | `#lounge-airports` | One row per airport and one column per lounge provider, with a dot per lounge. Select a column header to sort: the airport column steps through code A to Z, code Z to A, most lounges, and unsorted (busiest airport first), and a provider column sorts by that provider's lounge space; filter by provider type, single provider, and status. The provider selection is shared with the lounge timeline. |
@@ -34,10 +35,12 @@ separate projects.
   - `index.html`, `styles.css`
   - `app.js` — construction map, construction timeline, passenger chart, menu, and routing
   - `lounges.js` — lounge map, lounge timeline, and lounges by airport
+  - `hubs.js` — airline hub map
   - `data/airports.json` — 516 airports with coordinates and FAA boardings (2019, 2024, 2025)
   - `data/projects.json` — projects, start and opening years, costs, gate counts, and
     design-capacity figures per airport
   - `data/grants.json` — FAA Airport Terminal Program awards per airport
+  - `data/hubs.json` — hubs, main bases, and focus cities for nine airlines
   - `data/lounges.json` — 426 lounges with provider, size, opening year, and status
   - `data/states-10m.json`, `data/countries-50m.json` — map shapes
 - `research/` — the curated research files that feed the data files. Add or correct entries here.
@@ -73,7 +76,7 @@ static host.
 ## Rebuild the data
 
 ```bash
-cd scripts && python3 -I build_airports.py && python3 -I build_projects.py && python3 -I build_lounges.py
+cd scripts && python3 -I build_airports.py && python3 -I build_projects.py && python3 -I build_lounges.py && python3 -I build_hubs.py
 ```
 
 ## How the numbers are calculated
