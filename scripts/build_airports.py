@@ -43,6 +43,34 @@ def to_int(s):
         return None
 
 
+# The FAA lists the municipality an airport sits in (or, for a few, the airport's own name).
+# These are the cities travelers know the airports by.
+SERVED_CITY = {
+    "DFW": "Dallas-Fort Worth",
+    "SFO": "San Francisco",
+    "MSP": "Minneapolis-St. Paul",
+    "IAD": "Washington",
+    "DCA": "Washington",
+    "BWI": "Baltimore",
+    "RDU": "Raleigh-Durham",
+    "MSY": "New Orleans",
+    "SNA": "Orange County",
+    "CVG": "Cincinnati",
+    "BDL": "Hartford",
+    "RIC": "Richmond",
+    "PVD": "Providence",
+    "KOA": "Kona",
+    "TUS": "Tucson",
+    "TYS": "Knoxville",
+    "GSP": "Greenville-Spartanburg",
+    "PIE": "St. Petersburg-Clearwater",
+    "XNA": "Northwest Arkansas",
+    "VPS": "Destin-Fort Walton Beach",
+    "GUM": "Guam",
+    "JAC": "Jackson Hole",
+}
+
+
 def main():
     coords = load_coordinates()
     e19 = {}
@@ -63,7 +91,7 @@ def main():
             "id": locid,
             "iata": c[3] or locid,
             "name": r[5],
-            "city": r[4],
+            "city": SERVED_CITY.get(locid, r[4]),
             "st": r[2],
             "hub": r[7] if r[6] == "P" else "CS",
             "e25": to_int(r[8]),
