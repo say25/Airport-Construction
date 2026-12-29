@@ -37,7 +37,7 @@ separate projects.
   - `data/projects.json` — projects, start and opening years, costs, gate counts, and
     design-capacity figures per airport
   - `data/grants.json` — FAA Airport Terminal Program awards per airport
-  - `data/lounges.json` — 321 lounges with provider, size, opening year, and status
+  - `data/lounges.json` — 426 lounges with provider, size, opening year, and status
   - `data/states-10m.json`, `data/countries-50m.json` — map shapes
 - `research/` — the curated research files that feed the data files. Add or correct entries here.
   - `construction/` — projects by hub size (`large.json`, `medium.json`, `small.json`). An
@@ -46,7 +46,8 @@ separate projects.
   - `gates/` — current gate counts, by hub size
   - `grants/` — FAA Airport Terminal Program awards
   - `lounges/` — one file per lounge provider (`amex.json`, `united.json`, `delta.json`, …),
-    holding both open and announced lounges. Every `.json` file in the folder is read, so a
+    holding both open and announced lounges. `foreign_airlines.json` and `other_independents.json`
+    each cover many operators that share one checkbox on the site. Every `.json` file in the folder is read, so a
     new provider only needs a new file. `excluded.json` keeps entries set aside on purpose
     (renovations of lounges already listed, spaces that are not lounges) and is not read.
 - `scripts/` — Python 3 scripts (standard library only) that rebuild the data files.
