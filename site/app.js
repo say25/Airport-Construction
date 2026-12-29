@@ -763,6 +763,15 @@
   // ---------- views ----------
 
   const SITE_TITLE = "US Airports";
+  const SUBTITLES = {
+    map: "Capacity, construction and funding at every US commercial airport",
+    timeline: "Every dated construction project, from start to opening",
+    passengers: "Every US commercial airport by 2025 passengers",
+    hubs: "Where the largest US airlines base their networks",
+    lounges: "Airport lounges by provider, size and opening year",
+    "lounge-timeline": "When each airport lounge opened or is due to open",
+    "lounge-airports": "Which providers have lounges at each airport",
+  };
 
   /** The hash names the view: "passengers" or "lounges", otherwise the map with an optional airport code. */
   function route() {
@@ -774,6 +783,8 @@
       if (el.dataset.view === view) { el.setAttribute("aria-current", "page"); document.title = `${SITE_TITLE} - ${el.textContent}`; }
       else el.removeAttribute("aria-current");
     });
+    document.getElementById("page-title").textContent = document.title;
+    document.getElementById("page-subtitle").textContent = SUBTITLES[view];
     if (view === "passengers") { renderChart(); return; }
     if (view === "timeline") { renderTimeline(); return; }
     if (view === "lounge-airports") { if (window.LoungeView) window.LoungeView.showGrid(); return; }
