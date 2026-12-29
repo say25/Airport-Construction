@@ -762,6 +762,8 @@
 
   // ---------- views ----------
 
+  const SITE_TITLE = "US Airports";
+
   /** The hash names the view: "passengers" or "lounges", otherwise the map with an optional airport code. */
   function route() {
     const hash = location.hash.slice(1);
@@ -769,7 +771,8 @@
     const view = state.view = ["passengers", "lounges", "timeline", "lounge-timeline", "lounge-airports", "hubs"].includes(named) ? named : "map";
     for (const v of ["map", "passengers", "lounges", "timeline", "lounge-timeline", "lounge-airports", "hubs"]) document.getElementById("view-" + v).hidden = v !== view;
     document.querySelectorAll(".menu a").forEach((el) => {
-      if (el.dataset.view === view) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+      if (el.dataset.view === view) { el.setAttribute("aria-current", "page"); document.title = `${SITE_TITLE} - ${el.textContent}`; }
+      else el.removeAttribute("aria-current");
     });
     if (view === "passengers") { renderChart(); return; }
     if (view === "timeline") { renderTimeline(); return; }
