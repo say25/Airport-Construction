@@ -64,6 +64,9 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory site
 
 Then open http://127.0.0.1:8765.
 
+In VS Code, the "Serve site" launch profile (Run and Debug, or F5) starts the same server on port
+8766 and opens the site in your browser.
+
 The `site/` folder is fully static, so it can also be served as is by GitHub Pages or any
 static host.
 

@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Serve site",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "python3 -m http.server 8766 --bind 127.0.0.1 --directory site",
+      "cwd": "${workspaceFolder}",
+      "serverReadyAction": {
+        "pattern": "Serving HTTP on .* port ([0-9]+)",
+        "uriFormat": "http://127.0.0.1:%s/",
+        "action": "openExternally"
+      }
+    }
+  ]
+}
