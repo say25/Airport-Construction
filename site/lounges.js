@@ -87,6 +87,7 @@ window.LoungeView = (function () {
     const rank = (n) => { const i = ORDER.indexOf(n); return i < 0 ? ORDER.length : i; };
     providers = [...counts.values()].sort((x, y) => rank(x.name) - rank(y.name) || y.count - x.count);
     state.providers = new Set(providers.map((p) => p.name));
+    shown = new Set(state.providers);
 
     geo = {
       countries: topojson.feature(world, world.objects.countries).features.filter((f) => {
@@ -301,12 +302,38 @@ window.LoungeView = (function () {
   // ---------- timeline ----------
 
   const TL_FIRST = 2013;
-  const tl = { group: "provider", kinds: new Set(GROUPS.map(([k]) => k)), focus: null };
+  const tl = { group: "provider", focus: null };
+  // Providers shown in the timeline and the airport grid; the two views share one selection.
+  let shown = new Set();
   const tlRows = document.getElementById("ltl-rows");
   const tlTip = document.getElementById("ltl-tip");
   const dotSize = d3.scaleSqrt().domain([0, 40000]).range([6, 24]).clamp(true);
   let tlItems = [];
   let pendingCode = null;
+
+  /** One row of chips per provider type: the first chip switches the whole type, the rest one provider each. */
+  function providerChipsHtml() {
+    return GROUPS.map(([kind, label]) => {
+      const list = providers.filter((p) => p.kind === kind);
+      if (!list.length) return "";
+      const on = list.filter((p) => shown.has(p.name)).length;
+      return `<span class="chip-break"></span>
+        <button type="button" class="chip chip-group" data-kind="${kind}" aria-pressed="${on === list.length ? "true" : on ? "mixed" : "false"}" title="Show or hide all ${label.toLowerCase()}">${label}</button>` +
+        list.map((p) => `<button type="button" class="chip" data-provider="${esc(p.name)}" aria-pressed="${shown.has(p.name)}">${esc(p.name)}</button>`).join("");
+    }).join("");
+  }
+
+  function toggleProviders(b) {
+    if (b.dataset.provider) {
+      if (shown.has(b.dataset.provider)) shown.delete(b.dataset.provider); else shown.add(b.dataset.provider);
+      return true;
+    }
+    if (!b.dataset.kind) return false;
+    const names = providers.filter((p) => p.kind === b.dataset.kind).map((p) => p.name);
+    const allOn = names.every((n) => shown.has(n));
+    for (const n of names) { if (allOn) shown.delete(n); else shown.add(n); }
+    return true;
+  }
 
   const bySize = (x, y) => (y.l.sqft || 0) - (x.l.sqft || 0);
 
@@ -344,10 +371,8 @@ window.LoungeView = (function () {
     document.getElementById("ltl-controls").innerHTML =
       [["provider", "By provider"], ["airport", "By airport"]].map(([k, label]) =>
         `<button type="button" class="chip" data-group="${k}" aria-pressed="${tl.group === k}">${label}</button>`).join("") +
-      `<span class="chip-gap"></span>` +
-      GROUPS.map(([k, label]) =>
-        `<button type="button" class="chip" data-kind="${k}" aria-pressed="${tl.kinds.has(k)}">${label}</button>`).join("") +
-      (tl.focus ? `<span class="chip-gap"></span><button type="button" class="chip" data-clear aria-pressed="true" aria-label="Show all airports again">Only ${esc(tl.focus)} ✕</button>` : "");
+      (tl.focus ? `<span class="chip-gap"></span><button type="button" class="chip" data-clear aria-pressed="true" aria-label="Show all airports again">Only ${esc(tl.focus)} ✕</button>` : "") +
+      providerChipsHtml();
 
     const all = airports.flatMap((a) => a.lounges.map((l) => ({ a, l })));
     const last = Math.max(TODAY_YEAR + 4, d3.max(all, ({ l }) => yearOf(l) ?? 0));
@@ -358,7 +383,7 @@ window.LoungeView = (function () {
       if (y == null) return l.status === "open" ? "early" : "tbd";
       return y < TL_FIRST ? "early" : y;
     };
-    tlItems = all.filter(({ a, l }) => tl.kinds.has(l.kind) && (!tl.focus || a.iata === tl.focus));
+    tlItems = all.filter(({ a, l }) => shown.has(l.provider) && (!tl.focus || a.iata === tl.focus));
     const byAirport = tl.group === "airport";
     const groups = d3.groups(tlItems.map((x, i) => ({ ...x, i })), (x) => (byAirport ? x.a.iata : x.l.provider));
     if (byAirport) groups.sort((x, y) => y[1].length - x[1].length || d3.ascending(x[0], y[0]));
@@ -390,7 +415,7 @@ window.LoungeView = (function () {
     const b = ev.target.closest("button");
     if (!b) return;
     if (b.dataset.group) tl.group = b.dataset.group;
-    else if (b.dataset.kind) { tl.kinds.has(b.dataset.kind) ? tl.kinds.delete(b.dataset.kind) : tl.kinds.add(b.dataset.kind); }
+    else if (toggleProviders(b)) { /* selection updated */ }
     else if ("clear" in b.dataset) tl.focus = null;
     else return;
     renderTimeline();
@@ -401,23 +426,22 @@ window.LoungeView = (function () {
 
   // The airport header steps through these in order; "none" keeps the data order, busiest airport first.
   const AIRPORT_SORTS = ["none", "code", "code-desc", "count"];
-  const grid = { sort: "none", kinds: new Set(GROUPS.map(([k]) => k)), status: new Set(["open", "planned"]), focus: null };
+  const grid = { sort: "none", status: new Set(["open", "planned"]), focus: null };
   const gridRows = document.getElementById("lgr-rows");
   let gridItems = [];
 
   function renderGrid() {
     const chip = (attr, key, label, on) => `<button type="button" class="chip" data-${attr}="${key}" aria-pressed="${on}">${label}</button>`;
     document.getElementById("lgr-controls").innerHTML =
-      GROUPS.map(([k, label]) => chip("kind", k, label, grid.kinds.has(k))).join("") +
-      `<span class="chip-gap"></span>` +
       [["open", "Open"], ["planned", "Announced"]].map(([k, label]) => chip("status", k, label, grid.status.has(k))).join("") +
-      (grid.focus ? `<span class="chip-gap"></span><button type="button" class="chip" data-clear aria-pressed="true" aria-label="Show all airports again">Only ${esc(grid.focus)} ✕</button>` : "");
+      (grid.focus ? `<span class="chip-gap"></span><button type="button" class="chip" data-clear aria-pressed="true" aria-label="Show all airports again">Only ${esc(grid.focus)} ✕</button>` : "") +
+      providerChipsHtml();
 
     const statusOf = (l) => (l.status === "open" ? "open" : "planned");
     gridItems = airports.flatMap((a) => a.lounges.map((l) => ({ a, l })))
-      .filter(({ a, l }) => grid.kinds.has(l.kind) && grid.status.has(statusOf(l)) && (!grid.focus || a.iata === grid.focus))
+      .filter(({ a, l }) => shown.has(l.provider) && grid.status.has(statusOf(l)) && (!grid.focus || a.iata === grid.focus))
       .map((x, i) => ({ ...x, i }));
-    const cols = providers.filter((p) => grid.kinds.has(p.kind));
+    const cols = providers.filter((p) => shown.has(p.name));
     const perCol = d3.rollup(gridItems, (v) => v.length, (x) => x.l.provider);
     const rows = d3.groups(gridItems, (x) => x.a.iata);
     if (!AIRPORT_SORTS.includes(grid.sort) && !cols.some((p) => p.name === grid.sort)) grid.sort = "none";
@@ -451,7 +475,7 @@ window.LoungeView = (function () {
     const b = ev.target.closest("button");
     if (!b) return;
     const flip = (set, k) => (set.has(k) ? set.delete(k) : set.add(k));
-    if (b.dataset.kind) flip(grid.kinds, b.dataset.kind);
+    if (toggleProviders(b)) { /* selection updated */ }
     else if (b.dataset.status) flip(grid.status, b.dataset.status);
     else if ("clear" in b.dataset) grid.focus = null;
     else return;
