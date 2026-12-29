@@ -24,6 +24,11 @@ PROVIDER_NAMES = {
 CODE_ALIASES = {"PBI": "DJT", "BFM": "MOB"}
 FOREIGN_AIRLINES = {"Lufthansa", "Qatar Airways", "Korean Air", "Turkish Airlines", "Air France", "Virgin Atlantic", "Air India"}
 UNNAMED = {"Common-use", "Other"}
+# Files whose lounges share one checkbox on the site, whatever operator each record names.
+FILE_PROVIDER = {
+    "foreign_airlines.json": "Foreign airlines",
+    "other_independents.json": "Other independents",
+}
 
 # Upcoming lounges that replace or enlarge one already listed. Their published size is the new total,
 # so the existing lounge's size is subtracted when both are on the map: (airport, provider, name text) -> sq ft.
@@ -68,6 +73,7 @@ def main():
                 provider = "Foreign airlines"
             if provider in UNNAMED:
                 provider = "Operator not named"
+            provider = FILE_PROVIDER.get(name, provider)
             kind = "card" if provider in CARD else "airline" if provider in AIRLINE or provider == "Foreign airlines" else "other"
             lounge = {
                 "iata": code,
