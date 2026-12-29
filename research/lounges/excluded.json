@@ -118,5 +118,17 @@
   "status": "planned",
   "source": "https://viewfromthewing.com/there-are-92-airport-lounges-in-the-works-at-41-airports-but-doubling-the-seats-can-still-leave-you-waiting-in-line/",
   "note": "Reopening with about 50% more seats"
+ },
+ {
+  "iata": "MSP",
+  "provider": "Gameway",
+  "brand": "Portal Lounge",
+  "name": "Portal Lounge",
+  "location": "Terminal 1, post-security, junction of Concourses C and D",
+  "sqft": 3800,
+  "open_year": 2026,
+  "status": "open",
+  "source": "https://thepointsguy.com/news/new-portal-lounge/",
+  "note": "Priority Pass accepted; walk-up about $70. Gaming-focused lounge with buffet and bar, from the Gameway team; may not count as a traditional lounge."
  }
 ]
