@@ -324,6 +324,11 @@ button.tl-row:hover { background: var(--surface); }
 .ltl-head { position: sticky; top: -20px; z-index: 2; background: var(--ink); border-bottom-color: var(--line); align-items: end; }
 .ltl-head span { font: 400 10.5px var(--font-mono); color: var(--muted); text-align: center; }
 .ltl-head i { font-style: normal; }
+.lgr-head > span { padding: 0; }
+.lgr-head button { width: 100%; height: 100%; padding: 5px 3px; border: 0; background: none; color: var(--text); font: inherit; font-family: var(--font-body, inherit); line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.lgr-head button:hover, .lgr-head [aria-sort] button { color: var(--accent); }
+.lgr-head [aria-sort] b { color: var(--accent); }
+.lgr-head b { display: block; font: 400 10.5px var(--font-mono); color: var(--muted); }
 .ltl-dot { display: block; flex: none; padding: 0; border: 0; border-radius: 50%; }
 button.ltl-dot { cursor: pointer; }
 button.ltl-dot:hover { outline: 2px solid var(--text); outline-offset: 1px; }

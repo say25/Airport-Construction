@@ -1,5 +1,5 @@
 /* global d3, topojson */
-// Lounge map view: airports sized by the cumulative square footage of their lounges.
+// Lounge views: a map of airports sized by lounge square footage, a timeline, and an airport-by-provider grid.
 window.LoungeView = (function () {
   "use strict";
 
@@ -308,6 +308,38 @@ window.LoungeView = (function () {
   let tlItems = [];
   let pendingCode = null;
 
+  const bySize = (x, y) => (y.l.sqft || 0) - (x.l.sqft || 0);
+
+  function dotHtml({ a, l, i }) {
+    const d = l.sqft ? Math.round(dotSize(l.sqft)) : 10;
+    return `<button type="button" class="ltl-dot ${l.status === "open" ? "open" : "planned"}${l.sqft ? "" : " no-size"}" data-i="${i}" style="width:${d}px;height:${d}px" aria-label="${esc(`${l.provider} ${l.name}, ${a.iata}`)}"></button>`;
+  }
+
+  /** Dots in a grid open their airport on the lounge map and show a tooltip on hover. */
+  function wireDots(rows, tip, items) {
+    rows.addEventListener("click", (ev) => {
+      const b = ev.target.closest("button[data-i]");
+      if (!b) return;
+      pendingCode = items()[+b.dataset.i].a.iata;
+      location.hash = "lounges";
+    });
+    rows.addEventListener("pointerover", (ev) => {
+      const b = ev.target.closest("button[data-i]");
+      if (!b) { tip.hidden = true; return; }
+      const { a, l } = items()[+b.dataset.i];
+      const y = yearOf(l);
+      const open = l.status === "open";
+      tip.innerHTML = `<strong>${esc(a.iata)} · ${esc(l.name)}</strong>
+        <span>${esc(l.provider)} · ${esc(a.name)}<br>${open ? (y ? `Opened ${y}` : "Open, year not known") : (y ? `Announced, opens ${y}` : "Announced, no date yet")}
+        · ${l.sqft ? fmtInt(l.sqft) + " sq ft" : "size not published"}</span>`;
+      tip.hidden = false;
+      const r = b.getBoundingClientRect();
+      tip.style.left = Math.max(8, Math.min(r.right + 8, window.innerWidth - tip.offsetWidth - 8)) + "px";
+      tip.style.top = Math.max(8, r.top - tip.offsetHeight - 6) + "px";
+    });
+    rows.addEventListener("pointerleave", () => { tip.hidden = true; });
+  }
+
   function renderTimeline() {
     document.getElementById("ltl-controls").innerHTML =
       [["provider", "By provider"], ["airport", "By airport"]].map(([k, label]) =>
@@ -350,10 +382,7 @@ window.LoungeView = (function () {
         ? `<span class="code">${esc(key)}</span><span class="name">${esc(items[0].a.city || items[0].a.name)}</span>`
         : `<span class="name">${esc(key)}</span>`;
       return `<div class="ltl-row"><span class="ltl-label">${label}<b>${items.length}</b></span>${cols.map((c) =>
-        `<span class="ltl-cell${colClass(c)}">${(cells.get(c) || []).sort((x, y) => (y.l.sqft || 0) - (x.l.sqft || 0)).map(({ a, l, i }) => {
-          const d = l.sqft ? Math.round(dotSize(l.sqft)) : 10;
-          return `<button type="button" class="ltl-dot ${l.status === "open" ? "open" : "planned"}${l.sqft ? "" : " no-size"}" data-i="${i}" style="width:${d}px;height:${d}px" aria-label="${esc(`${l.provider} ${l.name}, ${a.iata}`)}"></button>`;
-        }).join("")}</span>`).join("")}</div>`;
+        `<span class="ltl-cell${colClass(c)}">${(cells.get(c) || []).sort(bySize).map(dotHtml).join("")}</span>`).join("")}</div>`;
     }).join("");
   }
 
@@ -366,27 +395,75 @@ window.LoungeView = (function () {
     else return;
     renderTimeline();
   });
-  tlRows.addEventListener("click", (ev) => {
-    const b = ev.target.closest("button[data-i]");
+  wireDots(tlRows, tlTip, () => tlItems);
+
+  // ---------- airports by provider ----------
+
+  // The airport header steps through these in order; "none" keeps the data order, busiest airport first.
+  const AIRPORT_SORTS = ["none", "code", "code-desc", "count"];
+  const grid = { sort: "none", kinds: new Set(GROUPS.map(([k]) => k)), status: new Set(["open", "planned"]), focus: null };
+  const gridRows = document.getElementById("lgr-rows");
+  let gridItems = [];
+
+  function renderGrid() {
+    const chip = (attr, key, label, on) => `<button type="button" class="chip" data-${attr}="${key}" aria-pressed="${on}">${label}</button>`;
+    document.getElementById("lgr-controls").innerHTML =
+      GROUPS.map(([k, label]) => chip("kind", k, label, grid.kinds.has(k))).join("") +
+      `<span class="chip-gap"></span>` +
+      [["open", "Open"], ["planned", "Announced"]].map(([k, label]) => chip("status", k, label, grid.status.has(k))).join("") +
+      (grid.focus ? `<span class="chip-gap"></span><button type="button" class="chip" data-clear aria-pressed="true" aria-label="Show all airports again">Only ${esc(grid.focus)} ✕</button>` : "");
+
+    const statusOf = (l) => (l.status === "open" ? "open" : "planned");
+    gridItems = airports.flatMap((a) => a.lounges.map((l) => ({ a, l })))
+      .filter(({ a, l }) => grid.kinds.has(l.kind) && grid.status.has(statusOf(l)) && (!grid.focus || a.iata === grid.focus))
+      .map((x, i) => ({ ...x, i }));
+    const cols = providers.filter((p) => grid.kinds.has(p.kind));
+    const perCol = d3.rollup(gridItems, (v) => v.length, (x) => x.l.provider);
+    const rows = d3.groups(gridItems, (x) => x.a.iata);
+    if (!AIRPORT_SORTS.includes(grid.sort) && !cols.some((p) => p.name === grid.sort)) grid.sort = "none";
+    // A provider column sorts by that provider's space; lounges with no published size still rank above none.
+    const inCol = (r) => r[1].filter((x) => x.l.provider === grid.sort);
+    const space = (r) => d3.sum(inCol(r), (x) => x.l.sqft || 0);
+    if (grid.sort === "code") rows.sort((x, y) => d3.ascending(x[0], y[0]));
+    else if (grid.sort === "code-desc") rows.sort((x, y) => d3.descending(x[0], y[0]));
+    else if (cols.some((p) => p.name === grid.sort)) rows.sort((x, y) => space(y) - space(x) || inCol(y).length - inCol(x).length || y[1].length - x[1].length || d3.ascending(x[0], y[0]));
+    else if (grid.sort === "count") rows.sort((x, y) => y[1].length - x[1].length || d3.ascending(x[0], y[0]));
+
+    const open = gridItems.filter(({ l }) => l.status === "open").length;
+    document.getElementById("lgr-count").textContent =
+      `${gridItems.length} lounges at ${rows.length} airports: ${open} open, ${gridItems.length - open} announced.`;
+
+    gridRows.style.setProperty("--ltl-cols", `minmax(96px, 150px) repeat(${cols.length}, minmax(0, 1fr))`);
+    const sorted = (on, dir) => (on ? ` aria-sort="${dir}"` : "");
+    const next = AIRPORT_SORTS[(Math.max(0, AIRPORT_SORTS.indexOf(grid.sort)) + 1) % AIRPORT_SORTS.length];
+    const mark = { code: "Airport ▲", "code-desc": "Airport ▼", count: "Lounges ▼" }[grid.sort] || "Airport";
+    const head = `<div class="ltl-row ltl-head lgr-head" role="row">
+      <span role="columnheader"${sorted(grid.sort === "code", "ascending")}${sorted(grid.sort === "code-desc" || grid.sort === "count", "descending")}><button type="button" data-sort="${next}" title="${{ code: "Sort by airport code, A to Z", "code-desc": "Sort by airport code, Z to A", count: "Sort by number of lounges", none: "Clear the sort" }[next]}">${mark}</button></span>${cols.map((p) =>
+      `<span role="columnheader"${sorted(grid.sort === p.name, "descending")}><button type="button" data-sort="${esc(p.name)}" title="Sort by ${esc(p.name)} lounge space">${esc(p.name)}<b>${perCol.get(p.name) || 0}${grid.sort === p.name ? " ▼" : ""}</b></button></span>`).join("")}</div>`;
+    gridRows.innerHTML = head + rows.map(([code, items]) => {
+      const cells = d3.group(items, (x) => x.l.provider);
+      return `<div class="ltl-row"><span class="ltl-label"><span class="code">${esc(code)}</span><span class="name">${esc(items[0].a.city || items[0].a.name)}</span><b>${items.length}</b></span>${cols.map((p) =>
+        `<span class="ltl-cell">${(cells.get(p.name) || []).sort(bySize).map(dotHtml).join("")}</span>`).join("")}</div>`;
+    }).join("") + (rows.length ? "" : `<p class="muted">No lounges match these filters.</p>`);
+  }
+
+  document.getElementById("lgr-controls").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
     if (!b) return;
-    pendingCode = tlItems[+b.dataset.i].a.iata;
-    location.hash = "lounges";
+    const flip = (set, k) => (set.has(k) ? set.delete(k) : set.add(k));
+    if (b.dataset.kind) flip(grid.kinds, b.dataset.kind);
+    else if (b.dataset.status) flip(grid.status, b.dataset.status);
+    else if ("clear" in b.dataset) grid.focus = null;
+    else return;
+    renderGrid();
   });
-  tlRows.addEventListener("pointerover", (ev) => {
-    const b = ev.target.closest("button[data-i]");
-    if (!b) { tlTip.hidden = true; return; }
-    const { a, l } = tlItems[+b.dataset.i];
-    const y = yearOf(l);
-    const open = l.status === "open";
-    tlTip.innerHTML = `<strong>${esc(a.iata)} · ${esc(l.name)}</strong>
-      <span>${esc(l.provider)} · ${esc(a.name)}<br>${open ? (y ? `Opened ${y}` : "Open, year not known") : (y ? `Announced, opens ${y}` : "Announced, no date yet")}
-      · ${l.sqft ? fmtInt(l.sqft) + " sq ft" : "size not published"}</span>`;
-    tlTip.hidden = false;
-    const r = b.getBoundingClientRect();
-    tlTip.style.left = Math.max(8, Math.min(r.right + 8, window.innerWidth - tlTip.offsetWidth - 8)) + "px";
-    tlTip.style.top = Math.max(8, r.top - tlTip.offsetHeight - 6) + "px";
+  gridRows.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-sort]");
+    if (!b) return;
+    grid.sort = grid.sort === b.dataset.sort ? "none" : b.dataset.sort;
+    renderGrid();
   });
-  tlRows.addEventListener("pointerleave", () => { tlTip.hidden = true; });
+  wireDots(gridRows, document.getElementById("lgr-tip"), () => gridItems);
 
   function ensureLoaded() {
     if (!ready) ready = load().then(() => true, (err) => { console.error(err); return false; });
@@ -409,6 +486,16 @@ window.LoungeView = (function () {
     focusTimeline(code) {
       tl.focus = code;
       renderTimeline();
+    },
+    focusGrid(code) {
+      grid.focus = code;
+      renderGrid();
+    },
+    showGrid() {
+      ensureLoaded().then((ok) => {
+        if (ok) renderGrid();
+        else gridRows.textContent = "The lounge data could not be loaded.";
+      });
     },
     showTimeline() {
       ensureLoaded().then((ok) => {

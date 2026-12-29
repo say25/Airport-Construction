@@ -16,6 +16,7 @@ linked directly.
 | Passenger chart | `#passengers` | Every airport as a bar by 2025 passengers, on a linear or log scale, with hub-size filters. |
 | Lounge map | `#lounges` | Airports sized by total lounge square footage, with provider checkboxes and a year slider. |
 | Lounge timeline | `#lounge-timeline` | One dot per lounge in the year it opened or is due to open, grouped by provider or airport. |
+| Lounges by airport | `#lounge-airports` | One row per airport and one column per lounge provider, with a dot per lounge. Select a column header to sort: the airport column steps through code A to Z, code Z to A, most lounges, and unsorted (busiest airport first), and a provider column sorts by that provider's lounge space; filter by provider type and status. |
 
 ### Construction map year slider
 
@@ -32,7 +33,7 @@ separate projects.
 - `site/` — the page itself. Plain HTML, CSS, and JavaScript; no build step.
   - `index.html`, `styles.css`
   - `app.js` — construction map, construction timeline, passenger chart, menu, and routing
-  - `lounges.js` — lounge map and lounge timeline
+  - `lounges.js` — lounge map, lounge timeline, and lounges by airport
   - `data/airports.json` — 516 airports with coordinates and FAA boardings (2019, 2024, 2025)
   - `data/projects.json` — projects, start and opening years, costs, gate counts, and
     design-capacity figures per airport

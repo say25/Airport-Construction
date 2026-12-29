@@ -22,6 +22,7 @@
       <a href="#passengers" data-view="passengers">Passenger chart</a>
       <a href="#lounges" data-view="lounges">Lounge map</a>
       <a href="#lounge-timeline" data-view="lounge-timeline">Lounge timeline</a>
+      <a href="#lounge-airports" data-view="lounge-airports">Lounges by airport</a>
     </nav>
   </div>
   <div class="brand">
@@ -135,6 +136,23 @@
   </div>
   <div class="ltl" id="ltl-rows"></div>
   <div id="ltl-tip" class="tooltip" hidden></div>
+</main>
+
+<main class="chart-view" id="view-lounge-airports" hidden>
+  <div class="chart-head">
+    <h2>Lounges by airport</h2>
+    <p class="muted">One row per airport, one column per lounge provider, one dot per lounge. Hover a dot for details; select it to open that airport on the lounge map.</p>
+    <div class="chips" id="lgr-controls" role="group" aria-label="Sort and filter lounges"></div>
+    <div class="tl-legend" aria-label="Legend">
+      <span><i class="ltl-dot open" style="width:12px;height:12px"></i>Open</span>
+      <span><i class="ltl-dot planned" style="width:12px;height:12px"></i>Announced</span>
+      <span><i class="ltl-dot open no-size" style="width:12px;height:12px"></i>Size not published</span>
+      <span><i class="ltl-dot open" style="width:8px;height:8px"></i><i class="ltl-dot open" style="width:15px;height:15px"></i><i class="ltl-dot open" style="width:24px;height:24px"></i>2,500 · 15,000 · 40,000+ sq ft</span>
+    </div>
+    <p class="muted small" id="lgr-count"></p>
+  </div>
+  <div class="ltl" id="lgr-rows"></div>
+  <div id="lgr-tip" class="tooltip" hidden></div>
 </main>
 
 <main class="chart-view" id="view-passengers" hidden>

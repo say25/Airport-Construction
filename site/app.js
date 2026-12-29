@@ -506,7 +506,7 @@
   function runSearch() {
     const q = search.value.trim().toLowerCase();
     if (!q) { results.hidden = true; return; }
-    const lounge = state.view === "lounges" || state.view === "lounge-timeline";
+    const lounge = state.view.startsWith("lounge");
     const pool = lounge ? airports.filter((a) => window.LoungeView && window.LoungeView.has(a.iata))
       : state.view === "timeline" ? airports.filter((a) => a.projects.some(onTimeline))
       : airports;
@@ -532,6 +532,7 @@
     const code = b.dataset.code;
     if (state.view === "lounges") window.LoungeView.select(code);
     else if (state.view === "lounge-timeline") window.LoungeView.focusTimeline(code);
+    else if (state.view === "lounge-airports") window.LoungeView.focusGrid(code);
     else if (state.view === "timeline") { state.tlFocus = code; renderTimeline(); }
     else if (state.view === "passengers") { state.chartFocus = code; renderChart(); }
     else location.hash = code;
@@ -763,13 +764,14 @@
   function route() {
     const hash = location.hash.slice(1);
     const named = hash.toLowerCase();
-    const view = state.view = ["passengers", "lounges", "timeline", "lounge-timeline"].includes(named) ? named : "map";
-    for (const v of ["map", "passengers", "lounges", "timeline", "lounge-timeline"]) document.getElementById("view-" + v).hidden = v !== view;
+    const view = state.view = ["passengers", "lounges", "timeline", "lounge-timeline", "lounge-airports"].includes(named) ? named : "map";
+    for (const v of ["map", "passengers", "lounges", "timeline", "lounge-timeline", "lounge-airports"]) document.getElementById("view-" + v).hidden = v !== view;
     document.querySelectorAll(".menu a").forEach((el) => {
       if (el.dataset.view === view) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
     });
     if (view === "passengers") { renderChart(); return; }
     if (view === "timeline") { renderTimeline(); return; }
+    if (view === "lounge-airports") { if (window.LoungeView) window.LoungeView.showGrid(); return; }
     if (view === "lounge-timeline") { if (window.LoungeView) window.LoungeView.showTimeline(); return; }
     if (view === "lounges") { if (window.LoungeView) window.LoungeView.show(); return; }
     layout();
