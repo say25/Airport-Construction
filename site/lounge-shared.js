@@ -1,5 +1,6 @@
 /* global d3 */
 // Lounge data and the pieces the lounge map, lounge timeline and lounges-by-airport views share.
+import { AIRLINE_CODES } from "./constants.js";
 import * as Filters from "./filters.js";
 import { escapeHtml, formatInteger, getJson, renderChip } from "./shared.js";
 
@@ -7,6 +8,12 @@ const LAST_YEAR = 2030;
 const TODAY_YEAR = Math.min(new Date().getFullYear(), LAST_YEAR);
 const GROUPS = [["card", "Card issuers"], ["airline", "Airlines"], ["other", "Other operators"]];
 const ORDER = ["Amex", "Chase", "Capital One", "United", "American", "Delta", "Alaska", "Southwest", "JetBlue", "Hawaiian"];
+// Column headings for narrow screens: airlines use their IATA code, everyone else a short name.
+const SHORT_NAMES = {
+  ...AIRLINE_CODES, "Capital One": "Cap1", "Foreign airlines": "Intl", Escape: "Esc", "Other independents": "Indie",
+  "The Club": "Club", "Operator not named": "Other", "Plaza Premium": "Plaza",
+};
+const getShortName = (name) => SHORT_NAMES[name] || name;
 
 // Filled in place by load(), so views can hold on to these from the start.
 const airports = [];    // airports that have at least one lounge on record
@@ -171,6 +178,6 @@ function takePending() {
 }
 
 export {
-  LAST_YEAR, TODAY_YEAR, GROUPS, airports, byCode, providers, shown, load, getYear,
+  LAST_YEAR, TODAY_YEAR, GROUPS, airports, byCode, providers, shown, load, getYear, getShortName,
   renderProviderChips, toggleProviders, renderCell, wireDots, has, takePending,
 };

@@ -1,6 +1,6 @@
 // Airline hub map side panel: the overview with airline checkboxes, and one airport's details.
 import { AIRLINE_COLORS } from "./constants.js";
-import { escapeHtml, formatPassengers, formatShare, getPassengers, renderTile, renderAirportHead, renderShareBars } from "./shared.js";
+import { escapeHtml, formatPassengers, formatShare, getPassengers, renderTile, renderFold, renderAirportHead, renderShareBars } from "./shared.js";
 import { state, airlines, airports, byCode, shares, getShownEntries, getShareText } from "./hubs-state.js";
 
 const panel = document.getElementById("hub-panel");
@@ -55,6 +55,15 @@ function renderOverview() {
   const shown = airports.filter((airport) => getShownEntries(airport).length);
   const shared = shown.filter((airport) => getShownEntries(airport).length > 1).length;
   const lists = airlines.filter((airline) => state.airlines.has(airline.code)).map(renderAirlineHubs).join("");
+  const filters = `
+    <div class="check-actions">
+      <button type="button" class="chip" id="hub-all">Select all</button>
+      <button type="button" class="chip" id="hub-none">Clear all</button>
+    </div>
+    <fieldset class="checks hub-checks">
+      <legend class="visually-hidden">Airlines shown</legend>
+      ${airlines.map(renderAirlineCheck).join("")}
+    </fieldset>`;
   return `
     <h2>Airline hubs</h2>
     <p class="muted">Where the largest US airlines base their networks. Select an airport for details.</p>
@@ -63,15 +72,7 @@ function renderOverview() {
       ${renderTile(shared, "shared by two or more airlines")}
     </div>
 
-    <h3>Airlines</h3>
-    <div class="check-actions">
-      <button type="button" class="chip" id="hub-all">Select all</button>
-      <button type="button" class="chip" id="hub-none">Clear all</button>
-    </div>
-    <fieldset class="checks hub-checks">
-      <legend class="visually-hidden">Airlines shown</legend>
-      ${airlines.map(renderAirlineCheck).join("")}
-    </fieldset>
+    ${renderFold("Airlines", `${state.airlines.size} of ${airlines.length} shown`, state.filtersOpen, filters)}
 
     <h3>Hubs by airline</h3>
     ${lists || `<p class="muted">No airline selected.</p>`}

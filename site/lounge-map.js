@@ -2,13 +2,16 @@
 // Lounge map: airports sized by lounge square footage, with a provider filter and a detail panel.
 import * as Filters from "./filters.js";
 import * as Basemap from "./basemap.js";
-import { escapeHtml, getSafeUrl, formatInteger, renderTile, renderAirportHead, renderSourceLink } from "./shared.js";
+import { escapeHtml, getSafeUrl, formatInteger, renderTile, renderFold, isStacked, renderAirportHead, renderSourceLink } from "./shared.js";
 import { LAST_YEAR, TODAY_YEAR, GROUPS, airports, byCode, providers, getYear, load as loadLounges, takePending } from "./lounge-shared.js";
 
 const POSITION_ALL = LAST_YEAR + 1;
 
 const saved = Filters.saved("lounges");
-const state = { position: TODAY_YEAR, providers: new Set(), selected: null };
+const state = {
+  position: TODAY_YEAR, providers: new Set(), selected: null, filtersOpen: saved.filtersOpen ?? !isStacked(),
+  closedGroups: Filters.set(saved.closedGroups, GROUPS.map(([kind]) => kind), []),
+};
 let ready = null;
 let zoomScale = 1;
 
@@ -58,7 +61,7 @@ const getNetSqft = (lounge) => (lounge.sqft ? Math.max(0, lounge.sqft - (lounge.
 function setup() {
   const names = providers.map((provider) => provider.name);
   state.providers = Filters.set(saved.providers, names, names);
-  Filters.register("lounges", () => ({ position: state.position, providers: [...state.providers] }));
+  Filters.register("lounges", () => ({ position: state.position, providers: [...state.providers], filtersOpen: state.filtersOpen, closedGroups: [...state.closedGroups] }));
 
   dotLayer.selectAll("circle").data(airports, (airport) => airport.iata).join("circle")
     .attr("class", "lounge-dot")
@@ -133,10 +136,15 @@ function renderFilters() {
     if (!list.length) {
       return "";
     }
+    const open = !state.closedGroups.has(kind);
+    const shown = list.filter((provider) => state.providers.has(provider.name)).length;
     return `
       <fieldset class="checks">
-        <legend>${label}</legend>
-        ${list.map(renderProviderCheck).join("")}
+        <legend>
+          <button type="button" class="fold-legend" data-group="${kind}" aria-expanded="${open}">${label}</button>
+          ${open ? "" : `<span>${shown} of ${list.length} shown</span>`}
+        </legend>
+        ${open ? list.map(renderProviderCheck).join("") : ""}
       </fieldset>`;
   }).join("");
 }
@@ -178,6 +186,12 @@ function renderOverview() {
   const lounges = shown.flatMap(getLounges);
   const sized = lounges.filter((lounge) => lounge.sqft);
   const text = getOverviewText();
+  const filters = `
+    <div class="check-actions">
+      <button type="button" class="chip" id="prov-all">Select all</button>
+      <button type="button" class="chip" id="prov-none">Clear all</button>
+    </div>
+    ${renderFilters()}`;
   return `
     <h2>${text.heading}</h2>
     <p class="muted">${text.note}</p>
@@ -186,12 +200,7 @@ function renderOverview() {
       ${renderTile(formatSqft(d3.sum(sized, getNetSqft)), `published size, from ${sized.length} lounges`)}
     </div>
 
-    <h3>Lounge providers</h3>
-    <div class="check-actions">
-      <button type="button" class="chip" id="prov-all">Select all</button>
-      <button type="button" class="chip" id="prov-none">Clear all</button>
-    </div>
-    ${renderFilters()}
+    ${renderFold("Lounge providers", `${state.providers.size} of ${providers.length} shown`, state.filtersOpen, filters)}
 
     <h3>Airports by lounge space</h3>
     <ol class="rank">
@@ -275,6 +284,12 @@ function refresh() {
 }
 
 panel.addEventListener("click", (event) => {
+  const summary = event.target.closest("summary");
+  if (summary) {
+    // The browser flips the section after this click, so its state now is the opposite of where it will be.
+    state.filtersOpen = !summary.parentElement.open;
+    return;
+  }
   const button = event.target.closest("button");
   if (!button) {
     return;
@@ -284,6 +299,12 @@ panel.addEventListener("click", (event) => {
   }
   if (button.id === "lounge-back") {
     return select(null);
+  }
+  if (button.dataset.group) {
+    if (!state.closedGroups.delete(button.dataset.group)) {
+      state.closedGroups.add(button.dataset.group);
+    }
+    return renderPanel(true);
   }
   if (button.id === "prov-all") {
     state.providers = new Set(providers.map((provider) => provider.name));

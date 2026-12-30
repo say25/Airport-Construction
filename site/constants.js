@@ -10,7 +10,7 @@ export const HUB_LABELS = { L: "Large hub", M: "Medium hub", S: "Small hub", N: 
 
 // Brand colors by airline code, lightened where needed to hold up on the dark map.
 export const AIRLINE_COLORS = { AA: "#e5484d", DL: "#9a6cf0", UA: "#3d85f0", WN: "#f0b323", AS: "#00a99d", B6: "#5cc8ff", HA: "#e24d9c", F9: "#6cc24a", G4: "#f47b20" };
-const AIRLINE_CODES = { American: "AA", Delta: "DL", United: "UA", Southwest: "WN", Alaska: "AS", JetBlue: "B6", Hawaiian: "HA", Frontier: "F9", Allegiant: "G4" };
+export const AIRLINE_CODES = { American: "AA", Delta: "DL", United: "UA", Southwest: "WN", Alaska: "AS", JetBlue: "B6", Hawaiian: "HA", Frontier: "F9", Allegiant: "G4" };
 
 /** The brand color for an airline name as the share data spells it, or undefined for any other carrier. */
 export const getAirlineColor = (name) => AIRLINE_COLORS[AIRLINE_CODES[name]];

@@ -42,6 +42,19 @@ const renderTile = (value, label) => `
     <span>${label}</span>
   </div>`;
 
+/** A panel section that folds down to its heading and a one-line summary of what is inside. */
+const renderFold = (title, summary, open, body) => `
+  <details class="fold"${open ? " open" : ""}>
+    <summary>
+      <h3>${title}</h3>
+      <span class="muted small">${summary}</span>
+    </summary>
+    ${body}
+  </details>`;
+
+/** Whether the panel sits under the map instead of beside it; long filter lists start folded there. */
+const isStacked = () => matchMedia("(max-width: 860px)").matches;
+
 function renderAirportHead(airport, extra = "") {
   return `
     <div class="airport-head">
@@ -120,5 +133,5 @@ export {
   airports, byCode, shares, load, getJson,
   escapeHtml, getSafeUrl, getHost, getPassengers,
   formatInteger, formatMillions, formatPassengers, formatPercent, formatMoney, formatShare,
-  renderChip, renderClearChip, renderTile, renderAirportHead, renderSourceLink, renderShareBars,
+  renderChip, renderClearChip, renderTile, renderFold, isStacked, renderAirportHead, renderSourceLink, renderShareBars,
 };

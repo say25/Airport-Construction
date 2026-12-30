@@ -2,7 +2,7 @@
 // Lounges by airport: one row per airport and one column per provider.
 import * as Filters from "./filters.js";
 import { escapeHtml, renderChip, renderClearChip } from "./shared.js";
-import { airports, providers, shown, renderProviderChips, toggleProviders, renderCell, wireDots, load as loadLounges } from "./lounge-shared.js";
+import { airports, providers, shown, getShortName, renderProviderChips, toggleProviders, renderCell, wireDots, load as loadLounges } from "./lounge-shared.js";
 
 const saved = Filters.saved("lounge-airports");
 // The airport header steps through these in order; "none" keeps the data order, busiest airport first.
@@ -56,7 +56,11 @@ function renderProviderHeader(provider, count) {
   const sorted = state.sort === provider.name;
   return `
     <span role="columnheader"${sorted ? ` aria-sort="descending"` : ""}>
-      <button type="button" data-sort="${name}" title="Sort by ${name} lounge space">${name}<b>${count}${sorted ? " ▼" : ""}</b></button>
+      <button type="button" data-sort="${name}" title="Sort by ${name} lounge space">
+        <span class="lgr-full">${name}</span>
+        <abbr class="lgr-short" title="${name}">${escapeHtml(getShortName(provider.name))}</abbr>
+        <b>${count}${sorted ? " ▼" : ""}</b>
+      </button>
     </span>`;
 }
 

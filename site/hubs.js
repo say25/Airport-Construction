@@ -157,6 +157,12 @@ function select(code) {
 }
 
 panel.addEventListener("click", (event) => {
+  const summary = event.target.closest("summary");
+  if (summary) {
+    // The browser flips the section after this click, so its state now is the opposite of where it will be.
+    state.filtersOpen = !summary.parentElement.open;
+    return;
+  }
   const button = event.target.closest("button");
   if (!button) {
     return;

@@ -139,7 +139,7 @@ alike:
   When an attribute value or a piece of text needs logic, work it out in a `const` above the
   template instead of inside it.
 - Reuse the shared pieces in `shared.js` before writing markup again: `renderChip`,
-  `renderClearChip`, `renderTile`, `renderAirportHead`, `renderSourceLink`, `renderShareBars`.
+  `renderClearChip`, `renderTile`, `renderFold`, `renderAirportHead`, `renderSourceLink`, `renderShareBars`.
 - **Escape every value that comes from data** with the escaping helper before it goes into
   HTML, including attributes. Pass links through the URL check and skip the link if it fails.
 - Listen on a container and find the target with `event.target.closest(...)`. Carry what the
