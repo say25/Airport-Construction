@@ -131,7 +131,8 @@
         <span><i class="hub-badge focus" style="--c:#9a6cf0">DL</i>Secondary focus city</span>
       </div>
       <label class="legend-toggle"><input type="checkbox" id="hub-pies"> Show passenger share pies</label>
-      <div class="legend-note">Each pie splits an airport's passengers by carrier, in airline colors; gray is other carriers. Zoom in to separate crowded cities; zoom out for Alaska, Hawaii and San Juan.</div>
+      <button type="button" class="chip fold-toggle info-toggle" aria-label="About this map" aria-expanded="false" aria-controls="hub-note">i</button>
+      <div class="legend-note" id="hub-note">Each pie splits an airport's passengers by carrier, in airline colors; gray is other carriers. Zoom in to separate crowded cities; zoom out for Alaska, Hawaii and San Juan.</div>
     </div>
   </section>
 
@@ -160,7 +161,7 @@
   <div class="chart-head">
     <h2>Airport lounge timeline</h2>
     <p class="muted">One dot per lounge, placed in the year it opened or is due to open. Hover a dot for details; select it to open that airport on the lounge map.</p>
-    <button type="button" class="chip filter-toggle" aria-expanded="false" aria-controls="ltl-controls">Filters</button>
+    <button type="button" class="chip fold-toggle" aria-expanded="false" aria-controls="ltl-controls">Filters</button>
     <div class="chips" id="ltl-controls" role="group" aria-label="Group and filter lounges"></div>
     <div class="tl-legend" aria-label="Legend">
       <span><i class="ltl-dot open" style="width:12px;height:12px"></i>Open</span>
@@ -178,7 +179,7 @@
   <div class="chart-head">
     <h2>Lounges by airport</h2>
     <p class="muted">One row per airport, one column per lounge provider, one dot per lounge. Hover a dot for details; select it to open that airport on the lounge map.</p>
-    <button type="button" class="chip filter-toggle" aria-expanded="false" aria-controls="lgr-controls">Filters</button>
+    <button type="button" class="chip fold-toggle" aria-expanded="false" aria-controls="lgr-controls">Filters</button>
     <div class="chips" id="lgr-controls" role="group" aria-label="Sort and filter lounges"></div>
     <div class="tl-legend" aria-label="Legend">
       <span><i class="ltl-dot open" style="width:12px;height:12px"></i>Open</span>

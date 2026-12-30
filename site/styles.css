@@ -232,6 +232,7 @@ button, input { font: inherit; color: inherit; }
   }
   .timeline { order: 1; }
   .legend { order: 2; }
+  .map-wrap:not(:has(.timeline)) .legend { grid-column: 1 / -1; }
   .legend-ramp, .legend-ticks { max-width: 320px; }
   .panel { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
 }
@@ -275,7 +276,7 @@ button, input { font: inherit; color: inherit; }
 .chart-head p { margin: 6px 0 0; max-width: 65ch; }
 .chart-head .chips { margin-top: 14px; }
 .bars { margin-top: 10px; }
-.filter-toggle { display: none; }
+.fold-toggle { display: none; }
 .chip-gap { width: 12px; }
 .chip-break { flex-basis: 100%; height: 0; }
 .chip-group { min-width: 116px; font-weight: 600; }
@@ -373,10 +374,12 @@ button.ltl-dot:hover { outline: 2px solid var(--text); outline-offset: 1px; }
 .ltl-dot.no-size { background: transparent; border: 1.5px dashed currentColor; }
 @media (max-width: 1000px) { .ltl-head i { display: none; } }
 @media (max-width: 860px) {
-  .ltl { overflow-x: auto; overscroll-behavior-x: contain; }
+  /* The grid is wider than the screen, so it scrolls in both directions inside its own box:
+     that keeps the header row pinned to the top and the row labels pinned to the left. */
+  .ltl { overflow: auto; max-height: 100dvh; overscroll-behavior-x: contain; }
   .ltl-row { min-width: 820px; }
-  .ltl-head { position: static; }
-  /* The grid scrolls sideways, so the row labels stay pinned to the left edge. */
+  .ltl-head { top: 0; z-index: 3; }
+  .ltl-head > :first-child { align-self: stretch; }
   .ltl-row > :first-child { position: sticky; left: 0; z-index: 1; background: var(--ink); border-right: 1px solid var(--line); }
 }
 
@@ -417,19 +420,23 @@ button.ltl-dot:hover { outline: 2px solid var(--text); outline-offset: 1px; }
   .site-footer { padding: 6px 12px; }
   .legend, .timeline { padding: 10px 12px; }
 }
-/* Long filter lists fold behind one button so the chart starts near the top of a phone screen. */
+/* Long filter lists and notes fold behind one button so the chart starts near the top of a phone screen. */
 @media (max-width: 700px) {
-  .filter-toggle { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; }
-  .filter-toggle::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -2px; }
-  .filter-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--text); }
-  .filter-toggle[aria-expanded="true"]::after { rotate: 225deg; translate: 0 2px; }
-  .filter-toggle[aria-expanded="false"] + .chips { display: none; }
-  .chart-head .filter-toggle + .chips { margin-top: 8px; }
+  .fold-toggle { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .fold-toggle::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -2px; }
+  .fold-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--text); }
+  .fold-toggle[aria-expanded="true"]::after { rotate: 225deg; translate: 0 2px; }
+  .fold-toggle[aria-expanded="false"] + * { display: none; }
+  .legend:has(.info-toggle) { position: relative; }
+  .chip.info-toggle { position: absolute; top: 10px; right: 12px; justify-content: center; width: 28px; height: 28px; margin: 0; padding: 0; border-radius: 50%; font: 600 14px/1 var(--font-mono); }
+  .info-toggle::after { content: none; }
+  .chart-head .fold-toggle + .chips { margin-top: 8px; }
 }
 /* Fingers need bigger targets than a mouse pointer, and iOS zooms the page for inputs under 16px. */
 @media (pointer: coarse) {
   .search input { font-size: 16px; }
   .menu-button, .search-toggle { width: 40px; height: 40px; }
+  .chip.info-toggle { width: 36px; height: 36px; top: 6px; right: 8px; }
   .menu-button { padding: 0 10px; }
   .menu a { padding: 12px; }
   .map-controls button { width: 40px; height: 40px; font-size: 18px; }

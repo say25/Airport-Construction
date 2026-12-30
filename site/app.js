@@ -31,7 +31,7 @@ function setSearchOpen(open) {
 }
 searchToggle.addEventListener("click", () => setSearchOpen(!topbar.classList.contains("searching")));
 
-for (const toggle of document.querySelectorAll(".filter-toggle")) {
+for (const toggle of document.querySelectorAll(".fold-toggle")) {
   toggle.addEventListener("click", () => {
     toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
   });

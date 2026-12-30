@@ -195,8 +195,8 @@ alike:
 - State is expressed through attributes the page already sets (`aria-pressed`, `hidden`,
   `aria-current`), not through extra state classes where an attribute exists.
 - Every view has to work from a 320px-wide phone up to a desktop. The side panel stacks under
-  the map at 860px; at 700px the search collapses to an icon and long filter lists fold behind
-  a `filter-toggle` button. Size with `clamp()`, `%`, and
+  the map at 860px; at 700px the search collapses to an icon and long filter lists and notes fold behind
+  a `fold-toggle` button. Size with `clamp()`, `%`, and
   `dvh` before adding a breakpoint, and check that the page never scrolls sideways.
 - Small-screen and touch overrides (`max-width: 480px`, `pointer: coarse`) stay in the last
   section of `styles.css` so they win over the rules above them. Touch targets are at least
