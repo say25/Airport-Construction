@@ -1,7 +1,7 @@
 /* global d3 */
 // Lounge data and the pieces the lounge map, lounge timeline and lounges-by-airport views share.
 import * as Filters from "./filters.js";
-import { esc, fmtInt, getJson } from "./shared.js";
+import { escapeHtml, formatInteger, getJson } from "./shared.js";
 
 const LAST_YEAR = 2030;
 const TODAY_YEAR = Math.min(new Date().getFullYear(), LAST_YEAR);
@@ -18,7 +18,7 @@ let ready = null;
 let pendingCode = null;
 
 /** The year a lounge counts from. Announced lounges whose date has slipped past count from next year. */
-function yearOf(lounge) {
+function getYear(lounge) {
   if (lounge.status === "open") {
     return lounge.open_year;
   }
@@ -84,7 +84,7 @@ function renderProviderChips() {
     const on = list.filter((provider) => shown.has(provider.name)).length;
     return `<span class="chip-break"></span>
       <button type="button" class="chip chip-group" data-kind="${kind}" aria-pressed="${on === list.length ? "true" : on ? "mixed" : "false"}" title="Show or hide all ${label.toLowerCase()}">${label}</button>` +
-      list.map((provider) => `<button type="button" class="chip" data-provider="${esc(provider.name)}" aria-pressed="${shown.has(provider.name)}">${esc(provider.name)}</button>`).join("");
+      list.map((provider) => `<button type="button" class="chip" data-provider="${escapeHtml(provider.name)}" aria-pressed="${shown.has(provider.name)}">${escapeHtml(provider.name)}</button>`).join("");
   }).join("");
 }
 
@@ -113,15 +113,15 @@ function toggleProviders(button) {
 }
 
 const dotSize = d3.scaleSqrt().domain([0, 40000]).range([6, 24]).clamp(true);
-const bySize = (left, right) => (right.lounge.sqft || 0) - (left.lounge.sqft || 0);
+const compareBySize = (left, right) => (right.lounge.sqft || 0) - (left.lounge.sqft || 0);
 
 function renderDot({ airport, lounge, index }) {
   const size = lounge.sqft ? Math.round(dotSize(lounge.sqft)) : 10;
-  return `<button type="button" class="ltl-dot ${lounge.status === "open" ? "open" : "planned"}${lounge.sqft ? "" : " no-size"}" data-i="${index}" style="width:${size}px;height:${size}px" aria-label="${esc(`${lounge.provider} ${lounge.name}, ${airport.iata}`)}"></button>`;
+  return `<button type="button" class="ltl-dot ${lounge.status === "open" ? "open" : "planned"}${lounge.sqft ? "" : " no-size"}" data-i="${index}" style="width:${size}px;height:${size}px" aria-label="${escapeHtml(`${lounge.provider} ${lounge.name}, ${airport.iata}`)}"></button>`;
 }
 
 /** Dots in a grid open their airport on the lounge map and show a tooltip on hover. */
-function wireDots(rows, tip, items) {
+function wireDots(rows, tooltip, items) {
   rows.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-i]");
     if (!button) {
@@ -133,22 +133,22 @@ function wireDots(rows, tip, items) {
   rows.addEventListener("pointerover", (event) => {
     const button = event.target.closest("button[data-i]");
     if (!button) {
-      tip.hidden = true;
+      tooltip.hidden = true;
       return;
     }
     const { airport, lounge } = items()[+button.dataset.i];
-    const year = yearOf(lounge);
+    const year = getYear(lounge);
     const open = lounge.status === "open";
-    tip.innerHTML = `<strong>${esc(airport.iata)} · ${esc(lounge.name)}</strong>
-      <span>${esc(lounge.provider)} · ${esc(airport.name)}<br>${open ? (year ? `Opened ${year}` : "Open, year not known") : (year ? `Announced, opens ${year}` : "Announced, no date yet")}
-      · ${lounge.sqft ? fmtInt(lounge.sqft) + " sq ft" : "size not published"}</span>`;
-    tip.hidden = false;
+    tooltip.innerHTML = `<strong>${escapeHtml(airport.iata)} · ${escapeHtml(lounge.name)}</strong>
+      <span>${escapeHtml(lounge.provider)} · ${escapeHtml(airport.name)}<br>${open ? (year ? `Opened ${year}` : "Open, year not known") : (year ? `Announced, opens ${year}` : "Announced, no date yet")}
+      · ${lounge.sqft ? formatInteger(lounge.sqft) + " sq ft" : "size not published"}</span>`;
+    tooltip.hidden = false;
     const dotBox = button.getBoundingClientRect();
-    tip.style.left = Math.max(8, Math.min(dotBox.right + 8, window.innerWidth - tip.offsetWidth - 8)) + "px";
-    tip.style.top = Math.max(8, dotBox.top - tip.offsetHeight - 6) + "px";
+    tooltip.style.left = Math.max(8, Math.min(dotBox.right + 8, window.innerWidth - tooltip.offsetWidth - 8)) + "px";
+    tooltip.style.top = Math.max(8, dotBox.top - tooltip.offsetHeight - 6) + "px";
   });
   rows.addEventListener("pointerleave", () => {
-    tip.hidden = true;
+    tooltip.hidden = true;
   });
 }
 
@@ -162,6 +162,6 @@ function takePending() {
 }
 
 export {
-  LAST_YEAR, TODAY_YEAR, GROUPS, airports, byCode, providers, shown, load, yearOf,
-  renderProviderChips, toggleProviders, bySize, renderDot, wireDots, has, takePending,
+  LAST_YEAR, TODAY_YEAR, GROUPS, airports, byCode, providers, shown, load, getYear,
+  renderProviderChips, toggleProviders, compareBySize, renderDot, wireDots, has, takePending,
 };

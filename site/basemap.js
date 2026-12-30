@@ -30,7 +30,7 @@ function loadShapes() {
 function create({ svg: selector, tooltip: tooltipId, zoomButtons, onZoom, onLayout }) {
   const svg = d3.select(selector);
   const root = svg.append("g");
-  const gBase = root.append("g");
+  const baseLayer = root.append("g");
   const tooltip = document.getElementById(tooltipId);
   const projection = d3.geoConicEqualArea().parallels([29.5, 45.5]).rotate([98, 0]).center([0, 38]);
   const path = d3.geoPath(projection);
@@ -51,18 +51,18 @@ function create({ svg: selector, tooltip: tooltipId, zoomButtons, onZoom, onLayo
 
   async function draw() {
     const geo = await loadShapes();
-    gBase.append("path").attr("class", "graticule").datum(geo.graticule);
-    gBase.selectAll("path.country").data(geo.countries).join("path")
+    baseLayer.append("path").attr("class", "graticule").datum(geo.graticule);
+    baseLayer.selectAll("path.country").data(geo.countries).join("path")
       .attr("class", (country) => "country" + (country.id === "840" ? " us" : ""));
     // The world shapes are coarse along the coast; the finer US outline keeps coastal airports on land.
-    gBase.append("path").attr("class", "country us").datum(geo.nation);
-    gBase.append("path").attr("class", "states").datum(geo.states);
+    baseLayer.append("path").attr("class", "country us").datum(geo.nation);
+    baseLayer.append("path").attr("class", "states").datum(geo.states);
     new ResizeObserver(layout).observe(svg.node());
   }
 
   function layout() {
     const box = svg.node().getBoundingClientRect();
-    if (!box.width || !box.height || gBase.selectAll("path").empty()) {
+    if (!box.width || !box.height || baseLayer.selectAll("path").empty()) {
       return;
     }
     svg.attr("viewBox", `0 0 ${box.width} ${box.height}`);
@@ -70,7 +70,7 @@ function create({ svg: selector, tooltip: tooltipId, zoomButtons, onZoom, onLayo
     const frame = { type: "MultiPoint", coordinates: [[-125, 24], [-66, 24], [-125, 50], [-66, 50]] };
     projection.fitExtent([[24, 24], [box.width - 24, box.height - 24]], frame);
     zoom.translateExtent([[-box.width * 1.5, -box.height * 1.5], [box.width * 2, box.height * 2]]);
-    gBase.selectAll("path").attr("d", path);
+    baseLayer.selectAll("path").attr("d", path);
     onLayout();
   }
 

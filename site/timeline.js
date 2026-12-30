@@ -2,7 +2,7 @@
 // Construction timeline: one bar per dated project, from construction start to opening.
 import * as Filters from "./filters.js";
 import { TODAY_POS, STATUS_LABELS } from "./constants.js";
-import { airports, byCode, esc, fmtMoney } from "./shared.js";
+import { airports, byCode, escapeHtml, formatMoney } from "./shared.js";
 
 const saved = Filters.saved("timeline");
 const state = {
@@ -12,22 +12,22 @@ const state = {
 };
 Filters.register("timeline", () => ({ sort: state.sort, status: [...state.status] }));
 
-const TL_END = 2036;
-const TL_SORTS = [["start", "By start year"], ["cost", "By cost"], ["airport", "By airport"]];
-const tlRows = document.getElementById("tl-rows");
-const tlTip = document.getElementById("tl-tip");
-let tlItems = [];
+const TIMELINE_END = 2036;
+const TIMELINE_SORTS = [["start", "By start year"], ["cost", "By cost"], ["airport", "By airport"]];
+const timelineRows = document.getElementById("tl-rows");
+const timelineTooltip = document.getElementById("tl-tip");
+let timelineItems = [];
 
-const onTimeline = (project) => !project.program && (project.start_year != null || project.open_year != null);
+const isOnTimeline = (project) => !project.program && (project.start_year != null || project.open_year != null);
 
 function renderTimeline() {
   document.getElementById("tl-controls").innerHTML =
-    TL_SORTS.map(([sort, label]) =>
+    TIMELINE_SORTS.map(([sort, label]) =>
       `<button type="button" class="chip" data-sort="${sort}" aria-pressed="${state.sort === sort}">${label}</button>`).join("") +
     `<span class="chip-gap"></span>` +
     Object.entries(STATUS_LABELS).map(([status, label]) =>
       `<button type="button" class="chip" data-status="${status}" aria-pressed="${state.status.has(status)}">${label}</button>`).join("") +
-    (state.focus ? `<span class="chip-gap"></span><button type="button" class="chip" data-clear aria-pressed="true" aria-label="Show all airports again">Only ${esc(state.focus)} ✕</button>` : "");
+    (state.focus ? `<span class="chip-gap"></span><button type="button" class="chip" data-clear aria-pressed="true" aria-label="Show all airports again">Only ${escapeHtml(state.focus)} ✕</button>` : "");
 
   const all = airports.flatMap((airport) => airport.projects.filter((project) => !project.program).map((project) => ({ airport, project })));
   const dated = all.filter(({ project }) => project.start_year != null || project.open_year != null);
@@ -39,28 +39,28 @@ function renderTimeline() {
     airport: (left, right) => right.airport.e25 - left.airport.e25 || firstYearOf(left) - firstYearOf(right),
   };
   items.sort(sorters[state.sort]);
-  tlItems = items;
+  timelineItems = items;
 
   const axisStart = Math.min(2020, d3.min(dated, firstYearOf) ?? 2020);
-  const pos = (year) => ((Math.min(Math.max(year, axisStart), TL_END) - axisStart) / (TL_END - axisStart)) * 100;
-  const years = d3.range(axisStart, TL_END + 1);
-  const grid = years.map((year) => `<i style="left:${pos(year)}%"></i>`).join("") +
-    `<i class="today" style="left:${pos(TODAY_POS)}%"></i>`;
+  const getOffset = (year) => ((Math.min(Math.max(year, axisStart), TIMELINE_END) - axisStart) / (TIMELINE_END - axisStart)) * 100;
+  const years = d3.range(axisStart, TIMELINE_END + 1);
+  const grid = years.map((year) => `<i style="left:${getOffset(year)}%"></i>`).join("") +
+    `<i class="today" style="left:${getOffset(TODAY_POS)}%"></i>`;
   document.getElementById("tl-count").textContent =
     `${items.length} projects shown. ${all.length - dated.length} tracked projects have no start or opening year and are left out, as are whole-airport programs.`;
 
   const axis = `<div class="tl-row tl-axis" aria-hidden="true"><span></span><span></span>
-    <div class="tl-track">${years.filter((year) => year % 2 === 0 && year < TL_END).map((year) => `<b style="left:${pos(year)}%">${year}</b>`).join("")}
-      <b class="today-label" style="left:${pos(TODAY_POS)}%">Today</b></div><span></span></div>`;
-  tlRows.innerHTML = axis + items.map(({ airport, project }, index) => {
+    <div class="tl-track">${years.filter((year) => year % 2 === 0 && year < TIMELINE_END).map((year) => `<b style="left:${getOffset(year)}%">${year}</b>`).join("")}
+      <b class="today-label" style="left:${getOffset(TODAY_POS)}%">Today</b></div><span></span></div>`;
+  timelineRows.innerHTML = axis + items.map(({ airport, project }, index) => {
     const from = project.start_year ?? project.open_year;
     const done = project.status === "completed";
-    const to = project.open_year != null ? project.open_year + 1 : done ? Math.max(from + 1, TODAY_POS) : TL_END;
+    const to = project.open_year != null ? project.open_year + 1 : done ? Math.max(from + 1, TODAY_POS) : TIMELINE_END;
     const barClass = `tl-bar ${project.status}${project.open_year == null && !done ? " open-ended" : ""}${project.start_year == null ? " no-start" : ""}`;
     return `<button type="button" class="tl-row" data-i="${index}">
-      <span class="code">${esc(airport.iata)}</span><span class="name">${esc(project.name)}</span>
-      <span class="tl-track">${grid}<span class="${barClass}" style="left:${pos(from)}%;width:${Math.max(0.6, pos(to) - pos(from))}%"></span></span>
-      <span class="val">${project.cost_usd_m ? fmtMoney(project.cost_usd_m) : ""}</span>
+      <span class="code">${escapeHtml(airport.iata)}</span><span class="name">${escapeHtml(project.name)}</span>
+      <span class="tl-track">${grid}<span class="${barClass}" style="left:${getOffset(from)}%;width:${Math.max(0.6, getOffset(to) - getOffset(from))}%"></span></span>
+      <span class="val">${project.cost_usd_m ? formatMoney(project.cost_usd_m) : ""}</span>
     </button>`;
   }).join("");
 }
@@ -81,33 +81,33 @@ document.getElementById("tl-controls").addEventListener("click", (event) => {
   }
   renderTimeline();
 });
-tlRows.addEventListener("click", (event) => {
+timelineRows.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-i]");
   if (button) {
-    location.hash = tlItems[+button.dataset.i].airport.iata;
+    location.hash = timelineItems[+button.dataset.i].airport.iata;
   }
 });
-tlRows.addEventListener("pointermove", (event) => {
+timelineRows.addEventListener("pointermove", (event) => {
   const button = event.target.closest("button[data-i]");
   if (!button) {
-    tlTip.hidden = true;
+    timelineTooltip.hidden = true;
     return;
   }
-  const { airport, project } = tlItems[+button.dataset.i];
+  const { airport, project } = timelineItems[+button.dataset.i];
   const span = project.start_year && project.open_year ? `${project.start_year}–${project.open_year}`
     : project.start_year ? `from ${project.start_year}, ${project.status === "completed" ? "opening year not known" : "no opening year yet"}`
     : `opens ${project.open_year}, start year not known`;
-  tlTip.innerHTML = `<strong>${esc(airport.iata)} · ${esc(project.name)}</strong>
-    <span>${esc(airport.name)}<br>${STATUS_LABELS[project.status]} · construction ${span}${project.cost_usd_m ? `<br>${fmtMoney(project.cost_usd_m)}` : ""}${project.gates_added ? ` · +${project.gates_added} gates` : ""}</span>`;
-  tlTip.hidden = false;
-  tlTip.style.left = Math.max(8, Math.min(event.clientX + 14, window.innerWidth - tlTip.offsetWidth - 8)) + "px";
-  tlTip.style.top = Math.max(8, event.clientY - tlTip.offsetHeight - 10) + "px";
+  timelineTooltip.innerHTML = `<strong>${escapeHtml(airport.iata)} · ${escapeHtml(project.name)}</strong>
+    <span>${escapeHtml(airport.name)}<br>${STATUS_LABELS[project.status]} · construction ${span}${project.cost_usd_m ? `<br>${formatMoney(project.cost_usd_m)}` : ""}${project.gates_added ? ` · +${project.gates_added} gates` : ""}</span>`;
+  timelineTooltip.hidden = false;
+  timelineTooltip.style.left = Math.max(8, Math.min(event.clientX + 14, window.innerWidth - timelineTooltip.offsetWidth - 8)) + "px";
+  timelineTooltip.style.top = Math.max(8, event.clientY - timelineTooltip.offsetHeight - 10) + "px";
 });
-tlRows.addEventListener("pointerleave", () => {
-  tlTip.hidden = true;
+timelineRows.addEventListener("pointerleave", () => {
+  timelineTooltip.hidden = true;
 });
 
-const has = (code) => byCode.get(code).projects.some(onTimeline);
+const has = (code) => byCode.get(code).projects.some(isOnTimeline);
 
 function focus(code) {
   state.focus = code;

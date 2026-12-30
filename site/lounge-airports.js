@@ -1,8 +1,8 @@
 /* global d3 */
 // Lounges by airport: one row per airport and one column per provider.
 import * as Filters from "./filters.js";
-import { esc } from "./shared.js";
-import { airports, providers, shown, renderProviderChips, toggleProviders, bySize, renderDot, wireDots, load as loadLounges } from "./lounge-shared.js";
+import { escapeHtml } from "./shared.js";
+import { airports, providers, shown, renderProviderChips, toggleProviders, compareBySize, renderDot, wireDots, load as loadLounges } from "./lounge-shared.js";
 
 const saved = Filters.saved("lounge-airports");
 // The airport header steps through these in order; "none" keeps the data order, busiest airport first.
@@ -20,7 +20,7 @@ function renderGrid() {
   const chip = (attr, key, label, on) => `<button type="button" class="chip" data-${attr}="${key}" aria-pressed="${on}">${label}</button>`;
   document.getElementById("lgr-controls").innerHTML =
     [["open", "Open"], ["planned", "Announced"]].map(([status, label]) => chip("status", status, label, state.status.has(status))).join("") +
-    (state.focus ? `<span class="chip-gap"></span><button type="button" class="chip" data-clear aria-pressed="true" aria-label="Show all airports again">Only ${esc(state.focus)} ✕</button>` : "") +
+    (state.focus ? `<span class="chip-gap"></span><button type="button" class="chip" data-clear aria-pressed="true" aria-label="Show all airports again">Only ${escapeHtml(state.focus)} ✕</button>` : "") +
     renderProviderChips();
 
   const statusOf = (lounge) => (lounge.status === "open" ? "open" : "planned");
@@ -56,11 +56,11 @@ function renderGrid() {
   const mark = { code: "Airport ▲", "code-desc": "Airport ▼", count: "Lounges ▼" }[state.sort] || "Airport";
   const head = `<div class="ltl-row ltl-head lgr-head" role="row">
     <span role="columnheader"${sorted(state.sort === "code", "ascending")}${sorted(state.sort === "code-desc" || state.sort === "count", "descending")}><button type="button" data-sort="${next}" title="${{ code: "Sort by airport code, A to Z", "code-desc": "Sort by airport code, Z to A", count: "Sort by number of lounges", none: "Clear the sort" }[next]}">${mark}</button></span>${columns.map((provider) =>
-    `<span role="columnheader"${sorted(state.sort === provider.name, "descending")}><button type="button" data-sort="${esc(provider.name)}" title="Sort by ${esc(provider.name)} lounge space">${esc(provider.name)}<b>${countByProvider.get(provider.name) || 0}${state.sort === provider.name ? " ▼" : ""}</b></button></span>`).join("")}</div>`;
+    `<span role="columnheader"${sorted(state.sort === provider.name, "descending")}><button type="button" data-sort="${escapeHtml(provider.name)}" title="Sort by ${escapeHtml(provider.name)} lounge space">${escapeHtml(provider.name)}<b>${countByProvider.get(provider.name) || 0}${state.sort === provider.name ? " ▼" : ""}</b></button></span>`).join("")}</div>`;
   gridRows.innerHTML = head + rows.map(([code, items]) => {
     const cells = d3.group(items, (item) => item.lounge.provider);
-    return `<div class="ltl-row"><span class="ltl-label"><span class="code">${esc(code)}</span><span class="name">${esc(items[0].airport.city || items[0].airport.name)}</span><b>${items.length}</b></span>${columns.map((provider) =>
-      `<span class="ltl-cell">${(cells.get(provider.name) || []).sort(bySize).map(renderDot).join("")}</span>`).join("")}</div>`;
+    return `<div class="ltl-row"><span class="ltl-label"><span class="code">${escapeHtml(code)}</span><span class="name">${escapeHtml(items[0].airport.city || items[0].airport.name)}</span><b>${items.length}</b></span>${columns.map((provider) =>
+      `<span class="ltl-cell">${(cells.get(provider.name) || []).sort(compareBySize).map(renderDot).join("")}</span>`).join("")}</div>`;
   }).join("") + (rows.length ? "" : `<p class="muted">No lounges match these filters.</p>`);
 }
 

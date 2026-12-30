@@ -3,8 +3,8 @@
 import * as Filters from "./filters.js";
 import * as Basemap from "./basemap.js";
 import { LAST_YEAR, TODAY_YEAR } from "./constants.js";
-import { airports, byCode, esc, fmtM, fmtMoney, pax } from "./shared.js";
-import { POS_LATER, POS_ALL, saved, state, projectsOf, whenLabel, spendOf } from "./map-state.js";
+import { airports, byCode, escapeHtml, formatMillions, formatMoney, getPassengers } from "./shared.js";
+import { POS_LATER, POS_ALL, saved, state, getProjects, getWhenLabel, getSpend } from "./map-state.js";
 import { panel, renderPanel } from "./map-panel.js";
 
 let zoomScale = 1;
@@ -16,8 +16,8 @@ const basemap = Basemap.create({
   },
   onLayout: placeAirports,
 });
-const gAirports = basemap.layer();
-const gLabels = basemap.layer();
+const airportLayer = basemap.layer();
+const labelLayer = basemap.layer();
 const radius = d3.scaleSqrt().domain([0, 110]).range([1.4, 16]);
 // Reported project cost in $ millions, on a log scale from $10M to $10B.
 const spendColor = d3.scaleLog()
@@ -26,14 +26,14 @@ const spendColor = d3.scaleLog()
   .clamp(true);
 
 function createMarks() {
-  gAirports.selectAll("circle").data(airports, (airport) => airport.iata).join("circle")
+  airportLayer.selectAll("circle").data(airports, (airport) => airport.iata).join("circle")
     .attr("class", "airport")
     .attr("tabindex", -1)
     .on("click", (event, airport) => select(airport.iata))
     .on("pointerenter pointermove", renderTooltip)
     .on("pointerleave", basemap.hideTooltip);
 
-  gLabels.selectAll("text").data(airports, (airport) => airport.iata).join("text")
+  labelLayer.selectAll("text").data(airports, (airport) => airport.iata).join("text")
     .attr("class", "airport-label")
     .text((airport) => airport.iata);
 }
@@ -42,15 +42,15 @@ function placeAirports() {
   for (const airport of airports) {
     [airport.x, airport.y] = basemap.projection([airport.lon, airport.lat]);
   }
-  gAirports.selectAll("circle").attr("cx", (airport) => airport.x).attr("cy", (airport) => airport.y);
+  airportLayer.selectAll("circle").attr("cx", (airport) => airport.x).attr("cy", (airport) => airport.y);
   sizeMarks();
 }
 
-function labelVisible(airport) {
+function isLabelVisible(airport) {
   if (airport.iata === state.selected) {
     return true;
   }
-  if (state.onlyProjects && !projectsOf(airport).length) {
+  if (state.onlyProjects && !getProjects(airport).length) {
     return false;
   }
   const minZoom = { L: 1.6, M: 3, S: 5.5 }[airport.hub] ?? 9;
@@ -59,9 +59,9 @@ function labelVisible(airport) {
 
 function sizeMarks() {
   const shrink = Math.pow(zoomScale, 0.62);
-  gAirports.selectAll("circle").attr("r", (airport) => (airport.radius = radius(pax(airport)) / shrink));
-  gLabels.selectAll("text")
-    .attr("display", (airport) => (labelVisible(airport) ? null : "none"))
+  airportLayer.selectAll("circle").attr("r", (airport) => (airport.radius = radius(getPassengers(airport)) / shrink));
+  labelLayer.selectAll("text")
+    .attr("display", (airport) => (isLabelVisible(airport) ? null : "none"))
     .style("font-size", 10.5 / zoomScale + "px")
     .style("stroke-width", 3 / zoomScale + "px")
     .attr("x", (airport) => airport.x + airport.radius + 2.5 / zoomScale)
@@ -69,9 +69,9 @@ function sizeMarks() {
 }
 
 function renderAirports() {
-  gAirports.selectAll("circle").each(function (airport) {
-    const spend = spendOf(airport);
-    const projects = projectsOf(airport);
+  airportLayer.selectAll("circle").each(function (airport) {
+    const spend = getSpend(airport);
+    const projects = getProjects(airport);
     d3.select(this)
       .attr("fill", spend > 0 ? spendColor(spend) : null)
       .classed("unknown", !(spend > 0))
@@ -79,15 +79,15 @@ function renderAirports() {
       .classed("dimmed", state.onlyProjects && !projects.length)
       .classed("selected", airport.iata === state.selected);
   });
-  gAirports.selectAll("circle.selected").raise();
+  airportLayer.selectAll("circle.selected").raise();
   sizeMarks();
 }
 
 function renderTooltip(event, airport) {
-  const spend = spendOf(airport);
-  const projectCount = projectsOf(airport).length;
-  basemap.showTooltip(event, `<strong>${esc(airport.iata)} · ${esc(airport.name)}</strong>
-    <span>${fmtM(pax(airport))} passengers in 2025${projectCount ? ` · ${projectCount} project${projectCount > 1 ? "s" : ""}` : ""}${spend > 0 ? ` · ${fmtMoney(spend)}` : ""}</span>`);
+  const spend = getSpend(airport);
+  const projectCount = getProjects(airport).length;
+  basemap.showTooltip(event, `<strong>${escapeHtml(airport.iata)} · ${escapeHtml(airport.name)}</strong>
+    <span>${formatMillions(getPassengers(airport))} passengers in 2025${projectCount ? ` · ${projectCount} project${projectCount > 1 ? "s" : ""}` : ""}${spend > 0 ? ` · ${formatMoney(spend)}` : ""}</span>`);
 }
 
 function select(code, options = {}) {
@@ -133,8 +133,8 @@ function readYear() {
   state.mode = pos === POS_ALL ? "all" : pos === POS_LATER ? "later" : "year";
   // Capacity figures need a real year: the last one for 2035+, today for All.
   state.year = state.mode === "all" ? TODAY_YEAR : Math.min(pos, LAST_YEAR);
-  document.getElementById("year-out").textContent = whenLabel();
-  yearInput.setAttribute("aria-valuetext", whenLabel());
+  document.getElementById("year-out").textContent = getWhenLabel();
+  yearInput.setAttribute("aria-valuetext", getWhenLabel());
 }
 yearInput.value = Number.isInteger(saved.pos) ? saved.pos : TODAY_YEAR;
 readYear();

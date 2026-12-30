@@ -2,8 +2,8 @@
 // Lounge map: airports sized by lounge square footage, with a provider filter and a detail panel.
 import * as Filters from "./filters.js";
 import * as Basemap from "./basemap.js";
-import { esc, safeUrl, host, fmtInt } from "./shared.js";
-import { LAST_YEAR, TODAY_YEAR, GROUPS, airports, byCode, providers, yearOf, load as loadLounges, takePending } from "./lounge-shared.js";
+import { escapeHtml, getSafeUrl, getHost, formatInteger } from "./shared.js";
+import { LAST_YEAR, TODAY_YEAR, GROUPS, airports, byCode, providers, getYear, load as loadLounges, takePending } from "./lounge-shared.js";
 
 const POS_ALL = LAST_YEAR + 1;
 
@@ -20,20 +20,20 @@ const basemap = Basemap.create({
   },
   onLayout: placeDots,
 });
-const gDots = basemap.layer();
-const gLabels = basemap.layer();
+const dotLayer = basemap.layer();
+const labelLayer = basemap.layer();
 const panel = document.getElementById("lounge-panel");
 const slider = document.getElementById("lounge-year");
 slider.value = Number.isInteger(saved.pos) ? saved.pos : TODAY_YEAR;
 state.pos = +slider.value;
 const radius = d3.scaleSqrt().domain([0, 150000]).range([5, 30]).clamp(true);
 
-const fmtSqft = (sqft) => (sqft >= 1e6 ? (sqft / 1e6).toFixed(2) + "M" : sqft >= 10000 ? Math.round(sqft / 1000) + "K" : fmtInt(Math.round(sqft))) + " sq ft";
-const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const formatSqft = (sqft) => (sqft >= 1e6 ? (sqft / 1e6).toFixed(2) + "M" : sqft >= 10000 ? Math.round(sqft / 1000) + "K" : formatInteger(Math.round(sqft))) + " sq ft";
+const getSlug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const isAll = () => state.pos === POS_ALL;
-const whenLabel = () => (isAll() ? "All" : String(state.pos));
-document.getElementById("lounge-year-out").textContent = whenLabel();
-slider.setAttribute("aria-valuetext", whenLabel());
+const getWhenLabel = () => (isAll() ? "All" : String(state.pos));
+document.getElementById("lounge-year-out").textContent = getWhenLabel();
+slider.setAttribute("aria-valuetext", getWhenLabel());
 
 function isVisible(lounge) {
   if (!state.providers.has(lounge.provider)) {
@@ -42,7 +42,7 @@ function isVisible(lounge) {
   if (isAll()) {
     return true;
   }
-  const year = yearOf(lounge);
+  const year = getYear(lounge);
   // An open lounge with no opening year on record is treated as already there.
   if (year == null) {
     return lounge.status === "open";
@@ -50,9 +50,9 @@ function isVisible(lounge) {
   return year <= state.pos;
 }
 
-const loungesOf = (airport) => airport.lounges.filter(isVisible);
+const getLounges = (airport) => airport.lounges.filter(isVisible);
 /** Space a lounge adds. A replacement's published size is its new total, so the space it replaces comes off. */
-const netSqft = (lounge) => (lounge.sqft ? Math.max(0, lounge.sqft - (lounge.replaces_sqft || 0)) : 0);
+const getNetSqft = (lounge) => (lounge.sqft ? Math.max(0, lounge.sqft - (lounge.replaces_sqft || 0)) : 0);
 
 /** Creates the marks once the data is in. */
 function setup() {
@@ -60,12 +60,12 @@ function setup() {
   state.providers = Filters.set(saved.providers, names, names);
   Filters.register("lounges", () => ({ pos: state.pos, providers: [...state.providers] }));
 
-  gDots.selectAll("circle").data(airports, (airport) => airport.iata).join("circle")
+  dotLayer.selectAll("circle").data(airports, (airport) => airport.iata).join("circle")
     .attr("class", "lounge-dot")
     .on("click", (event, airport) => select(airport.iata))
     .on("pointerenter pointermove", renderTooltip)
     .on("pointerleave", basemap.hideTooltip);
-  gLabels.selectAll("text").data(airports, (airport) => airport.iata).join("text")
+  labelLayer.selectAll("text").data(airports, (airport) => airport.iata).join("text")
     .attr("class", "airport-label").text((airport) => airport.iata);
 
   document.getElementById("lounge-status").textContent = "";
@@ -75,16 +75,16 @@ function placeDots() {
   for (const airport of airports) {
     [airport.x, airport.y] = basemap.projection([airport.lon, airport.lat]);
   }
-  gDots.selectAll("circle").attr("cx", (airport) => airport.x).attr("cy", (airport) => airport.y);
+  dotLayer.selectAll("circle").attr("cx", (airport) => airport.x).attr("cy", (airport) => airport.y);
   renderDots();
 }
 
 function sizeMarks() {
   const shrink = Math.pow(zoomScale, 0.62);
-  gDots.selectAll("circle").attr("r", (airport) => (airport.radius = (airport.loungeCount ? radius(airport.sqft) : 0) / shrink));
+  dotLayer.selectAll("circle").attr("r", (airport) => (airport.radius = (airport.loungeCount ? radius(airport.sqft) : 0) / shrink));
   const labelLimit = zoomScale >= 3 ? 500 : zoomScale >= 1.6 ? 40 : 14;
   const labeled = new Set(airports.filter((airport) => airport.loungeCount).sort((left, right) => right.sqft - left.sqft).slice(0, labelLimit).map((airport) => airport.iata));
-  gLabels.selectAll("text")
+  labelLayer.selectAll("text")
     .attr("display", (airport) => (airport.loungeCount && (labeled.has(airport.iata) || airport.iata === state.selected) ? null : "none"))
     .style("font-size", 10.5 / zoomScale + "px")
     .style("stroke-width", 3 / zoomScale + "px")
@@ -94,12 +94,12 @@ function sizeMarks() {
 
 function renderDots() {
   for (const airport of airports) {
-    const visible = loungesOf(airport);
+    const visible = getLounges(airport);
     airport.loungeCount = visible.length;
-    airport.sqft = d3.sum(visible, netSqft);
+    airport.sqft = d3.sum(visible, getNetSqft);
     airport.future = visible.some((lounge) => lounge.status !== "open");
   }
-  gDots.selectAll("circle")
+  dotLayer.selectAll("circle")
     .sort((left, right) => right.sqft - left.sqft)
     .attr("display", (airport) => (airport.loungeCount ? null : "none"))
     .classed("no-size", (airport) => airport.loungeCount > 0 && !airport.sqft)
@@ -108,8 +108,8 @@ function renderDots() {
 }
 
 function renderTooltip(event, airport) {
-  basemap.showTooltip(event, `<strong>${esc(airport.iata)} · ${esc(airport.name)}</strong>
-    <span>${airport.loungeCount} lounge${airport.loungeCount > 1 ? "s" : ""}${airport.sqft ? ` · ${fmtSqft(airport.sqft)}` : " · size not published"}</span>`);
+  basemap.showTooltip(event, `<strong>${escapeHtml(airport.iata)} · ${escapeHtml(airport.name)}</strong>
+    <span>${airport.loungeCount} lounge${airport.loungeCount > 1 ? "s" : ""}${airport.sqft ? ` · ${formatSqft(airport.sqft)}` : " · size not published"}</span>`);
 }
 
 // ---------- panel ----------
@@ -121,8 +121,8 @@ function renderFilters() {
       return "";
     }
     return `<fieldset class="checks"><legend>${label}</legend>${list.map((provider) =>
-      `<label><input type="checkbox" id="prov-${slug(provider.name)}" data-provider="${esc(provider.name)}"${state.providers.has(provider.name) ? " checked" : ""}>
-        <span>${esc(provider.name)}</span><span class="muted num">${provider.count}</span></label>`).join("")}</fieldset>`;
+      `<label><input type="checkbox" id="prov-${getSlug(provider.name)}" data-provider="${escapeHtml(provider.name)}"${state.providers.has(provider.name) ? " checked" : ""}>
+        <span>${escapeHtml(provider.name)}</span><span class="muted num">${provider.count}</span></label>`).join("")}</fieldset>`;
   }).join("");
 }
 
@@ -136,18 +136,18 @@ function renderSources() {
 
 function renderOverview() {
   const shown = airports.filter((airport) => airport.loungeCount).sort((left, right) => right.sqft - left.sqft || right.loungeCount - left.loungeCount);
-  const lounges = shown.flatMap(loungesOf);
+  const lounges = shown.flatMap(getLounges);
   const sized = lounges.filter((lounge) => lounge.sqft);
-  const rows = shown.map((airport) => `<li><button type="button" data-code="${esc(airport.iata)}">
-      <span class="code">${esc(airport.iata)}</span><span class="name">${esc(airport.city)} · ${airport.loungeCount} lounge${airport.loungeCount > 1 ? "s" : ""}</span>
-      <span class="meter">${airport.sqft ? `<b>${fmtSqft(airport.sqft)}</b>` : `<span class="muted">no size</span>`}</span>
+  const rows = shown.map((airport) => `<li><button type="button" data-code="${escapeHtml(airport.iata)}">
+      <span class="code">${escapeHtml(airport.iata)}</span><span class="name">${escapeHtml(airport.city)} · ${airport.loungeCount} lounge${airport.loungeCount > 1 ? "s" : ""}</span>
+      <span class="meter">${airport.sqft ? `<b>${formatSqft(airport.sqft)}</b>` : `<span class="muted">no size</span>`}</span>
     </button></li>`).join("");
   return `
     <h2>${isAll() ? "All lounges, open and announced" : `Airport lounges in ${state.pos}`}</h2>
     <p class="muted">${isAll() ? "Every lounge on record, including announced ones with no opening date." : state.pos > TODAY_YEAR ? "Lounges open today plus those due to open by this year." : "Lounges that were open by this year."}</p>
     <div class="tiles">
-      <div class="tile"><b>${fmtInt(lounges.length)}</b><span>lounges at ${shown.length} airports</span></div>
-      <div class="tile"><b>${fmtSqft(d3.sum(sized, netSqft))}</b><span>published size, from ${sized.length} lounges</span></div>
+      <div class="tile"><b>${formatInteger(lounges.length)}</b><span>lounges at ${shown.length} airports</span></div>
+      <div class="tile"><b>${formatSqft(d3.sum(sized, getNetSqft))}</b><span>published size, from ${sized.length} lounges</span></div>
     </div>
     <h3>Lounge providers</h3>
     <div class="check-actions"><button type="button" class="chip" id="prov-all">Select all</button><button type="button" class="chip" id="prov-none">Clear all</button></div>
@@ -158,43 +158,43 @@ function renderOverview() {
 }
 
 function renderLounge(lounge) {
-  const year = yearOf(lounge);
+  const year = getYear(lounge);
   const open = lounge.status === "open";
-  const facts = [`<span>${esc(lounge.provider)}</span>`];
+  const facts = [`<span>${escapeHtml(lounge.provider)}</span>`];
   if (lounge.location) {
-    facts.push(`<span>${esc(lounge.location)}</span>`);
+    facts.push(`<span>${escapeHtml(lounge.location)}</span>`);
   }
-  facts.push(lounge.sqft ? `<span>Size <b>${fmtInt(lounge.sqft)} sq ft</b></span>` : `<span>Size not published</span>`);
+  facts.push(lounge.sqft ? `<span>Size <b>${formatInteger(lounge.sqft)} sq ft</b></span>` : `<span>Size not published</span>`);
   if (lounge.replaces_sqft) {
-    facts.push(`<span>Replaces <b>${fmtInt(lounge.replaces_sqft)} sq ft</b> listed here</span>`);
+    facts.push(`<span>Replaces <b>${formatInteger(lounge.replaces_sqft)} sq ft</b> listed here</span>`);
   }
   if (year) {
     facts.push(`<span>${open ? "Opened" : "Opens"} <b>${year}</b></span>`);
   } else if (!open) {
     facts.push(`<span>No opening date</span>`);
   }
-  const url = safeUrl(lounge.source);
+  const url = getSafeUrl(lounge.source);
   return `<article class="project">
-    <div class="project-head"><h4>${esc(lounge.name)}</h4><span class="pill ${open ? "completed" : "planned"}">${open ? "Open" : "Announced"}</span></div>
+    <div class="project-head"><h4>${escapeHtml(lounge.name)}</h4><span class="pill ${open ? "completed" : "planned"}">${open ? "Open" : "Announced"}</span></div>
     <div class="facts">${facts.join("")}</div>
-    ${lounge.note ? `<p>${esc(lounge.note)}</p>` : ""}
-    ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">Source: ${esc(host(url))}</a>` : ""}
+    ${lounge.note ? `<p>${escapeHtml(lounge.note)}</p>` : ""}
+    ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">Source: ${escapeHtml(getHost(url))}</a>` : ""}
   </article>`;
 }
 
 function renderDetail(airport) {
-  const lounges = loungesOf(airport).slice().sort((left, right) => (right.sqft || 0) - (left.sqft || 0));
+  const lounges = getLounges(airport).slice().sort((left, right) => (right.sqft || 0) - (left.sqft || 0));
   const hidden = airport.lounges.length - lounges.length;
   const unsized = lounges.filter((lounge) => !lounge.sqft).length;
   return `
     <button type="button" class="back" id="lounge-back">← All airports</button>
     <div class="airport-head">
-      <span class="iata">${esc(airport.iata)}</span>
-      <div><h2>${esc(airport.name)}</h2><div class="meta">${esc(airport.city)}, ${esc(airport.st)}</div></div>
+      <span class="iata">${escapeHtml(airport.iata)}</span>
+      <div><h2>${escapeHtml(airport.name)}</h2><div class="meta">${escapeHtml(airport.city)}, ${escapeHtml(airport.st)}</div></div>
     </div>
     <div class="tiles">
       <div class="tile"><b>${lounges.length}</b><span>lounge${lounges.length === 1 ? "" : "s"} ${isAll() ? "on record" : "in " + state.pos}</span></div>
-      <div class="tile"><b>${airport.sqft ? fmtSqft(airport.sqft) : "n/a"}</b><span>published size${unsized ? `, ${unsized} not published` : ""}</span></div>
+      <div class="tile"><b>${airport.sqft ? formatSqft(airport.sqft) : "n/a"}</b><span>published size${unsized ? `, ${unsized} not published` : ""}</span></div>
     </div>
     <h3>Lounges</h3>
     ${lounges.length ? lounges.map(renderLounge).join("") : `<p class="muted">No lounges here for this year and these providers.</p>`}
@@ -258,8 +258,8 @@ panel.addEventListener("change", (event) => {
 });
 slider.addEventListener("input", () => {
   state.pos = +slider.value;
-  document.getElementById("lounge-year-out").textContent = whenLabel();
-  slider.setAttribute("aria-valuetext", whenLabel());
+  document.getElementById("lounge-year-out").textContent = getWhenLabel();
+  slider.setAttribute("aria-valuetext", getWhenLabel());
   refresh();
 });
 

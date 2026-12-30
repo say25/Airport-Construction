@@ -30,7 +30,8 @@ not a function.
 | `create` | making DOM or SVG nodes once | `createMarks()` |
 | `place`, `size` | positioning or sizing marks that already exist | `placeAirports()`, `sizeMarks()` |
 | `is`, `has` | a yes or no answer | `isVisible(project)`, `has(code)` |
-| `format` | turning a value into display text | `formatMoney(millions)` (see Known gaps) |
+| `compare` | a sort callback | `compareBySize(left, right)` |
+| `format` | turning a value into display text | `formatMoney(millions)`, `formatShare(value)` |
 
 Event handlers are named for what they do (`select`, `toggleProviders`), not for the event
 (`onClick`). Callbacks passed in as options are the exception: `onZoom`, `onLayout`.
@@ -208,15 +209,6 @@ alike:
 
 These predate the guide. Fix them when you are next in the file; do not copy them.
 
-- Formatters and helpers in `shared.js` use short or noun names: `esc`, `fmtInt`, `fmtM`,
-  `fmtPax`, `fmtPct`, `fmtMoney`, `host`, `safeUrl`, `pax`. By the rules above they would be
-  `escapeHtml`, `formatInteger`, `formatMillions`, `formatPassengers`, `formatPercent`,
-  `formatMoney`, `getHost`, `getSafeUrl`, `getPassengers`.
-- Timeline code abbreviates: `tlRows`, `tlItems`, `tlTip`, `TL_END`, `TL_SORTS`, `TL_FIRST`.
-- SVG layer variables use a `g` prefix: `gAirports`, `gLabels`, `gDots`, `gMarks`.
-- `hubs.js` has its own `fmtPax` and `pct` instead of the shared formatters, and still holds
-  its panel and map in one file.
-- `yearOf`, `phaseOf`, `projectsOf`, `spendOf`, `capacityAt`, `strainAt`, `whenLabel`,
-  `bySize`, and `shownAt` are noun-style function names; they would start with `get` or be
-  comparators named `compareBy...`.
-- Two slice colors in `hubs.js` (`#8793ab`, `#2b3650`) are written inline instead of named.
+- `hubs.js` still holds its panel and map in one file.
+- A few short local names remain where a slider position is read or saved: `pos` in `map.js`
+  and `lounge-map.js`. The saved filter key is also `pos`, so renaming it drops saved values.

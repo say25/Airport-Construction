@@ -2,7 +2,7 @@
 // Construction map state: the slider position and filters, and what they make of each airport's projects.
 import * as Filters from "./filters.js";
 import { LAST_YEAR, TODAY_YEAR } from "./constants.js";
-import { pax } from "./shared.js";
+import { getPassengers } from "./shared.js";
 
 // The slider runs past the last year into two extra stops.
 const POS_LATER = LAST_YEAR + 1;
@@ -19,7 +19,7 @@ const state = {
   list: typeof saved.list === "string" ? saved.list : "airports",
 };
 
-function typedProjects(airport) {
+function getTypedProjects(airport) {
   return (airport.projects || []).filter((project) => state.types.has(project.type in TYPE_LABELS ? project.type : "other"));
 }
 
@@ -50,42 +50,42 @@ function isVisible(project) {
   return project.status !== "planned" && project.open_year != null;
 }
 
-function projectsOf(airport) {
-  return typedProjects(airport).filter(isVisible);
+function getProjects(airport) {
+  return getTypedProjects(airport).filter(isVisible);
 }
 
-function phaseOf(project) {
+function getPhase(project) {
   if (state.mode === "all") {
     return project.status;
   }
   return state.mode === "later" ? "planned" : "construction";
 }
 
-const whenLabel = () => (state.mode === "all" ? "All" : state.mode === "later" ? LAST_YEAR + "+" : String(state.year));
+const getWhenLabel = () => (state.mode === "all" ? "All" : state.mode === "later" ? LAST_YEAR + "+" : String(state.year));
 
 /** Designed capacity (million annual passengers) in a given year, or null when none is published. */
-function capacityAt(airport, year) {
+function getCapacityAt(airport, year) {
   if (airport.capFuture != null && airport.capFutureYear != null && year >= airport.capFutureYear) {
     return airport.capFuture;
   }
   return airport.capNow;
 }
 
-function strainAt(airport, year) {
-  const capacity = capacityAt(airport, year);
-  return capacity ? pax(airport) / capacity : null;
+function getStrainAt(airport, year) {
+  const capacity = getCapacityAt(airport, year);
+  return capacity ? getPassengers(airport) / capacity : null;
 }
 
 /** Reported cost ($M) of the airport's individual projects at the current slider stop. */
-function spendOf(airport) {
-  return d3.sum(projectsOf(airport), (project) => (project.program ? 0 : project.cost_usd_m || 0));
+function getSpend(airport) {
+  return d3.sum(getProjects(airport), (project) => (project.program ? 0 : project.cost_usd_m || 0));
 }
 
-function strainClass(strain) {
+function getStrainClass(strain) {
   return strain >= 1 ? "strain-crit" : strain >= 0.85 ? "strain-warn" : "strain-ok";
 }
 
 export {
   POS_LATER, POS_ALL, TYPE_LABELS, saved, state,
-  typedProjects, projectsOf, phaseOf, whenLabel, capacityAt, strainAt, spendOf, strainClass,
+  getTypedProjects, getProjects, getPhase, getWhenLabel, getCapacityAt, getStrainAt, getSpend, getStrainClass,
 };

@@ -1,5 +1,5 @@
 // Site shell: search, menu and routing between the views.
-import { airports, esc, load } from "./shared.js";
+import { airports, escapeHtml, load } from "./shared.js";
 import * as MapView from "./map.js";
 import * as PassengerView from "./passengers.js";
 import * as TimelineView from "./timeline.js";
@@ -31,7 +31,7 @@ function runSearch() {
     .sort((left, right) => (right.iata.toLowerCase() === query) - (left.iata.toLowerCase() === query))
     .slice(0, 8);
   results.innerHTML = hits.length
-    ? hits.map((airport) => `<li><button type="button" data-code="${esc(airport.iata)}"><span class="code">${esc(airport.iata)}</span><span>${esc(airport.name)}, ${esc(airport.st)}</span></button></li>`).join("")
+    ? hits.map((airport) => `<li><button type="button" data-code="${escapeHtml(airport.iata)}"><span class="code">${escapeHtml(airport.iata)}</span><span>${escapeHtml(airport.name)}, ${escapeHtml(airport.st)}</span></button></li>`).join("")
     : `<li class="muted" style="padding:6px 8px">${view === "hubs" ? "No hub airport found" : lounge ? "No airport with lounges found" : view === "timeline" ? "No airport with dated projects found" : "No airport found"}</li>`;
   results.hidden = false;
 }

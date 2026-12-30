@@ -5,14 +5,14 @@ const airports = [];   // busiest first
 const byCode = new Map();
 const shares = { period: "", airports: {} };
 
-const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-const safeUrl = (url) => (typeof url === "string" && /^https?:\/\//i.test(url) ? url : null);
-const fmtInt = d3.format(",");
-const fmtM = (millions) => (millions >= 100 ? millions.toFixed(0) : millions.toFixed(1).replace(/\.0$/, "")) + "M";
-const fmtPax = (millions) => (millions >= 1000 ? (millions / 1000).toFixed(millions % 1000 ? 2 : 0) + "B" : millions >= 1 ? fmtM(millions) : millions >= 0.001 ? Math.round(millions * 1000) + "K" : "<1K");
-const fmtPct = (ratio) => Math.round(ratio * 100) + "%";
-const fmtMoney = (millions) => (millions >= 1000 ? "$" + (millions / 1000).toFixed(millions >= 10000 ? 0 : 1) + "B" : "$" + fmtInt(Math.round(millions)) + "M");
-const host = (url) => {
+const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+const getSafeUrl = (url) => (typeof url === "string" && /^https?:\/\//i.test(url) ? url : null);
+const formatInteger = d3.format(",");
+const formatMillions = (millions) => (millions >= 100 ? millions.toFixed(0) : millions.toFixed(1).replace(/\.0$/, "")) + "M";
+const formatPassengers = (millions) => (millions >= 1000 ? (millions / 1000).toFixed(millions % 1000 ? 2 : 0) + "B" : millions >= 1 ? formatMillions(millions) : millions >= 0.001 ? Math.round(millions * 1000) + "K" : "<1K");
+const formatPercent = (ratio) => Math.round(ratio * 100) + "%";
+const formatMoney = (millions) => (millions >= 1000 ? "$" + (millions / 1000).toFixed(millions >= 10000 ? 0 : 1) + "B" : "$" + formatInteger(Math.round(millions)) + "M");
+const getHost = (url) => {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
   } catch {
@@ -21,7 +21,7 @@ const host = (url) => {
 };
 
 /** Annual passengers in millions. FAA counts boardings, so total passengers are about twice that. */
-const pax = (airport) => (airport.e25 * 2) / 1e6;
+const getPassengers = (airport) => (airport.e25 * 2) / 1e6;
 
 /** Fetches one of the site's data files. */
 async function getJson(file) {
@@ -51,10 +51,10 @@ async function load() {
       capFuture: entry.airport_capacity_future_map ?? null,
       capFutureYear: entry.airport_capacity_future_year ?? (upcoming.length ? Math.max(...upcoming) : null),
       capNote: entry.capacity_note || null,
-      capSource: safeUrl(entry.capacity_source),
+      capSource: getSafeUrl(entry.capacity_source),
       gatesNow: entry.gates_now ?? null,
       gatesAsOf: entry.gates_as_of || null,
-      gatesSource: safeUrl(entry.gates_source),
+      gatesSource: getSafeUrl(entry.gates_source),
       gatesNote: entry.gates_note || null,
       grant: grantByCode.get(airport.iata) || grantByCode.get(airport.id) || null,
     };
@@ -69,5 +69,5 @@ async function load() {
 
 export {
   airports, byCode, shares, load, getJson,
-  esc, safeUrl, fmtInt, fmtM, fmtPax, fmtPct, fmtMoney, host, pax,
+  escapeHtml, getSafeUrl, formatInteger, formatMillions, formatPassengers, formatPercent, formatMoney, getHost, getPassengers,
 };
