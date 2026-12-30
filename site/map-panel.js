@@ -123,9 +123,9 @@ function renderCapacity(airport) {
 function renderGates(airport) {
   const coming = airport.projects.filter((project) => !project.program && project.status !== "completed" && project.gates_added > 0)
     .sort((left, right) => (left.open_year ?? 9999) - (right.open_year ?? 9999));
-    if (airport.gatesNow == null && !coming.length) {
-      return "";
-    }
+  if (airport.gatesNow == null && !coming.length) {
+    return "";
+  }
   const added = d3.sum(coming, (project) => project.gates_added);
   return `<h3>Gates</h3>
     <dl class="kv">

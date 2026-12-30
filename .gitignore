@@ -1,2 +1,6 @@
 # MacOS System Files
 .DS_Store
+
+# Node tooling
+node_modules/
+package-lock.json

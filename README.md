@@ -95,6 +95,17 @@ static host.
 [STYLE.md](STYLE.md) is the coding style guide: naming, how the modules are organized, where
 shared code goes, and what to check before finishing a change.
 
+ESLint enforces the parts of the guide a tool can check. It is a development tool only; the
+site still has no build step and loads nothing from `node_modules`.
+
+```sh
+npm install     # once
+npm run lint
+npm run lint:fix
+```
+
+The `Lint` workflow runs the same check on every push to `main` and every pull request.
+
 ## Rebuild the data
 
 ```bash

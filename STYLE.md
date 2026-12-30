@@ -9,6 +9,9 @@ when you are already changing it. The last section lists any places that do not 
   bundler, a framework, a package manager, or a compile step without agreeing on it first.
 - **No new dependencies by default.** The page loads D3 and topojson from a CDN and nothing
   else. The Python scripts use the standard library only.
+- **ESLint is the one development tool.** `package.json` exists only to run it; nothing it
+  installs is shipped or loaded by the page. Run `npm install` once, then `npm run lint`. The
+  rules in `eslint.config.js` mirror this guide, so change both together.
 - **US English** in code, comments, documentation, identifiers, and commit messages: color,
   center, gray, initialize, canceled.
 - **Generated files are never edited by hand.** Everything in `site/data/` is written by a
@@ -200,11 +203,17 @@ alike:
 
 ## Before you finish a change
 
-1. Run the scripts you touched and read their summary line.
-2. Load every view you touched in the local preview and check the browser console is clean.
-3. Check that filters still survive a reload if you changed any state.
-4. Update `README.md` when files are added, removed, or change purpose.
-5. Keep this guide current when a new convention is agreed.
+1. Run `npm run lint` and fix what it reports (`npm run lint:fix` handles formatting).
+2. Run the scripts you touched and read their summary line.
+3. Load every view you touched in the local preview and check the browser console is clean.
+4. Check that filters still survive a reload if you changed any state.
+5. Update `README.md` when files are added, removed, or change purpose.
+6. Keep this guide current when a new convention is agreed.
+
+The linter checks braces, indentation, quotes, semicolons, trailing commas, `const`/`let`,
+banned abbreviations, promise chains, inline exports, `window` globals, storage access outside
+`filters.js`, and top-level `await` outside `app.js`. It cannot check verb-first function
+names, where code belongs, import order, escaping, or comments; those are still on you.
 
 ## Known gaps
 

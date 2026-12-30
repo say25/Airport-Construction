@@ -1,0 +1,16 @@
+{
+  "name": "airport-construction",
+  "private": true,
+  "type": "module",
+  "description": "Lint tooling for the site scripts. The site itself has no build step.",
+  "scripts": {
+    "lint": "eslint",
+    "lint:fix": "eslint --fix"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@stylistic/eslint-plugin": "6.1.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1"
+  }
+}

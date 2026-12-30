@@ -56,7 +56,7 @@ function renderGrid() {
   const mark = { code: "Airport ▲", "code-desc": "Airport ▼", count: "Lounges ▼" }[state.sort] || "Airport";
   const head = `<div class="ltl-row ltl-head lgr-head" role="row">
     <span role="columnheader"${sorted(state.sort === "code", "ascending")}${sorted(state.sort === "code-desc" || state.sort === "count", "descending")}><button type="button" data-sort="${next}" title="${{ code: "Sort by airport code, A to Z", "code-desc": "Sort by airport code, Z to A", count: "Sort by number of lounges", none: "Clear the sort" }[next]}">${mark}</button></span>${columns.map((provider) =>
-    `<span role="columnheader"${sorted(state.sort === provider.name, "descending")}><button type="button" data-sort="${escapeHtml(provider.name)}" title="Sort by ${escapeHtml(provider.name)} lounge space">${escapeHtml(provider.name)}<b>${countByProvider.get(provider.name) || 0}${state.sort === provider.name ? " ▼" : ""}</b></button></span>`).join("")}</div>`;
+      `<span role="columnheader"${sorted(state.sort === provider.name, "descending")}><button type="button" data-sort="${escapeHtml(provider.name)}" title="Sort by ${escapeHtml(provider.name)} lounge space">${escapeHtml(provider.name)}<b>${countByProvider.get(provider.name) || 0}${state.sort === provider.name ? " ▼" : ""}</b></button></span>`).join("")}</div>`;
   gridRows.innerHTML = head + rows.map(([code, items]) => {
     const cells = d3.group(items, (item) => item.lounge.provider);
     return `<div class="ltl-row"><span class="ltl-label"><span class="code">${escapeHtml(code)}</span><span class="name">${escapeHtml(items[0].airport.city || items[0].airport.name)}</span><b>${items.length}</b></span>${columns.map((provider) =>
