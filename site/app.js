@@ -1,108 +1,112 @@
 // Site shell: search, menu and routing between the views.
-(function () {
-  "use strict";
+import { airports, esc, load } from "./shared.js";
+import * as MapView from "./map.js";
+import * as PassengerView from "./passengers.js";
+import * as TimelineView from "./timeline.js";
+import * as Lounges from "./lounge-shared.js";
+import * as LoungeMapView from "./lounge-map.js";
+import * as LoungeTimelineView from "./lounge-timeline.js";
+import * as LoungeAirportsView from "./lounge-airports.js";
+import * as HubView from "./hubs.js";
 
-  const { Shared, MapView, PassengerView, TimelineView, Lounges, LoungeMapView, LoungeTimelineView, LoungeAirportsView, HubView } = window;
-  const { airports, esc } = Shared;
-  let view = "map";
+let view = "map";
 
-  // ---------- search ----------
+// ---------- search ----------
 
-  const search = document.getElementById("airport-search");
-  const results = document.getElementById("search-results");
-  function runSearch() {
-    const query = search.value.trim().toLowerCase();
-    if (!query) { results.hidden = true; return; }
-    const lounge = view.startsWith("lounge");
-    const pool = view === "hubs" ? airports.filter((airport) => HubView.has(airport.iata))
-      : lounge ? airports.filter((airport) => Lounges.has(airport.iata))
-      : view === "timeline" ? airports.filter((airport) => TimelineView.has(airport.iata))
-      : airports;
-    const hits = pool.filter((airport) =>
-      airport.iata.toLowerCase().startsWith(query) || airport.name.toLowerCase().includes(query) || airport.city.toLowerCase().includes(query))
-      .sort((left, right) => (right.iata.toLowerCase() === query) - (left.iata.toLowerCase() === query))
-      .slice(0, 8);
-    results.innerHTML = hits.length
-      ? hits.map((airport) => `<li><button type="button" data-code="${esc(airport.iata)}"><span class="code">${esc(airport.iata)}</span><span>${esc(airport.name)}, ${esc(airport.st)}</span></button></li>`).join("")
-      : `<li class="muted" style="padding:6px 8px">${view === "hubs" ? "No hub airport found" : lounge ? "No airport with lounges found" : view === "timeline" ? "No airport with dated projects found" : "No airport found"}</li>`;
-    results.hidden = false;
-  }
-  search.addEventListener("input", runSearch);
-  search.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") { const first = results.querySelector("button"); if (first) first.click(); }
-    if (event.key === "Escape") results.hidden = true;
+const search = document.getElementById("airport-search");
+const results = document.getElementById("search-results");
+function runSearch() {
+  const query = search.value.trim().toLowerCase();
+  if (!query) { results.hidden = true; return; }
+  const lounge = view.startsWith("lounge");
+  const pool = view === "hubs" ? airports.filter((airport) => HubView.has(airport.iata))
+    : lounge ? airports.filter((airport) => Lounges.has(airport.iata))
+    : view === "timeline" ? airports.filter((airport) => TimelineView.has(airport.iata))
+    : airports;
+  const hits = pool.filter((airport) =>
+    airport.iata.toLowerCase().startsWith(query) || airport.name.toLowerCase().includes(query) || airport.city.toLowerCase().includes(query))
+    .sort((left, right) => (right.iata.toLowerCase() === query) - (left.iata.toLowerCase() === query))
+    .slice(0, 8);
+  results.innerHTML = hits.length
+    ? hits.map((airport) => `<li><button type="button" data-code="${esc(airport.iata)}"><span class="code">${esc(airport.iata)}</span><span>${esc(airport.name)}, ${esc(airport.st)}</span></button></li>`).join("")
+    : `<li class="muted" style="padding:6px 8px">${view === "hubs" ? "No hub airport found" : lounge ? "No airport with lounges found" : view === "timeline" ? "No airport with dated projects found" : "No airport found"}</li>`;
+  results.hidden = false;
+}
+search.addEventListener("input", runSearch);
+search.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") { const first = results.querySelector("button"); if (first) first.click(); }
+  if (event.key === "Escape") results.hidden = true;
+});
+results.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-code]");
+  if (!button) return;
+  results.hidden = true;
+  search.value = "";
+  const code = button.dataset.code;
+  if (view === "hubs") HubView.select(code);
+  else if (view === "lounges") LoungeMapView.select(code);
+  else if (view === "lounge-timeline") LoungeTimelineView.focus(code);
+  else if (view === "lounge-airports") LoungeAirportsView.focus(code);
+  else if (view === "timeline") TimelineView.focus(code);
+  else if (view === "passengers") PassengerView.focus(code);
+  else location.hash = code;
+});
+document.addEventListener("click", (event) => { if (!event.target.closest(".search")) results.hidden = true; });
+
+// ---------- menu ----------
+
+const menuButton = document.getElementById("menu-button");
+const siteMenu = document.getElementById("site-menu");
+function setMenu(open) {
+  siteMenu.hidden = !open;
+  menuButton.setAttribute("aria-expanded", String(open));
+}
+menuButton.addEventListener("click", () => setMenu(siteMenu.hidden));
+siteMenu.addEventListener("click", (event) => { if (event.target.closest("a")) setMenu(false); });
+document.addEventListener("click", (event) => { if (!event.target.closest(".menu-wrap")) setMenu(false); });
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !siteMenu.hidden) { setMenu(false); menuButton.focus(); }
+});
+
+// ---------- views ----------
+
+const SITE_TITLE = "US Airports";
+const SUBTITLES = {
+  map: "Capacity, construction and funding at every US commercial airport",
+  timeline: "Every dated construction project, from start to opening",
+  passengers: "Every US commercial airport by 2025 passengers",
+  hubs: "Where the largest US airlines base their networks",
+  lounges: "Airport lounges by provider, size and opening year",
+  "lounge-timeline": "When each airport lounge opened or is due to open",
+  "lounge-airports": "Which providers have lounges at each airport",
+};
+
+/** The hash names the view: "passengers" or "lounges", otherwise the map with an optional airport code. */
+function route() {
+  const hash = location.hash.slice(1);
+  const named = hash.toLowerCase();
+  view = ["passengers", "lounges", "timeline", "lounge-timeline", "lounge-airports", "hubs"].includes(named) ? named : "map";
+  for (const name of ["map", "passengers", "lounges", "timeline", "lounge-timeline", "lounge-airports", "hubs"]) document.getElementById("view-" + name).hidden = name !== view;
+  document.querySelectorAll(".menu a").forEach((link) => {
+    if (link.dataset.view === view) { link.setAttribute("aria-current", "page"); document.title = `${SITE_TITLE} - ${link.textContent}`; }
+    else link.removeAttribute("aria-current");
   });
-  results.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-code]");
-    if (!button) return;
-    results.hidden = true;
-    search.value = "";
-    const code = button.dataset.code;
-    if (view === "hubs") HubView.select(code);
-    else if (view === "lounges") LoungeMapView.select(code);
-    else if (view === "lounge-timeline") LoungeTimelineView.focus(code);
-    else if (view === "lounge-airports") LoungeAirportsView.focus(code);
-    else if (view === "timeline") TimelineView.focus(code);
-    else if (view === "passengers") PassengerView.focus(code);
-    else location.hash = code;
-  });
-  document.addEventListener("click", (event) => { if (!event.target.closest(".search")) results.hidden = true; });
+  document.getElementById("page-title").textContent = document.title;
+  document.getElementById("page-subtitle").textContent = SUBTITLES[view];
+  if (view === "passengers") PassengerView.show();
+  else if (view === "timeline") TimelineView.show();
+  else if (view === "lounge-airports") LoungeAirportsView.show();
+  else if (view === "lounge-timeline") LoungeTimelineView.show();
+  else if (view === "hubs") HubView.show();
+  else if (view === "lounges") LoungeMapView.show();
+  else MapView.show(hash.toUpperCase());
+}
+window.addEventListener("hashchange", route);
 
-  // ---------- menu ----------
+// ---------- start ----------
 
-  const menuButton = document.getElementById("menu-button");
-  const siteMenu = document.getElementById("site-menu");
-  function setMenu(open) {
-    siteMenu.hidden = !open;
-    menuButton.setAttribute("aria-expanded", String(open));
-  }
-  menuButton.addEventListener("click", () => setMenu(siteMenu.hidden));
-  siteMenu.addEventListener("click", (event) => { if (event.target.closest("a")) setMenu(false); });
-  document.addEventListener("click", (event) => { if (!event.target.closest(".menu-wrap")) setMenu(false); });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !siteMenu.hidden) { setMenu(false); menuButton.focus(); }
-  });
-
-  // ---------- views ----------
-
-  const SITE_TITLE = "US Airports";
-  const SUBTITLES = {
-    map: "Capacity, construction and funding at every US commercial airport",
-    timeline: "Every dated construction project, from start to opening",
-    passengers: "Every US commercial airport by 2025 passengers",
-    hubs: "Where the largest US airlines base their networks",
-    lounges: "Airport lounges by provider, size and opening year",
-    "lounge-timeline": "When each airport lounge opened or is due to open",
-    "lounge-airports": "Which providers have lounges at each airport",
-  };
-
-  /** The hash names the view: "passengers" or "lounges", otherwise the map with an optional airport code. */
-  function route() {
-    const hash = location.hash.slice(1);
-    const named = hash.toLowerCase();
-    view = ["passengers", "lounges", "timeline", "lounge-timeline", "lounge-airports", "hubs"].includes(named) ? named : "map";
-    for (const name of ["map", "passengers", "lounges", "timeline", "lounge-timeline", "lounge-airports", "hubs"]) document.getElementById("view-" + name).hidden = name !== view;
-    document.querySelectorAll(".menu a").forEach((link) => {
-      if (link.dataset.view === view) { link.setAttribute("aria-current", "page"); document.title = `${SITE_TITLE} - ${link.textContent}`; }
-      else link.removeAttribute("aria-current");
-    });
-    document.getElementById("page-title").textContent = document.title;
-    document.getElementById("page-subtitle").textContent = SUBTITLES[view];
-    if (view === "passengers") PassengerView.show();
-    else if (view === "timeline") TimelineView.show();
-    else if (view === "lounge-airports") LoungeAirportsView.show();
-    else if (view === "lounge-timeline") LoungeTimelineView.show();
-    else if (view === "hubs") HubView.show();
-    else if (view === "lounges") LoungeMapView.show();
-    else MapView.show(hash.toUpperCase());
-  }
-  window.addEventListener("hashchange", route);
-
-  // ---------- start ----------
-
-  Shared.load().then(MapView.start).then(route).catch((err) => {
-    document.getElementById("map-status").textContent =
-      "The map data could not be loaded. If you opened this file directly, serve the folder with a local web server instead.";
-    console.error(err);
-  });
-})();
+load().then(MapView.start).then(route).catch((err) => {
+  document.getElementById("map-status").textContent =
+    "The map data could not be loaded. If you opened this file directly, serve the folder with a local web server instead.";
+  console.error(err);
+});

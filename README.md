@@ -31,7 +31,8 @@ separate projects.
 
 ## Layout
 
-- `site/` — the page itself. Plain HTML, CSS, and JavaScript; no build step.
+- `site/` — the page itself. Plain HTML, CSS, and JavaScript; no build step. The scripts are
+  ES modules: `index.html` loads `app.js`, which imports the rest.
   - `index.html`, `styles.css`
   - `app.js` — search, menu, and routing between the views
   - `shared.js` — constants, formatters, and the airport data the construction views share
