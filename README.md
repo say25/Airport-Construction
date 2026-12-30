@@ -104,7 +104,8 @@ npm run lint
 npm run lint:fix
 ```
 
-The `Lint` workflow runs the same check on every push to `main` and every pull request.
+The `Lint` workflow runs the same check on every pull request. The deploy workflow runs it too
+on every push to `main`, and does not deploy if it fails.
 
 ## Rebuild the data
 
