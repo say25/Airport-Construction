@@ -1,6 +1,8 @@
 /* global d3, topojson */
 // The map every map view draws on: North America with state lines, zoom and pan, zoom buttons and a hover tooltip.
 import { getJson } from "./shared.js";
+// Maps at least this wide draw marks at full size; narrower maps shrink them.
+const FULL_SIZE_WIDTH = 820;
 let shapes = null;
 
 async function fetchShapes() {
@@ -35,6 +37,7 @@ function create({ svg: selector, tooltip: tooltipId, zoomButtons, onZoom, onLayo
   const projection = d3.geoConicEqualArea().parallels([29.5, 45.5]).rotate([98, 0]).center([0, 38]);
   const path = d3.geoPath(projection);
   let zoomScale = 1;
+  let markScale = 1;
   let drawn = null;
 
   const zoom = d3.zoom().scaleExtent([0.4, 40]).on("zoom", (event) => {
@@ -66,6 +69,8 @@ function create({ svg: selector, tooltip: tooltipId, zoomButtons, onZoom, onLayo
       return;
     }
     svg.attr("viewBox", `0 0 ${box.width} ${box.height}`);
+    markScale = Math.min(1, Math.max(0.6, box.width / FULL_SIZE_WIDTH));
+    svg.node().parentNode.style.setProperty("--mark-scale", markScale);
     // Open on the lower 48; Alaska, Hawaii and the rest of the continent are a zoom-out or pan away.
     const frame = { type: "MultiPoint", coordinates: [[-125, 24], [-66, 24], [-125, 50], [-66, 50]] };
     projection.fitExtent([[24, 24], [box.width - 24, box.height - 24]], frame);
@@ -76,6 +81,10 @@ function create({ svg: selector, tooltip: tooltipId, zoomButtons, onZoom, onLayo
 
   return {
     projection,
+    /** How much to shrink marks on a narrow map, from 0.6 to 1. Set by layout. */
+    get markScale() {
+      return markScale;
+    },
     /** A new group above the base map and any earlier layers, for the view's own marks. */
     layer: () => root.append("g"),
     /** Draws the base map once; the view lays out after this resolves. */
@@ -93,6 +102,10 @@ function create({ svg: selector, tooltip: tooltipId, zoomButtons, onZoom, onLayo
       (reduce ? svg : svg.transition().duration(650)).call(zoom.transform, transform);
     },
     showTooltip(event, html) {
+      // A tap selects the mark, and no pointer leaves afterward to hide a tooltip again.
+      if (event.pointerType === "touch") {
+        return;
+      }
       tooltip.innerHTML = html;
       tooltip.hidden = false;
       const wrap = svg.node().getBoundingClientRect();

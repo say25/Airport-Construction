@@ -80,7 +80,7 @@ function placeDots() {
 }
 
 function sizeMarks() {
-  const shrink = Math.pow(zoomScale, 0.62);
+  const shrink = Math.pow(zoomScale, 0.62) / basemap.markScale;
   dotLayer.selectAll("circle").attr("r", (airport) => (airport.radius = (airport.loungeCount ? radius(airport.sqft) : 0) / shrink));
   const labelLimit = zoomScale >= 3 ? 500 : zoomScale >= 1.6 ? 40 : 14;
   const labeled = new Set(airports.filter((airport) => airport.loungeCount).sort((left, right) => right.sqft - left.sqft).slice(0, labelLimit).map((airport) => airport.iata));

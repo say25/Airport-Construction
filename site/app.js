@@ -13,8 +13,30 @@ let view = "map";
 
 // ---------- search ----------
 
+const topbar = document.querySelector(".topbar");
 const search = document.getElementById("airport-search");
+const searchToggle = document.getElementById("search-toggle");
 const results = document.getElementById("search-results");
+
+/** On narrow screens the search field is collapsed behind its icon until this opens it. */
+function setSearchOpen(open) {
+  topbar.classList.toggle("searching", open);
+  searchToggle.setAttribute("aria-expanded", String(open));
+  if (open) {
+    search.focus();
+  } else {
+    results.hidden = true;
+    search.value = "";
+  }
+}
+searchToggle.addEventListener("click", () => setSearchOpen(!topbar.classList.contains("searching")));
+
+for (const toggle of document.querySelectorAll(".filter-toggle")) {
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  });
+}
+
 function renderHit(airport) {
   const code = escapeHtml(airport.iata);
   return `
@@ -65,7 +87,11 @@ search.addEventListener("keydown", (event) => {
     }
   }
   if (event.key === "Escape") {
-    results.hidden = true;
+    const collapsible = searchToggle.offsetParent !== null;
+    setSearchOpen(false);
+    if (collapsible) {
+      searchToggle.focus();
+    }
   }
 });
 results.addEventListener("click", (event) => {
@@ -73,8 +99,7 @@ results.addEventListener("click", (event) => {
   if (!button) {
     return;
   }
-  results.hidden = true;
-  search.value = "";
+  setSearchOpen(false);
   const code = button.dataset.code;
   if (view === "hubs") {
     HubView.select(code);
@@ -95,6 +120,9 @@ results.addEventListener("click", (event) => {
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".search")) {
     results.hidden = true;
+    if (!search.value) {
+      setSearchOpen(false);
+    }
   }
 });
 

@@ -194,6 +194,12 @@ alike:
   components; reuse them before adding new ones.
 - State is expressed through attributes the page already sets (`aria-pressed`, `hidden`,
   `aria-current`), not through extra state classes where an attribute exists.
+- Every view has to work from a 320px-wide phone up to a desktop. The side panel stacks under
+  the map at 860px and the search collapses to an icon at 700px. Size with `clamp()`, `%`, and
+  `dvh` before adding a breakpoint, and check that the page never scrolls sideways.
+- Small-screen and touch overrides (`max-width: 480px`, `pointer: coarse`) stay in the last
+  section of `styles.css` so they win over the rules above them. Touch targets are at least
+  40px there.
 
 ## Accessibility
 

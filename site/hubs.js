@@ -63,7 +63,7 @@ function getSliceColor(carrier) {
  * and a leader line ties it back to the airport.
  */
 function place() {
-  const scale = 1 / Math.pow(zoomScale, 0.85);
+  const scale = basemap.markScale / Math.pow(zoomScale, 0.85);
   const taken = [];
   const free = (rect) => taken.every((other) =>
     rect.x + rect.width <= other.x || other.x + other.width <= rect.x || rect.y + rect.height <= other.y || other.y + other.height <= rect.y);

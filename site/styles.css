@@ -20,6 +20,7 @@
 }
 
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { height: 100%; margin: 0; }
 body {
   background: var(--ink);
@@ -36,15 +37,22 @@ button, input { font: inherit; color: inherit; }
 
 /* Top bar */
 .topbar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  position: relative; display: flex; align-items: center; gap: 12px;
   padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface);
 }
-.brand h1 { margin: 0; font: 600 24px/1 var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
-.brand p { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; }
-.search { position: relative; flex: 0 1 300px; min-width: 200px; margin-left: auto; }
+.brand { flex: 1 1 auto; min-width: 0; }
+.brand h1 { margin: 0; font: 600 clamp(19px, 5vw, 24px)/1.05 var(--font-display); letter-spacing: .04em; text-transform: uppercase; text-wrap: balance; }
+.brand p { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search { position: relative; flex: 0 1 300px; min-width: 0; display: flex; gap: 8px; }
 .search input {
-  width: 100%; padding: 7px 10px; background: var(--ink); border: 1px solid var(--line); border-radius: 6px;
+  flex: 1; min-width: 0; width: 100%; padding: 7px 10px; background: var(--ink); border: 1px solid var(--line); border-radius: 6px;
 }
+.search-toggle {
+  display: none; flex: none; place-items: center; width: 36px; height: 36px; padding: 0;
+  background: none; border: 1px solid var(--line); border-radius: 6px; cursor: pointer;
+}
+.search-toggle:hover, .search-toggle[aria-expanded="true"] { background: var(--surface-2); }
+.search-toggle svg { fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; }
 .search-results {
   position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0; margin: 0; padding: 4px; list-style: none;
   background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; max-height: 300px; overflow: auto;
@@ -56,8 +64,8 @@ button, input { font: inherit; color: inherit; }
 .search-results .code { font-family: var(--font-mono); color: var(--accent); min-width: 34px; }
 
 /* Layout */
-.site-footer { flex: none; display: flex; justify-content: space-between; gap: 12px; padding: 6px 16px; border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 12px; }
-.layout { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 400px; }
+.site-footer { flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 6px 16px; border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 12px; }
+.layout { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 36vw, 400px); }
 .map-wrap { position: relative; min-height: 0; overflow: hidden; }
 #map, .map-svg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 #map:active, .map-svg:active { cursor: grabbing; }
@@ -209,15 +217,34 @@ button, input { font: inherit; color: inherit; }
 .sources { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 .sources p + p { margin-top: 6px; }
 
+/* Stacked layout: the map on top, its slider and legend in the flow beneath it, then the panel. */
 @media (max-width: 860px) {
   html, body { height: auto; }
-  body { display: block; }
+  body { display: block; min-height: 100dvh; }
   .layout { display: block; }
-  .map-wrap { height: 68vh; min-height: 420px; }
+  .map-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); overflow: visible; }
+  /* Shorter than the screen, so there is always somewhere to put a finger and scroll the page. */
+  #map, .map-svg { grid-column: 1 / -1; height: clamp(240px, 58dvh, 640px); }
+  .map-status { height: clamp(240px, 58dvh, 640px); inset: 0 0 auto; }
+  .legend, .timeline {
+    position: static; width: auto; padding: 10px 16px; background: var(--surface);
+    border: 0; border-top: 1px solid var(--line); border-radius: 0;
+  }
+  .timeline { order: 1; }
+  .legend { order: 2; }
+  .legend-ramp, .legend-ticks { max-width: 320px; }
   .panel { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
-  .legend { width: 190px; }
-  .legend-rows, .legend-note { display: none; }
-  .timeline { width: 150px; }
+}
+/* Narrow top bar: the search field hides behind its icon until opened, then takes the title's place. */
+@media (max-width: 700px) {
+  .topbar { gap: 10px; }
+  .search { position: static; flex: none; }
+  .search-toggle { display: grid; }
+  .search input { display: none; }
+  .topbar.searching .brand { display: none; }
+  .topbar.searching .search { flex: 1; }
+  .topbar.searching .search input { display: block; }
+  .search-results { top: calc(100% - 4px); left: 12px; right: 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .airport { transition: opacity .2s; }
@@ -248,6 +275,7 @@ button, input { font: inherit; color: inherit; }
 .chart-head p { margin: 6px 0 0; max-width: 65ch; }
 .chart-head .chips { margin-top: 14px; }
 .bars { margin-top: 10px; }
+.filter-toggle { display: none; }
 .chip-gap { width: 12px; }
 .chip-break { flex-basis: 100%; height: 0; }
 .chip-group { min-width: 116px; font-weight: 600; }
@@ -275,7 +303,7 @@ button, input { font: inherit; color: inherit; }
 .lounge-dot.selected { stroke: #fff; stroke-width: 2.6; fill-opacity: .85; stroke-dasharray: none; }
 .size-legend { display: flex; align-items: flex-end; gap: 12px; margin-top: 10px; color: var(--muted); font: 10.5px var(--font-mono); }
 .size-legend span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.size-legend i { display: block; border-radius: 50%; background: rgba(125, 180, 255, .55); border: 1px solid #dbe9ff; }
+.size-legend i { display: block; scale: var(--mark-scale, 1); transform-origin: bottom; border-radius: 50%; background: rgba(125, 180, 255, .55); border: 1px solid #dbe9ff; }
 .dot-hollow { border: 1.5px dashed var(--accent); }
 .checks { margin: 10px 0 0; padding: 0; border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; }
 .checks legend { padding: 0; margin-bottom: 4px; color: var(--muted); font-size: 12px; }
@@ -311,8 +339,12 @@ button.tl-row:hover { background: var(--surface); }
 .tl-bar.no-start.construction, .tl-swatch.no-start { color: var(--warn); }
 .tl-bar.no-start.planned { color: var(--accent); }
 @media (max-width: 860px) {
-  .tl-row { grid-template-columns: 36px minmax(0, 110px) minmax(0, 1fr) 46px; gap: 6px; }
+  .tl-row { grid-template-columns: 36px minmax(0, 30%) minmax(0, 1fr) 46px; gap: 6px; }
   .tl-axis { top: 0; }
+}
+@media (max-width: 560px) {
+  /* Every other year label, so they do not run together. */
+  .tl-axis .tl-track b:nth-of-type(even):not(.today-label) { display: none; }
 }
 
 /* Lounge timeline view */
@@ -341,9 +373,11 @@ button.ltl-dot:hover { outline: 2px solid var(--text); outline-offset: 1px; }
 .ltl-dot.no-size { background: transparent; border: 1.5px dashed currentColor; }
 @media (max-width: 1000px) { .ltl-head i { display: none; } }
 @media (max-width: 860px) {
-  .ltl { overflow-x: auto; }
+  .ltl { overflow-x: auto; overscroll-behavior-x: contain; }
   .ltl-row { min-width: 820px; }
   .ltl-head { position: static; }
+  /* The grid scrolls sideways, so the row labels stay pinned to the left edge. */
+  .ltl-row > :first-child { position: sticky; left: 0; z-index: 1; background: var(--ink); border-right: 1px solid var(--line); }
 }
 
 /* ---------- airline hub map ---------- */
@@ -373,3 +407,41 @@ button.ltl-dot:hover { outline: 2px solid var(--text); outline-offset: 1px; }
 .hub-pie path { stroke: var(--ink); stroke-width: .8; pointer-events: none; }
 .legend-toggle { display: flex; align-items: center; gap: 7px; margin-top: 8px; cursor: pointer; }
 .legend-toggle input { margin: 0; accent-color: var(--accent); }
+
+/* ---------- small screens and touch: last, so they override the rules above ---------- */
+@media (max-width: 480px) {
+  .topbar { padding: 8px 12px; }
+  .brand p { display: none; }
+  .panel { padding: 14px 12px; }
+  .chart-view { padding: 16px 12px 32px; }
+  .site-footer { padding: 6px 12px; }
+  .legend, .timeline { padding: 10px 12px; }
+}
+/* Long filter lists fold behind one button so the chart starts near the top of a phone screen. */
+@media (max-width: 700px) {
+  .filter-toggle { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .filter-toggle::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -2px; }
+  .filter-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--text); }
+  .filter-toggle[aria-expanded="true"]::after { rotate: 225deg; translate: 0 2px; }
+  .filter-toggle[aria-expanded="false"] + .chips { display: none; }
+  .chart-head .filter-toggle + .chips { margin-top: 8px; }
+}
+/* Fingers need bigger targets than a mouse pointer, and iOS zooms the page for inputs under 16px. */
+@media (pointer: coarse) {
+  .search input { font-size: 16px; }
+  .menu-button, .search-toggle { width: 40px; height: 40px; }
+  .menu-button { padding: 0 10px; }
+  .menu a { padding: 12px; }
+  .map-controls button { width: 40px; height: 40px; font-size: 18px; }
+  .chip { padding: 7px 12px; }
+  .tab { padding: 9px 8px; }
+  .back { padding: 8px 0; }
+  .rank button { padding: 10px 6px; }
+  .search-results button { padding: 10px 8px; }
+  .checks label { padding: 8px 6px; }
+  .checks input, .legend-toggle input { width: 18px; height: 18px; }
+  .timeline input { height: 28px; }
+  .tl-row { height: 32px; }
+  button.ltl-dot { position: relative; }
+  button.ltl-dot::after { content: ""; position: absolute; inset: -6px; }
+}

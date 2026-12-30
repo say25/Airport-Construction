@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101929">
 <title>US airport buildout map</title>
 <meta name="claude:search" content="An interactive dark map of North America showing development at every US commercial airport. Markers are sized by 2025 passengers and colored by the reported dollar cost of their projects. Click an airport to see its capacity strain, gate counts, terminal, runway and new-airport projects, costs, federal terminal grants and traffic since 2019. A year slider shows which projects are under construction each year, with extra stops for unscheduled plans and for all projects. Another view lays out every construction project on a timeline from start to opening. A further view charts every airport by 2025 passengers, and a third maps airport lounges by card issuer and airline, sized by square footage, with provider checkboxes and its own year slider, plus a lounge timeline of openings by provider or airport. Also an airport construction tracker or airport capacity dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +33,12 @@
     <p id="page-subtitle"></p>
   </div>
   <div class="search">
+    <button type="button" id="search-toggle" class="search-toggle" aria-label="Find an airport" aria-expanded="false" aria-controls="airport-search">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.5"></circle>
+        <line x1="12.7" y1="12.7" x2="17.5" y2="17.5"></line>
+      </svg>
+    </button>
     <label for="airport-search" class="visually-hidden">Find an airport</label>
     <input id="airport-search" type="search" placeholder="Find an airport or code" autocomplete="off" spellcheck="false">
     <ul id="search-results" class="search-results" hidden></ul>
@@ -153,6 +160,7 @@
   <div class="chart-head">
     <h2>Airport lounge timeline</h2>
     <p class="muted">One dot per lounge, placed in the year it opened or is due to open. Hover a dot for details; select it to open that airport on the lounge map.</p>
+    <button type="button" class="chip filter-toggle" aria-expanded="false" aria-controls="ltl-controls">Filters</button>
     <div class="chips" id="ltl-controls" role="group" aria-label="Group and filter lounges"></div>
     <div class="tl-legend" aria-label="Legend">
       <span><i class="ltl-dot open" style="width:12px;height:12px"></i>Open</span>
@@ -170,6 +178,7 @@
   <div class="chart-head">
     <h2>Lounges by airport</h2>
     <p class="muted">One row per airport, one column per lounge provider, one dot per lounge. Hover a dot for details; select it to open that airport on the lounge map.</p>
+    <button type="button" class="chip filter-toggle" aria-expanded="false" aria-controls="lgr-controls">Filters</button>
     <div class="chips" id="lgr-controls" role="group" aria-label="Sort and filter lounges"></div>
     <div class="tl-legend" aria-label="Legend">
       <span><i class="ltl-dot open" style="width:12px;height:12px"></i>Open</span>

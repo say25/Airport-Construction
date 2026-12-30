@@ -58,7 +58,7 @@ function isLabelVisible(airport) {
 }
 
 function sizeMarks() {
-  const shrink = Math.pow(zoomScale, 0.62);
+  const shrink = Math.pow(zoomScale, 0.62) / basemap.markScale;
   airportLayer.selectAll("circle").attr("r", (airport) => (airport.radius = radius(getPassengers(airport)) / shrink));
   labelLayer.selectAll("text")
     .attr("display", (airport) => (isLabelVisible(airport) ? null : "none"))
