@@ -42,7 +42,7 @@ separate projects.
   - `data/grants.json` — FAA Airport Terminal Program awards per airport
   - `data/hubs.json` — hubs, main bases, and focus cities for nine airlines, with each airline's
     passenger share at the airport where known
-  - `data/shares.json` — the five largest carriers by passenger share at each hub airport
+  - `data/shares.json` — the five largest airlines by passenger share at each airport, shown in the construction map airport panel and on the hub map
   - `data/lounges.json` — 426 lounges with provider, size, opening year, and status
   - `data/states-10m.json`, `data/countries-50m.json` — map shapes
 - `research/` — the curated research files that feed the data files. Add or correct entries here.
@@ -79,6 +79,14 @@ static host.
 
 ```bash
 cd scripts && python3 -I build_airports.py && python3 -I build_projects.py && python3 -I build_lounges.py && python3 -I build_hubs.py
+```
+
+Airline passenger shares come from the Bureau of Transportation Statistics. To download them
+for airports that do not have them yet (add `--refresh` to download every airport again), run
+this before `build_hubs.py`:
+
+```bash
+cd scripts && python3 -I fetch_shares.py
 ```
 
 ## How the numbers are calculated
