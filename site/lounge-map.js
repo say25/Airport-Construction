@@ -14,7 +14,10 @@ let zoomScale = 1;
 
 const basemap = Basemap.create({
   svg: "#lounge-map", tooltip: "lounge-tooltip", zoomButtons: "lounge-zoom",
-  onZoom: (scale) => { zoomScale = scale; sizeMarks(); },
+  onZoom: (scale) => {
+    zoomScale = scale;
+    sizeMarks();
+  },
   onLayout: placeDots,
 });
 const gDots = basemap.layer();
@@ -33,11 +36,17 @@ document.getElementById("lounge-year-out").textContent = whenLabel();
 slider.setAttribute("aria-valuetext", whenLabel());
 
 function isVisible(lounge) {
-  if (!state.providers.has(lounge.provider)) return false;
-  if (isAll()) return true;
+  if (!state.providers.has(lounge.provider)) {
+    return false;
+  }
+  if (isAll()) {
+    return true;
+  }
   const year = yearOf(lounge);
   // An open lounge with no opening year on record is treated as already there.
-  if (year == null) return lounge.status === "open";
+  if (year == null) {
+    return lounge.status === "open";
+  }
   return year <= state.pos;
 }
 
@@ -63,7 +72,9 @@ function setup() {
 }
 
 function placeDots() {
-  for (const airport of airports) [airport.x, airport.y] = basemap.projection([airport.lon, airport.lat]);
+  for (const airport of airports) {
+    [airport.x, airport.y] = basemap.projection([airport.lon, airport.lat]);
+  }
   gDots.selectAll("circle").attr("cx", (airport) => airport.x).attr("cy", (airport) => airport.y);
   renderDots();
 }
@@ -106,7 +117,9 @@ function renderTooltip(event, airport) {
 function renderFilters() {
   return GROUPS.map(([kind, label]) => {
     const list = providers.filter((provider) => provider.kind === kind);
-    if (!list.length) return "";
+    if (!list.length) {
+      return "";
+    }
     return `<fieldset class="checks"><legend>${label}</legend>${list.map((provider) =>
       `<label><input type="checkbox" id="prov-${slug(provider.name)}" data-provider="${esc(provider.name)}"${state.providers.has(provider.name) ? " checked" : ""}>
         <span>${esc(provider.name)}</span><span class="muted num">${provider.count}</span></label>`).join("")}</fieldset>`;
@@ -148,11 +161,18 @@ function renderLounge(lounge) {
   const year = yearOf(lounge);
   const open = lounge.status === "open";
   const facts = [`<span>${esc(lounge.provider)}</span>`];
-  if (lounge.location) facts.push(`<span>${esc(lounge.location)}</span>`);
+  if (lounge.location) {
+    facts.push(`<span>${esc(lounge.location)}</span>`);
+  }
   facts.push(lounge.sqft ? `<span>Size <b>${fmtInt(lounge.sqft)} sq ft</b></span>` : `<span>Size not published</span>`);
-  if (lounge.replaces_sqft) facts.push(`<span>Replaces <b>${fmtInt(lounge.replaces_sqft)} sq ft</b> listed here</span>`);
-  if (year) facts.push(`<span>${open ? "Opened" : "Opens"} <b>${year}</b></span>`);
-  else if (!open) facts.push(`<span>No opening date</span>`);
+  if (lounge.replaces_sqft) {
+    facts.push(`<span>Replaces <b>${fmtInt(lounge.replaces_sqft)} sq ft</b> listed here</span>`);
+  }
+  if (year) {
+    facts.push(`<span>${open ? "Opened" : "Opens"} <b>${year}</b></span>`);
+  } else if (!open) {
+    facts.push(`<span>No opening date</span>`);
+  }
   const url = safeUrl(lounge.source);
   return `<article class="project">
     <div class="project-head"><h4>${esc(lounge.name)}</h4><span class="pill ${open ? "completed" : "planned"}">${open ? "Open" : "Announced"}</span></div>
@@ -194,7 +214,9 @@ function select(code) {
   state.selected = airport ? airport.iata : null;
   renderDots();
   renderPanel();
-  if (airport) basemap.flyTo(airport);
+  if (airport) {
+    basemap.flyTo(airport);
+  }
 }
 
 function refresh() {
@@ -204,18 +226,34 @@ function refresh() {
 
 panel.addEventListener("click", (event) => {
   const button = event.target.closest("button");
-  if (!button) return;
-  if (button.dataset.code) return select(button.dataset.code);
-  if (button.id === "lounge-back") return select(null);
-  if (button.id === "prov-all") state.providers = new Set(providers.map((provider) => provider.name));
-  else if (button.id === "prov-none") state.providers = new Set();
-  else return;
+  if (!button) {
+    return;
+  }
+  if (button.dataset.code) {
+    return select(button.dataset.code);
+  }
+  if (button.id === "lounge-back") {
+    return select(null);
+  }
+  if (button.id === "prov-all") {
+    state.providers = new Set(providers.map((provider) => provider.name));
+  } else if (button.id === "prov-none") {
+    state.providers = new Set();
+  } else {
+    return;
+  }
   refresh();
 });
 panel.addEventListener("change", (event) => {
   const checkbox = event.target.closest("input[data-provider]");
-  if (!checkbox) return;
-  if (checkbox.checked) state.providers.add(checkbox.dataset.provider); else state.providers.delete(checkbox.dataset.provider);
+  if (!checkbox) {
+    return;
+  }
+  if (checkbox.checked) {
+    state.providers.add(checkbox.dataset.provider);
+  } else {
+    state.providers.delete(checkbox.dataset.provider);
+  }
   refresh();
 });
 slider.addEventListener("input", () => {
@@ -229,7 +267,9 @@ slider.addEventListener("input", () => {
 async function prepare() {
   try {
     const [ok] = await Promise.all([loadLounges(), basemap.load()]);
-    if (ok) setup();
+    if (ok) {
+      setup();
+    }
     return ok;
   } catch (err) {
     console.error(err);
@@ -246,9 +286,13 @@ async function show() {
     return;
   }
   basemap.layout();
-  if (first || !panel.innerHTML) renderPanel();
+  if (first || !panel.innerHTML) {
+    renderPanel();
+  }
   const pending = takePending();
-  if (pending) select(pending);
+  if (pending) {
+    select(pending);
+  }
 }
 
 export { show, select };

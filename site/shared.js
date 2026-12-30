@@ -12,7 +12,13 @@ const fmtM = (millions) => (millions >= 100 ? millions.toFixed(0) : millions.toF
 const fmtPax = (millions) => (millions >= 1000 ? (millions / 1000).toFixed(millions % 1000 ? 2 : 0) + "B" : millions >= 1 ? fmtM(millions) : millions >= 0.001 ? Math.round(millions * 1000) + "K" : "<1K");
 const fmtPct = (ratio) => Math.round(ratio * 100) + "%";
 const fmtMoney = (millions) => (millions >= 1000 ? "$" + (millions / 1000).toFixed(millions >= 10000 ? 0 : 1) + "B" : "$" + fmtInt(Math.round(millions)) + "M");
-const host = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return "source"; } };
+const host = (url) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "source";
+  }
+};
 
 /** Annual passengers in millions. FAA counts boardings, so total passengers are about twice that. */
 const pax = (airport) => (airport.e25 * 2) / 1e6;
@@ -20,7 +26,9 @@ const pax = (airport) => (airport.e25 * 2) / 1e6;
 /** Fetches one of the site's data files. */
 async function getJson(file) {
   const response = await fetch("data/" + file);
-  if (!response.ok) throw new Error(file + " " + response.status);
+  if (!response.ok) {
+    throw new Error(file + " " + response.status);
+  }
   return response.json();
 }
 
@@ -53,7 +61,9 @@ async function load() {
   }).filter((airport) => airport.e25 > 0);
   loaded.sort((left, right) => right.e25 - left.e25);
   airports.push(...loaded);
-  for (const airport of airports) byCode.set(airport.iata, airport);
+  for (const airport of airports) {
+    byCode.set(airport.iata, airport);
+  }
 
 }
 

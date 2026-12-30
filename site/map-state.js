@@ -25,17 +25,27 @@ function typedProjects(airport) {
 
 /** No construction start is scheduled within the slider's range. */
 function isUnscheduled(project) {
-  if (project.start_year != null) return project.start_year > LAST_YEAR;
+  if (project.start_year != null) {
+    return project.start_year > LAST_YEAR;
+  }
   return project.status === "planned";
 }
 
 /** In a year, a project shows only while it is being built: from its start year through its opening year. */
 function isVisible(project) {
-  if (state.mode === "all") return true;
-  if (state.mode === "later") return isUnscheduled(project);
+  if (state.mode === "all") {
+    return true;
+  }
+  if (state.mode === "later") {
+    return isUnscheduled(project);
+  }
   const year = state.year;
-  if (project.open_year != null && project.open_year < year) return false;
-  if (project.start_year != null) return project.start_year <= year;
+  if (project.open_year != null && project.open_year < year) {
+    return false;
+  }
+  if (project.start_year != null) {
+    return project.start_year <= year;
+  }
   // No start year on record: unscheduled plans wait for the 2035+ stop; work already begun shows until it opens.
   return project.status !== "planned" && project.open_year != null;
 }
@@ -45,7 +55,9 @@ function projectsOf(airport) {
 }
 
 function phaseOf(project) {
-  if (state.mode === "all") return project.status;
+  if (state.mode === "all") {
+    return project.status;
+  }
   return state.mode === "later" ? "planned" : "construction";
 }
 
@@ -53,7 +65,9 @@ const whenLabel = () => (state.mode === "all" ? "All" : state.mode === "later" ?
 
 /** Designed capacity (million annual passengers) in a given year, or null when none is published. */
 function capacityAt(airport, year) {
-  if (airport.capFuture != null && airport.capFutureYear != null && year >= airport.capFutureYear) return airport.capFuture;
+  if (airport.capFuture != null && airport.capFutureYear != null && year >= airport.capFutureYear) {
+    return airport.capFuture;
+  }
   return airport.capNow;
 }
 

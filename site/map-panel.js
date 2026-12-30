@@ -123,7 +123,9 @@ function renderCapacity(airport) {
 function renderGates(airport) {
   const coming = airport.projects.filter((project) => !project.program && project.status !== "completed" && project.gates_added > 0)
     .sort((left, right) => (left.open_year ?? 9999) - (right.open_year ?? 9999));
-  if (airport.gatesNow == null && !coming.length) return "";
+    if (airport.gatesNow == null && !coming.length) {
+      return "";
+    }
   const added = d3.sum(coming, (project) => project.gates_added);
   return `<h3>Gates</h3>
     <dl class="kv">
@@ -135,7 +137,9 @@ function renderGates(airport) {
 }
 
 function renderChange(now, then) {
-  if (!now || !then) return `<span class="muted">n/a</span>`;
+  if (!now || !then) {
+    return `<span class="muted">n/a</span>`;
+  }
   const change = now / then - 1;
   return `<span class="${change >= 0 ? "up" : "down"}">${change >= 0 ? "+" : "−"}${Math.abs(change * 100).toFixed(1)}%</span>`;
 }
@@ -151,7 +155,9 @@ function renderTraffic(airport) {
 
 function renderGrants(airport) {
   const grant = airport.grant;
-  if (!grant) return "";
+  if (!grant) {
+    return "";
+  }
   return `<h3>Federal terminal grants</h3>
     <dl class="kv">
       <dt>Airport Terminal Program total</dt><dd>${fmtMoney(grant.atp_total_usd_m)}</dd>
@@ -162,12 +168,21 @@ function renderGrants(airport) {
 function renderProject(project) {
   const phase = phaseOf(project);
   const facts = [];
-  if (project.start_year && project.open_year) facts.push(`<span>Construction <b>${project.start_year}–${project.open_year}</b></span>`);
-  else if (project.start_year) facts.push(`<span>Construction from <b>${project.start_year}</b></span>`);
-  else if (project.open_year) facts.push(`<span>${project.status === "completed" ? "Opened" : "Opens"} <b>${project.open_year}</b></span>`);
-  else if (project.status === "planned") facts.push(`<span>No start date</span>`);
-  if (project.cost_usd_m) facts.push(`<span>Cost <b>${fmtMoney(project.cost_usd_m)}</b></span>`);
-  if (project.gates_added) facts.push(`<span>Gates <b>+${project.gates_added}</b></span>`);
+  if (project.start_year && project.open_year) {
+    facts.push(`<span>Construction <b>${project.start_year}–${project.open_year}</b></span>`);
+  } else if (project.start_year) {
+    facts.push(`<span>Construction from <b>${project.start_year}</b></span>`);
+  } else if (project.open_year) {
+    facts.push(`<span>${project.status === "completed" ? "Opened" : "Opens"} <b>${project.open_year}</b></span>`);
+  } else if (project.status === "planned") {
+    facts.push(`<span>No start date</span>`);
+  }
+  if (project.cost_usd_m) {
+    facts.push(`<span>Cost <b>${fmtMoney(project.cost_usd_m)}</b></span>`);
+  }
+  if (project.gates_added) {
+    facts.push(`<span>Gates <b>+${project.gates_added}</b></span>`);
+  }
   let capacity = "";
   if (project.capacity_after_map != null) {
     capacity = `<div class="cap">Designed capacity ${project.capacity_before_map != null ? `${fmtM(project.capacity_before_map)} → ` : "to "}<b>${fmtM(project.capacity_after_map)}</b> passengers a year</div>`;
@@ -184,7 +199,9 @@ function renderProject(project) {
 
 function renderShares(airport) {
   const rows = shares.airports[airport.iata];
-  if (!rows) return "";
+  if (!rows) {
+    return "";
+  }
   const top = Math.max(...rows.map((row) => row.share));
   return `<h3>Passenger share by airline</h3>
     <div class="hub-shares">${rows.map((row) => `

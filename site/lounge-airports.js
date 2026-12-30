@@ -30,14 +30,21 @@ function renderGrid() {
   const columns = providers.filter((provider) => shown.has(provider.name));
   const countByProvider = d3.rollup(gridItems, (items) => items.length, (item) => item.lounge.provider);
   const rows = d3.groups(gridItems, (item) => item.airport.iata);
-  if (!AIRPORT_SORTS.includes(state.sort) && !columns.some((provider) => provider.name === state.sort)) state.sort = "none";
+  if (!AIRPORT_SORTS.includes(state.sort) && !columns.some((provider) => provider.name === state.sort)) {
+    state.sort = "none";
+  }
   // A provider column sorts by that provider's space; lounges with no published size still rank above none.
   const inColumn = ([, items]) => items.filter((item) => item.lounge.provider === state.sort);
   const space = (row) => d3.sum(inColumn(row), (item) => item.lounge.sqft || 0);
-  if (state.sort === "code") rows.sort((left, right) => d3.ascending(left[0], right[0]));
-  else if (state.sort === "code-desc") rows.sort((left, right) => d3.descending(left[0], right[0]));
-  else if (columns.some((provider) => provider.name === state.sort)) rows.sort((left, right) => space(right) - space(left) || inColumn(right).length - inColumn(left).length || right[1].length - left[1].length || d3.ascending(left[0], right[0]));
-  else if (state.sort === "count") rows.sort((left, right) => right[1].length - left[1].length || d3.ascending(left[0], right[0]));
+  if (state.sort === "code") {
+    rows.sort((left, right) => d3.ascending(left[0], right[0]));
+  } else if (state.sort === "code-desc") {
+    rows.sort((left, right) => d3.descending(left[0], right[0]));
+  } else if (columns.some((provider) => provider.name === state.sort)) {
+    rows.sort((left, right) => space(right) - space(left) || inColumn(right).length - inColumn(left).length || right[1].length - left[1].length || d3.ascending(left[0], right[0]));
+  } else if (state.sort === "count") {
+    rows.sort((left, right) => right[1].length - left[1].length || d3.ascending(left[0], right[0]));
+  }
 
   const open = gridItems.filter(({ lounge }) => lounge.status === "open").length;
   document.getElementById("lgr-count").textContent =
@@ -59,25 +66,35 @@ function renderGrid() {
 
 document.getElementById("lgr-controls").addEventListener("click", (event) => {
   const button = event.target.closest("button");
-  if (!button) return;
+  if (!button) {
+    return;
+  }
   const flip = (set, key) => (set.has(key) ? set.delete(key) : set.add(key));
-  if (toggleProviders(button)) { /* selection updated */ }
-  else if (button.dataset.status) flip(state.status, button.dataset.status);
-  else if ("clear" in button.dataset) state.focus = null;
-  else return;
+  if (button.dataset.status) {
+    flip(state.status, button.dataset.status);
+  } else if ("clear" in button.dataset) {
+    state.focus = null;
+  } else if (!toggleProviders(button)) {
+    return;
+  }
   renderGrid();
 });
 gridRows.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-sort]");
-  if (!button) return;
+  if (!button) {
+    return;
+  }
   state.sort = state.sort === button.dataset.sort ? "none" : button.dataset.sort;
   renderGrid();
 });
 wireDots(gridRows, document.getElementById("lgr-tip"), () => gridItems);
 
 async function show() {
-  if (await loadLounges()) renderGrid();
-  else gridRows.textContent = "The lounge data could not be loaded.";
+  if (await loadLounges()) {
+    renderGrid();
+  } else {
+    gridRows.textContent = "The lounge data could not be loaded.";
+  }
 }
 
 function focus(code) {

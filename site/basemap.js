@@ -62,7 +62,9 @@ function create({ svg: selector, tooltip: tooltipId, zoomButtons, onZoom, onLayo
 
   function layout() {
     const box = svg.node().getBoundingClientRect();
-    if (!box.width || !box.height || gBase.selectAll("path").empty()) return;
+    if (!box.width || !box.height || gBase.selectAll("path").empty()) {
+      return;
+    }
     svg.attr("viewBox", `0 0 ${box.width} ${box.height}`);
     // Open on the lower 48; Alaska, Hawaii and the rest of the continent are a zoom-out or pan away.
     const frame = { type: "MultiPoint", coordinates: [[-125, 24], [-66, 24], [-125, 50], [-66, 50]] };
@@ -97,7 +99,9 @@ function create({ svg: selector, tooltip: tooltipId, zoomButtons, onZoom, onLayo
       tooltip.style.left = Math.min(event.clientX - wrap.left + 14, wrap.width - tooltip.offsetWidth - 8) + "px";
       tooltip.style.top = Math.max(8, event.clientY - wrap.top - tooltip.offsetHeight - 10) + "px";
     },
-    hideTooltip() { tooltip.hidden = true; },
+    hideTooltip() {
+      tooltip.hidden = true;
+    },
   };
 }
 

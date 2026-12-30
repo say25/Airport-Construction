@@ -67,21 +67,32 @@ function renderTimeline() {
 
 document.getElementById("tl-controls").addEventListener("click", (event) => {
   const button = event.target.closest("button");
-  if (!button) return;
-  if (button.dataset.sort) state.sort = button.dataset.sort;
-  else if (button.dataset.status) {
+  if (!button) {
+    return;
+  }
+  if (button.dataset.sort) {
+    state.sort = button.dataset.sort;
+  } else if (button.dataset.status) {
     state.status.has(button.dataset.status) ? state.status.delete(button.dataset.status) : state.status.add(button.dataset.status);
-  } else if ("clear" in button.dataset) state.focus = null;
-  else return;
+  } else if ("clear" in button.dataset) {
+    state.focus = null;
+  } else {
+    return;
+  }
   renderTimeline();
 });
 tlRows.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-i]");
-  if (button) location.hash = tlItems[+button.dataset.i].airport.iata;
+  if (button) {
+    location.hash = tlItems[+button.dataset.i].airport.iata;
+  }
 });
 tlRows.addEventListener("pointermove", (event) => {
   const button = event.target.closest("button[data-i]");
-  if (!button) { tlTip.hidden = true; return; }
+  if (!button) {
+    tlTip.hidden = true;
+    return;
+  }
   const { airport, project } = tlItems[+button.dataset.i];
   const span = project.start_year && project.open_year ? `${project.start_year}–${project.open_year}`
     : project.start_year ? `from ${project.start_year}, ${project.status === "completed" ? "opening year not known" : "no opening year yet"}`
@@ -92,7 +103,9 @@ tlRows.addEventListener("pointermove", (event) => {
   tlTip.style.left = Math.max(8, Math.min(event.clientX + 14, window.innerWidth - tlTip.offsetWidth - 8)) + "px";
   tlTip.style.top = Math.max(8, event.clientY - tlTip.offsetHeight - 10) + "px";
 });
-tlRows.addEventListener("pointerleave", () => { tlTip.hidden = true; });
+tlRows.addEventListener("pointerleave", () => {
+  tlTip.hidden = true;
+});
 
 const has = (code) => byCode.get(code).projects.some(onTimeline);
 

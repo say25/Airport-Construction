@@ -3,14 +3,22 @@
 const KEY = "airport-filters";
 const snapshots = {};
 let store = {};
-try { store = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch { /* storage blocked */ }
+try {
+  store = JSON.parse(sessionStorage.getItem(KEY)) || {};
+} catch { /* storage blocked */ }
 
 function save() {
-  for (const [name, snapshot] of Object.entries(snapshots)) store[name] = snapshot() ?? store[name];
-  try { sessionStorage.setItem(KEY, JSON.stringify(store)); } catch { /* storage blocked */ }
+  for (const [name, snapshot] of Object.entries(snapshots)) {
+    store[name] = snapshot() ?? store[name];
+  }
+  try {
+    sessionStorage.setItem(KEY, JSON.stringify(store));
+  } catch { /* storage blocked */ }
 }
 // View handlers run on the elements themselves, so by the time an event reaches the document the state is current.
-for (const type of ["click", "change", "input"]) document.addEventListener(type, save);
+for (const type of ["click", "change", "input"]) {
+  document.addEventListener(type, save);
+}
 
 /** What a view saved earlier in this session, or an empty object. */
 const saved = (name) => store[name] || {};

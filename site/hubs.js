@@ -20,7 +20,10 @@ let zoomScale = 1;
 
 const basemap = Basemap.create({
   svg: "#hub-map", tooltip: "hub-tooltip", zoomButtons: "hub-zoom",
-  onZoom: (scale) => { zoomScale = scale; place(); },
+  onZoom: (scale) => {
+    zoomScale = scale;
+    place();
+  },
   onLayout: placeMarks,
 });
 const gMarks = basemap.layer();
@@ -33,8 +36,12 @@ const renderBadge = (entry) => `<span class="hub-badge${entry.role === "hub" ? "
 const pct = (value) => value.toFixed(1) + "%";
 /** The airline's share of the airport's passengers, as short text, or "" where the source has none. */
 function shareText(entry) {
-  if (entry.share != null) return pct(entry.share);
-  if (entry.share_below != null) return "under " + pct(entry.share_below);
+  if (entry.share != null) {
+    return pct(entry.share);
+  }
+  if (entry.share_below != null) {
+    return "under " + pct(entry.share_below);
+  }
   return "";
 }
 
@@ -48,12 +55,16 @@ async function load() {
   for (const airline of airlines) {
     for (const hub of airline.hubs) {
       const airport = all.get(hub.iata);
-      if (airport) airport.entries.push({ ...hub, code: airline.code, airline: airline.airline });
+      if (airport) {
+        airport.entries.push({ ...hub, code: airline.code, airline: airline.airline });
+      }
     }
   }
   airports = [...all.values()].filter((airport) => airport.entries.length);
   // The projection is centered on the contiguous US, so an airport across the date line (Guam) is listed but not drawn.
-  for (const airport of airports) airport.offMap = airport.lon > 0;
+  for (const airport of airports) {
+    airport.offMap = airport.lon > 0;
+  }
   byCode = new Map(airports.map((airport) => [airport.iata, airport]));
   const codes = airlines.map((airline) => airline.code);
   state.airlines = Filters.set(saved.airlines, codes, codes);
@@ -69,7 +80,9 @@ async function load() {
 }
 
 function placeMarks() {
-  for (const airport of airports) [airport.x, airport.y] = basemap.projection([airport.lon, airport.lat]);
+  for (const airport of airports) {
+    [airport.x, airport.y] = basemap.projection([airport.lon, airport.lat]);
+  }
   renderMarks();
 }
 
@@ -81,7 +94,9 @@ const MARK_TOP = -BADGE.height / 2 - 14;
 const pieArc = d3.arc().innerRadius(0).outerRadius(PIE_RADIUS);
 const pieSlices = d3.pie().sort(null).value((row) => row.share);
 function sliceColor(carrier) {
-  if (carrier === "Other") return "#2b3650";
+  if (carrier === "Other") {
+    return "#2b3650";
+  }
   return getAirlineColor(carrier) || "#8793ab";
 }
 
@@ -103,7 +118,10 @@ function place() {
     let spot = null;
     for (const [column, row] of SLOTS) {
       const rect = { x: airport.x - width / 2 + column * width * 0.55, y: airport.y + top * scale + row * height, width, height, column, row };
-      if (free(rect)) { spot = rect; break; }
+      if (free(rect)) {
+        spot = rect;
+        break;
+      }
     }
     spot = spot || { x: airport.x - width / 2, y: airport.y + top * scale, width, height, column: 0, row: 0 };
     taken.push(spot);
@@ -204,7 +222,9 @@ function renderOverview() {
 
 function renderCarriers(airport) {
   const rows = shares.airports[airport.iata];
-  if (!rows) return "";
+  if (!rows) {
+    return "";
+  }
   const top = Math.max(...rows.map((row) => row.share));
   return `<h3>Passenger share by carrier</h3>
     <div class="hub-shares">${rows.map((row) => `
@@ -251,24 +271,42 @@ function select(code) {
   state.selected = airport ? airport.iata : null;
   renderMarks();
   renderPanel();
-  if (airport && !airport.offMap) basemap.flyTo(airport);
+  if (airport && !airport.offMap) {
+    basemap.flyTo(airport);
+  }
 }
 
 panel.addEventListener("click", (event) => {
   const button = event.target.closest("button");
-  if (!button) return;
-  if (button.dataset.code) return select(button.dataset.code);
-  if (button.id === "hub-back") return select(null);
-  if (button.id === "hub-all") state.airlines = new Set(airlines.map((airline) => airline.code));
-  else if (button.id === "hub-none") state.airlines = new Set();
-  else return;
+  if (!button) {
+    return;
+  }
+  if (button.dataset.code) {
+    return select(button.dataset.code);
+  }
+  if (button.id === "hub-back") {
+    return select(null);
+  }
+  if (button.id === "hub-all") {
+    state.airlines = new Set(airlines.map((airline) => airline.code));
+  } else if (button.id === "hub-none") {
+    state.airlines = new Set();
+  } else {
+    return;
+  }
   renderMarks();
   renderPanel(true);
 });
 panel.addEventListener("change", (event) => {
   const checkbox = event.target.closest("input[data-airline]");
-  if (!checkbox) return;
-  if (checkbox.checked) state.airlines.add(checkbox.dataset.airline); else state.airlines.delete(checkbox.dataset.airline);
+  if (!checkbox) {
+    return;
+  }
+  if (checkbox.checked) {
+    state.airlines.add(checkbox.dataset.airline);
+  } else {
+    state.airlines.delete(checkbox.dataset.airline);
+  }
   renderMarks();
   renderPanel(true);
 });
@@ -297,7 +335,9 @@ async function show() {
     return;
   }
   basemap.layout();
-  if (first || !panel.innerHTML) renderPanel();
+  if (first || !panel.innerHTML) {
+    renderPanel();
+  }
 }
 
 const has = (code) => byCode.has(code);

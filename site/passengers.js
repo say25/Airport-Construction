@@ -28,7 +28,10 @@ function renderChart() {
     (state.focus ? `<span class="chip-gap"></span><button type="button" class="chip" data-clear aria-pressed="true" aria-label="Clear highlight of ${esc(state.focus)}">${esc(state.focus)} ✕</button>` : "");
 
   const inHub = (airport) => state.hub === "all" || (state.hub === "other" ? !"LMS".includes(airport.hub) : airport.hub === state.hub);
-  if (state.focus && !inHub(byCode.get(state.focus))) { state.hub = "all"; return renderChart(); }
+  if (state.focus && !inHub(byCode.get(state.focus))) {
+    state.hub = "all";
+    return renderChart();
+  }
   const rows = chartRows = airports.filter(inHub);
   const total = d3.sum(rows, pax);
   document.getElementById("chart-count").textContent =
@@ -89,7 +92,9 @@ function renderChart() {
 }
 
 function barAt(event) {
-  if (!chartX || !chartRows.length) return -1;
+  if (!chartX || !chartRows.length) {
+    return -1;
+  }
   const box = bars.querySelector("svg").getBoundingClientRect();
   const index = Math.floor((event.clientX - box.left - chartX.range()[0]) / chartX.step());
   return index >= 0 && index < chartRows.length ? index : -1;
@@ -97,21 +102,33 @@ function barAt(event) {
 
 document.getElementById("hub-filter").addEventListener("click", (event) => {
   const button = event.target.closest("button");
-  if (!button) return;
-  if (button.dataset.hub) state.hub = button.dataset.hub;
-  else if (button.dataset.scale) state.scale = button.dataset.scale;
-  else if ("clear" in button.dataset) state.focus = null;
-  else return;
+  if (!button) {
+    return;
+  }
+  if (button.dataset.hub) {
+    state.hub = button.dataset.hub;
+  } else if (button.dataset.scale) {
+    state.scale = button.dataset.scale;
+  } else if ("clear" in button.dataset) {
+    state.focus = null;
+  } else {
+    return;
+  }
   renderChart();
 });
 bars.addEventListener("click", (event) => {
   const index = barAt(event);
-  if (index >= 0) location.hash = chartRows[index].iata;
+  if (index >= 0) {
+    location.hash = chartRows[index].iata;
+  }
 });
 bars.addEventListener("pointermove", (event) => {
   const index = barAt(event);
   bars.querySelectorAll(".vbar.on").forEach((bar) => bar.classList.remove("on"));
-  if (index < 0) { chartTip.hidden = true; return; }
+  if (index < 0) {
+    chartTip.hidden = true;
+    return;
+  }
   const airport = chartRows[index];
   bars.querySelector(`.vbar[data-i="${index}"]`).classList.add("on");
   const yearOverYear = airport.e24 ? (airport.e25 / airport.e24 - 1) * 100 : null;
@@ -127,7 +144,10 @@ bars.addEventListener("pointerleave", () => {
 });
 let chartWidth = 0;
 new ResizeObserver(() => {
-  if (bars.clientWidth && bars.clientWidth !== chartWidth) { chartWidth = bars.clientWidth; renderChart(); }
+  if (bars.clientWidth && bars.clientWidth !== chartWidth) {
+    chartWidth = bars.clientWidth;
+    renderChart();
+  }
 }).observe(bars);
 
 function focus(code) {

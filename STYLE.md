@@ -137,6 +137,10 @@ alike:
 - Two-space indent, double quotes, semicolons, trailing commas in multi-line lists.
 - `const` by default, `let` only when the value is reassigned, never `var`.
 - Arrow functions for one-liners and callbacks; `function` declarations for anything longer.
+- Always use braces for `if`, `else`, `for`, and `while`, even when the body is one statement,
+  and put the body on its own line. `else` goes on the same line as the closing brace.
+- One statement per line. A block is never written on a single line; the only one-line bodies
+  are arrow functions that return an expression.
 - Long lines are fine for a single template or expression. Do not wrap a line just to hit a
   width.
 - Start each file with a `/* global d3 */` line if it uses D3, then one comment line saying

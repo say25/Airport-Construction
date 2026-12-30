@@ -24,14 +24,17 @@ function renderTimeline() {
   const columns = ["early", ...years, "tbd"];
   const columnOf = (lounge) => {
     const year = yearOf(lounge);
-    if (year == null) return lounge.status === "open" ? "early" : "tbd";
+    if (year == null) {
+      return lounge.status === "open" ? "early" : "tbd";
+    }
     return year < TL_FIRST ? "early" : year;
   };
   tlItems = all.filter(({ airport, lounge }) => shown.has(lounge.provider) && (!state.focus || airport.iata === state.focus));
   const byAirport = state.group === "airport";
   const groups = d3.groups(tlItems.map((item, index) => ({ ...item, index })), (item) => (byAirport ? item.airport.iata : item.lounge.provider));
-  if (byAirport) groups.sort(([leftKey, leftItems], [rightKey, rightItems]) => rightItems.length - leftItems.length || d3.ascending(leftKey, rightKey));
-  else {
+  if (byAirport) {
+    groups.sort(([leftKey, leftItems], [rightKey, rightItems]) => rightItems.length - leftItems.length || d3.ascending(leftKey, rightKey));
+  } else {
     const order = providers.map((provider) => provider.name);
     groups.sort(([leftKey], [rightKey]) => order.indexOf(leftKey) - order.indexOf(rightKey));
   }
@@ -57,18 +60,26 @@ function renderTimeline() {
 
 document.getElementById("ltl-controls").addEventListener("click", (event) => {
   const button = event.target.closest("button");
-  if (!button) return;
-  if (button.dataset.group) state.group = button.dataset.group;
-  else if (toggleProviders(button)) { /* selection updated */ }
-  else if ("clear" in button.dataset) state.focus = null;
-  else return;
+  if (!button) {
+    return;
+  }
+  if (button.dataset.group) {
+    state.group = button.dataset.group;
+  } else if ("clear" in button.dataset) {
+    state.focus = null;
+  } else if (!toggleProviders(button)) {
+    return;
+  }
   renderTimeline();
 });
 wireDots(tlRows, tlTip, () => tlItems);
 
 async function show() {
-  if (await loadLounges()) renderTimeline();
-  else tlRows.textContent = "The lounge data could not be loaded.";
+  if (await loadLounges()) {
+    renderTimeline();
+  } else {
+    tlRows.textContent = "The lounge data could not be loaded.";
+  }
 }
 
 function focus(code) {

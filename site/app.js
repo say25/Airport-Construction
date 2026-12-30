@@ -17,7 +17,10 @@ const search = document.getElementById("airport-search");
 const results = document.getElementById("search-results");
 function runSearch() {
   const query = search.value.trim().toLowerCase();
-  if (!query) { results.hidden = true; return; }
+  if (!query) {
+    results.hidden = true;
+    return;
+  }
   const lounge = view.startsWith("lounge");
   const pool = view === "hubs" ? airports.filter((airport) => HubView.has(airport.iata))
     : lounge ? airports.filter((airport) => Lounges.has(airport.iata))
@@ -34,24 +37,45 @@ function runSearch() {
 }
 search.addEventListener("input", runSearch);
 search.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") { const first = results.querySelector("button"); if (first) first.click(); }
-  if (event.key === "Escape") results.hidden = true;
+  if (event.key === "Enter") {
+    const first = results.querySelector("button");
+    if (first) {
+      first.click();
+    }
+  }
+  if (event.key === "Escape") {
+    results.hidden = true;
+  }
 });
 results.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-code]");
-  if (!button) return;
+  if (!button) {
+    return;
+  }
   results.hidden = true;
   search.value = "";
   const code = button.dataset.code;
-  if (view === "hubs") HubView.select(code);
-  else if (view === "lounges") LoungeMapView.select(code);
-  else if (view === "lounge-timeline") LoungeTimelineView.focus(code);
-  else if (view === "lounge-airports") LoungeAirportsView.focus(code);
-  else if (view === "timeline") TimelineView.focus(code);
-  else if (view === "passengers") PassengerView.focus(code);
-  else location.hash = code;
+  if (view === "hubs") {
+    HubView.select(code);
+  } else if (view === "lounges") {
+    LoungeMapView.select(code);
+  } else if (view === "lounge-timeline") {
+    LoungeTimelineView.focus(code);
+  } else if (view === "lounge-airports") {
+    LoungeAirportsView.focus(code);
+  } else if (view === "timeline") {
+    TimelineView.focus(code);
+  } else if (view === "passengers") {
+    PassengerView.focus(code);
+  } else {
+    location.hash = code;
+  }
 });
-document.addEventListener("click", (event) => { if (!event.target.closest(".search")) results.hidden = true; });
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".search")) {
+    results.hidden = true;
+  }
+});
 
 // ---------- menu ----------
 
@@ -62,10 +86,21 @@ function setMenu(open) {
   menuButton.setAttribute("aria-expanded", String(open));
 }
 menuButton.addEventListener("click", () => setMenu(siteMenu.hidden));
-siteMenu.addEventListener("click", (event) => { if (event.target.closest("a")) setMenu(false); });
-document.addEventListener("click", (event) => { if (!event.target.closest(".menu-wrap")) setMenu(false); });
+siteMenu.addEventListener("click", (event) => {
+  if (event.target.closest("a")) {
+    setMenu(false);
+  }
+});
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".menu-wrap")) {
+    setMenu(false);
+  }
+});
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !siteMenu.hidden) { setMenu(false); menuButton.focus(); }
+  if (event.key === "Escape" && !siteMenu.hidden) {
+    setMenu(false);
+    menuButton.focus();
+  }
 });
 
 // ---------- views ----------
@@ -86,20 +121,34 @@ function route() {
   const hash = location.hash.slice(1);
   const named = hash.toLowerCase();
   view = ["passengers", "lounges", "timeline", "lounge-timeline", "lounge-airports", "hubs"].includes(named) ? named : "map";
-  for (const name of ["map", "passengers", "lounges", "timeline", "lounge-timeline", "lounge-airports", "hubs"]) document.getElementById("view-" + name).hidden = name !== view;
+  for (const name of ["map", "passengers", "lounges", "timeline", "lounge-timeline", "lounge-airports", "hubs"]) {
+    document.getElementById("view-" + name).hidden = name !== view;
+  }
   document.querySelectorAll(".menu a").forEach((link) => {
-    if (link.dataset.view === view) { link.setAttribute("aria-current", "page"); document.title = `${SITE_TITLE} - ${link.textContent}`; }
-    else link.removeAttribute("aria-current");
+    if (link.dataset.view === view) {
+      link.setAttribute("aria-current", "page");
+      document.title = `${SITE_TITLE} - ${link.textContent}`;
+    } else {
+      link.removeAttribute("aria-current");
+    }
   });
   document.getElementById("page-title").textContent = document.title;
   document.getElementById("page-subtitle").textContent = SUBTITLES[view];
-  if (view === "passengers") PassengerView.show();
-  else if (view === "timeline") TimelineView.show();
-  else if (view === "lounge-airports") LoungeAirportsView.show();
-  else if (view === "lounge-timeline") LoungeTimelineView.show();
-  else if (view === "hubs") HubView.show();
-  else if (view === "lounges") LoungeMapView.show();
-  else MapView.show(hash.toUpperCase());
+  if (view === "passengers") {
+    PassengerView.show();
+  } else if (view === "timeline") {
+    TimelineView.show();
+  } else if (view === "lounge-airports") {
+    LoungeAirportsView.show();
+  } else if (view === "lounge-timeline") {
+    LoungeTimelineView.show();
+  } else if (view === "hubs") {
+    HubView.show();
+  } else if (view === "lounges") {
+    LoungeMapView.show();
+  } else {
+    MapView.show(hash.toUpperCase());
+  }
 }
 window.addEventListener("hashchange", route);
 

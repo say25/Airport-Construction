@@ -19,7 +19,9 @@ let pendingCode = null;
 
 /** The year a lounge counts from. Announced lounges whose date has slipped past count from next year. */
 function yearOf(lounge) {
-  if (lounge.status === "open") return lounge.open_year;
+  if (lounge.status === "open") {
+    return lounge.open_year;
+  }
   return lounge.open_year == null ? null : Math.max(lounge.open_year, TODAY_YEAR + 1);
 }
 
@@ -31,18 +33,27 @@ async function fetchAll() {
   const counts = new Map();
   for (const lounge of lounges) {
     const airport = all.get(lounge.iata);
-    if (!airport) continue;
+    if (!airport) {
+      continue;
+    }
     airport.lounges.push(lounge);
     const provider = counts.get(lounge.provider) || { name: lounge.provider, kind: lounge.kind, count: 0 };
     provider.count += 1;
     counts.set(lounge.provider, provider);
   }
   airports.push(...[...all.values()].filter((airport) => airport.lounges.length));
-  for (const airport of airports) byCode.set(airport.iata, airport);
-  const rank = (name) => { const index = ORDER.indexOf(name); return index < 0 ? ORDER.length : index; };
+  for (const airport of airports) {
+    byCode.set(airport.iata, airport);
+  }
+  const rank = (name) => {
+    const index = ORDER.indexOf(name);
+    return index < 0 ? ORDER.length : index;
+  };
   providers.push(...[...counts.values()].sort((left, right) => rank(left.name) - rank(right.name) || right.count - left.count));
   const names = providers.map((provider) => provider.name);
-  for (const name of Filters.set(Filters.saved("lounge-providers").shown, names, names)) shown.add(name);
+  for (const name of Filters.set(Filters.saved("lounge-providers").shown, names, names)) {
+    shown.add(name);
+  }
   Filters.register("lounge-providers", () => ({ shown: [...shown] }));
 
 }
@@ -67,7 +78,9 @@ function load() {
 function renderProviderChips() {
   return GROUPS.map(([kind, label]) => {
     const list = providers.filter((provider) => provider.kind === kind);
-    if (!list.length) return "";
+    if (!list.length) {
+      return "";
+    }
     const on = list.filter((provider) => shown.has(provider.name)).length;
     return `<span class="chip-break"></span>
       <button type="button" class="chip chip-group" data-kind="${kind}" aria-pressed="${on === list.length ? "true" : on ? "mixed" : "false"}" title="Show or hide all ${label.toLowerCase()}">${label}</button>` +
@@ -77,13 +90,25 @@ function renderProviderChips() {
 
 function toggleProviders(button) {
   if (button.dataset.provider) {
-    if (shown.has(button.dataset.provider)) shown.delete(button.dataset.provider); else shown.add(button.dataset.provider);
+    if (shown.has(button.dataset.provider)) {
+      shown.delete(button.dataset.provider);
+    } else {
+      shown.add(button.dataset.provider);
+    }
     return true;
   }
-  if (!button.dataset.kind) return false;
+  if (!button.dataset.kind) {
+    return false;
+  }
   const names = providers.filter((provider) => provider.kind === button.dataset.kind).map((provider) => provider.name);
   const allOn = names.every((name) => shown.has(name));
-  for (const name of names) { if (allOn) shown.delete(name); else shown.add(name); }
+  for (const name of names) {
+    if (allOn) {
+      shown.delete(name);
+    } else {
+      shown.add(name);
+    }
+  }
   return true;
 }
 
@@ -99,13 +124,18 @@ function renderDot({ airport, lounge, index }) {
 function wireDots(rows, tip, items) {
   rows.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-i]");
-    if (!button) return;
+    if (!button) {
+      return;
+    }
     pendingCode = items()[+button.dataset.i].airport.iata;
     location.hash = "lounges";
   });
   rows.addEventListener("pointerover", (event) => {
     const button = event.target.closest("button[data-i]");
-    if (!button) { tip.hidden = true; return; }
+    if (!button) {
+      tip.hidden = true;
+      return;
+    }
     const { airport, lounge } = items()[+button.dataset.i];
     const year = yearOf(lounge);
     const open = lounge.status === "open";
@@ -117,7 +147,9 @@ function wireDots(rows, tip, items) {
     tip.style.left = Math.max(8, Math.min(dotBox.right + 8, window.innerWidth - tip.offsetWidth - 8)) + "px";
     tip.style.top = Math.max(8, dotBox.top - tip.offsetHeight - 6) + "px";
   });
-  rows.addEventListener("pointerleave", () => { tip.hidden = true; });
+  rows.addEventListener("pointerleave", () => {
+    tip.hidden = true;
+  });
 }
 
 const has = (code) => byCode.has(code);

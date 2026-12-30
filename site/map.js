@@ -10,7 +10,10 @@ import { panel, renderPanel } from "./map-panel.js";
 let zoomScale = 1;
 const basemap = Basemap.create({
   svg: "#map", tooltip: "tooltip", zoomButtons: "zoom",
-  onZoom: (scale) => { zoomScale = scale; sizeMarks(); },
+  onZoom: (scale) => {
+    zoomScale = scale;
+    sizeMarks();
+  },
   onLayout: placeAirports,
 });
 const gAirports = basemap.layer();
@@ -36,14 +39,20 @@ function createMarks() {
 }
 
 function placeAirports() {
-  for (const airport of airports) [airport.x, airport.y] = basemap.projection([airport.lon, airport.lat]);
+  for (const airport of airports) {
+    [airport.x, airport.y] = basemap.projection([airport.lon, airport.lat]);
+  }
   gAirports.selectAll("circle").attr("cx", (airport) => airport.x).attr("cy", (airport) => airport.y);
   sizeMarks();
 }
 
 function labelVisible(airport) {
-  if (airport.iata === state.selected) return true;
-  if (state.onlyProjects && !projectsOf(airport).length) return false;
+  if (airport.iata === state.selected) {
+    return true;
+  }
+  if (state.onlyProjects && !projectsOf(airport).length) {
+    return false;
+  }
   const minZoom = { L: 1.6, M: 3, S: 5.5 }[airport.hub] ?? 9;
   return zoomScale >= minZoom;
 }
@@ -84,24 +93,36 @@ function renderTooltip(event, airport) {
 function select(code, options = {}) {
   const airport = code && byCode.get(code);
   state.selected = airport ? airport.iata : null;
-  try { history.replaceState(null, "", airport ? "#" + airport.iata : location.pathname + location.search); } catch { /* sandboxed */ }
+  try {
+    history.replaceState(null, "", airport ? "#" + airport.iata : location.pathname + location.search);
+  } catch { /* sandboxed */ }
   renderPanel();
   renderAirports();
-  if (airport && options.fly !== false) basemap.flyTo(airport);
+  if (airport && options.fly !== false) {
+    basemap.flyTo(airport);
+  }
 }
 
 panel.addEventListener("click", (event) => {
   const button = event.target.closest("button");
-  if (!button) return;
-  if (button.dataset.code) return select(button.dataset.code);
-  if (button.id === "back") return select(null);
+  if (!button) {
+    return;
+  }
+  if (button.dataset.code) {
+    return select(button.dataset.code);
+  }
+  if (button.id === "back") {
+    return select(null);
+  }
   if (button.dataset.list) {
     state.list = button.dataset.list;
   } else if (button.dataset.type) {
     state.types.has(button.dataset.type) ? state.types.delete(button.dataset.type) : state.types.add(button.dataset.type);
   } else if (button.id === "only-projects") {
     state.onlyProjects = !state.onlyProjects;
-  } else return;
+  } else {
+    return;
+  }
   renderPanel();
   renderAirports();
 });
@@ -140,7 +161,9 @@ async function start() {
 function show(code) {
   basemap.layout();
   const want = byCode.has(code) ? code : null;
-  if (want !== state.selected) select(want);
+  if (want !== state.selected) {
+    select(want);
+  }
 }
 
 export { start, show };
