@@ -4,7 +4,7 @@ window.MapView = (function () {
   "use strict";
 
   const {
-    LAST_YEAR, TODAY_YEAR, STATUS_LABELS, HUB_LABELS, airports, byCode, shares, geo,
+    LAST_YEAR, TODAY_YEAR, STATUS_LABELS, HUB_LABELS, airports, byCode, shares,
     esc, fmtInt, fmtM, fmtPax, fmtPct, fmtMoney, host, pax, safeUrl,
   } = window.Shared;
   // The slider runs past the last year into two extra stops.
@@ -28,15 +28,15 @@ window.MapView = (function () {
     JetBlue: "#5cc8ff", Hawaiian: "#e24d9c", Frontier: "#6cc24a", Allegiant: "#f47b20",
   };
 
-  const svg = d3.select("#map");
-  const root = svg.append("g");
-  const gBase = root.append("g");
-  const gAirports = root.append("g");
-  const gLabels = root.append("g");
-  const tooltip = document.getElementById("tooltip");
+  let zoomScale = 1;
+  const basemap = window.Basemap.create({
+    svg: "#map", tooltip: "tooltip", zoomButtons: "zoom",
+    onZoom: (scale) => { zoomScale = scale; sizeMarks(); },
+    onLayout: placeAirports,
+  });
+  const gAirports = basemap.layer();
+  const gLabels = basemap.layer();
   const panel = document.getElementById("panel");
-  const projection = d3.geoConicEqualArea().parallels([29.5, 45.5]).rotate([98, 0]).center([0, 38]);
-  const path = d3.geoPath(projection);
   const radius = d3.scaleSqrt().domain([0, 110]).range([1.4, 16]);
   const strainColor = d3.scaleLinear()
     .domain([0.6, 0.8, 1.0, 1.2])
@@ -47,16 +47,6 @@ window.MapView = (function () {
     .domain([10, 100, 1000, 10000])
     .range(["#3b5fa8", "#37b6c2", "#9bd96a", "#ffe66b"])
     .clamp(true);
-  let zoomScale = 1;
-
-  const zoom = d3.zoom().scaleExtent([0.4, 40]).on("zoom", (event) => {
-    root.attr("transform", event.transform);
-    if (event.transform.k !== zoomScale) {
-      zoomScale = event.transform.k;
-      sizeMarks();
-    }
-  });
-  svg.call(zoom).on("dblclick.zoom", null);
 
   // ---------- helpers ----------
 
@@ -114,37 +104,21 @@ window.MapView = (function () {
 
   // ---------- map ----------
 
-  function renderBaseMap() {
-    gBase.selectAll("*").remove();
-    gBase.append("path").attr("class", "graticule").datum(geo.graticule);
-    gBase.selectAll("path.country").data(geo.countries).join("path")
-      .attr("class", (country) => "country" + (country.id === "840" ? " us" : ""));
-    // The world shapes are coarse along the coast; the finer US outline keeps coastal airports on land.
-    gBase.append("path").attr("class", "country us").datum(geo.nation);
-    gBase.append("path").attr("class", "states").datum(geo.states);
-
+  function createMarks() {
     gAirports.selectAll("circle").data(airports, (airport) => airport.iata).join("circle")
       .attr("class", "airport")
       .attr("tabindex", -1)
       .on("click", (event, airport) => select(airport.iata))
       .on("pointerenter pointermove", renderTooltip)
-      .on("pointerleave", () => { tooltip.hidden = true; });
+      .on("pointerleave", basemap.hideTooltip);
 
     gLabels.selectAll("text").data(airports, (airport) => airport.iata).join("text")
       .attr("class", "airport-label")
       .text((airport) => airport.iata);
   }
 
-  function layout() {
-    const box = svg.node().getBoundingClientRect();
-    if (!box.width || !box.height) return;
-    svg.attr("viewBox", `0 0 ${box.width} ${box.height}`);
-    // Open on the lower 48; Alaska, Hawaii and the rest of the continent are a zoom-out or pan away.
-    const frame = { type: "MultiPoint", coordinates: [[-125, 24], [-66, 24], [-125, 50], [-66, 50]] };
-    projection.fitExtent([[24, 24], [box.width - 24, box.height - 24]], frame);
-    zoom.translateExtent([[-box.width * 1.5, -box.height * 1.5], [box.width * 2, box.height * 2]]);
-    gBase.selectAll("path").attr("d", path);
-    for (const airport of airports) [airport.x, airport.y] = projection([airport.lon, airport.lat]);
+  function placeAirports() {
+    for (const airport of airports) [airport.x, airport.y] = basemap.projection([airport.lon, airport.lat]);
     gAirports.selectAll("circle").attr("cx", (airport) => airport.x).attr("cy", (airport) => airport.y);
     sizeMarks();
   }
@@ -185,21 +159,8 @@ window.MapView = (function () {
   function renderTooltip(event, airport) {
     const spend = spendOf(airport);
     const projectCount = projectsOf(airport).length;
-    tooltip.innerHTML = `<strong>${esc(airport.iata)} · ${esc(airport.name)}</strong>
-      <span>${fmtM(pax(airport))} passengers in 2025${projectCount ? ` · ${projectCount} project${projectCount > 1 ? "s" : ""}` : ""}${spend > 0 ? ` · ${fmtMoney(spend)}` : ""}</span>`;
-    tooltip.hidden = false;
-    const wrap = svg.node().getBoundingClientRect();
-    const x = event.clientX - wrap.left, y = event.clientY - wrap.top;
-    tooltip.style.left = Math.min(x + 14, wrap.width - tooltip.offsetWidth - 8) + "px";
-    tooltip.style.top = Math.max(8, y - tooltip.offsetHeight - 10) + "px";
-  }
-
-  function flyTo(airport) {
-    const box = svg.node().getBoundingClientRect();
-    const scale = Math.max(zoomScale, 4);
-    const transform = d3.zoomIdentity.translate(box.width / 2 - airport.x * scale, box.height / 2 - airport.y * scale).scale(scale);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    (reduce ? svg : svg.transition().duration(650)).call(zoom.transform, transform);
+    basemap.showTooltip(event, `<strong>${esc(airport.iata)} · ${esc(airport.name)}</strong>
+      <span>${fmtM(pax(airport))} passengers in 2025${projectCount ? ` · ${projectCount} project${projectCount > 1 ? "s" : ""}` : ""}${spend > 0 ? ` · ${fmtMoney(spend)}` : ""}</span>`);
   }
 
   // ---------- panel ----------
@@ -422,7 +383,7 @@ window.MapView = (function () {
     try { history.replaceState(null, "", airport ? "#" + airport.iata : location.pathname + location.search); } catch { /* sandboxed */ }
     renderPanel();
     renderAirports();
-    if (airport && options.fly !== false) flyTo(airport);
+    if (airport && options.fly !== false) basemap.flyTo(airport);
   }
 
   panel.addEventListener("click", (event) => {
@@ -461,22 +422,21 @@ window.MapView = (function () {
     renderAirports();
   });
 
-  document.getElementById("zoom-in").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1.8));
-  document.getElementById("zoom-out").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.8));
-  document.getElementById("zoom-reset").addEventListener("click", () => svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity));
 
+  /** Draws the map once the airport data is in. */
   function start() {
-    document.getElementById("map-status").textContent = "";
-    renderBaseMap();
-    layout();
-    new ResizeObserver(layout).observe(svg.node());
-    renderPanel();
-    renderAirports();
+    return basemap.load().then(() => {
+      document.getElementById("map-status").textContent = "";
+      createMarks();
+      basemap.layout();
+      renderPanel();
+      renderAirports();
+    });
   }
 
   /** Shows the map with this airport selected, or with nothing selected when the code is not an airport. */
   function show(code) {
-    layout();
+    basemap.layout();
     const want = byCode.has(code) ? code : null;
     if (want !== state.selected) select(want);
   }

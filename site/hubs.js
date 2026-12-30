@@ -1,4 +1,4 @@
-/* global d3, topojson */
+/* global d3 */
 // Airline hub map: one badge per airline at each airport it uses as a hub or focus city.
 window.HubView = (function () {
   "use strict";
@@ -18,23 +18,15 @@ window.HubView = (function () {
   let airports = [];   // airports with at least one hub entry, each with entries: [{ code, airline, role, label, note }]
   let byCode = new Map();
   let shares = { period: "", source: "", airports: {} };
-  let geo = null;
   let zoomScale = 1;
 
-  const svg = d3.select("#hub-map");
-  const root = svg.append("g");
-  const gBase = root.append("g");
-  const gMarks = root.append("g");
-  const tooltip = document.getElementById("hub-tooltip");
-  const panel = document.getElementById("hub-panel");
-  const projection = d3.geoConicEqualArea().parallels([29.5, 45.5]).rotate([98, 0]).center([0, 38]);
-  const path = d3.geoPath(projection);
-
-  const zoom = d3.zoom().scaleExtent([0.4, 40]).on("zoom", (event) => {
-    root.attr("transform", event.transform);
-    if (event.transform.k !== zoomScale) { zoomScale = event.transform.k; place(); }
+  const basemap = window.Basemap.create({
+    svg: "#hub-map", tooltip: "hub-tooltip", zoomButtons: "hub-zoom",
+    onZoom: (scale) => { zoomScale = scale; place(); },
+    onLayout: placeMarks,
   });
-  svg.call(zoom).on("dblclick.zoom", null);
+  const gMarks = basemap.layer();
+  const panel = document.getElementById("hub-panel");
 
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
   const fmtPax = (airport) => (airport.e25 ? (2 * airport.e25 / 1e6).toFixed(1) + "M" : "n/a");
@@ -51,8 +43,8 @@ window.HubView = (function () {
 
   async function load() {
     const get = (file) => fetch("data/" + file).then((response) => { if (!response.ok) throw new Error(file + " " + response.status); return response.json(); });
-    const [list, hubs, shareData, us, world] = await Promise.all([
-      get("airports.json"), get("hubs.json"), get("shares.json"), get("states-10m.json"), get("countries-50m.json"),
+    const [list, hubs, shareData] = await Promise.all([
+      get("airports.json"), get("hubs.json"), get("shares.json"), basemap.load(),
     ]);
     const all = new Map(list.map((airport) => [airport.iata, { ...airport, entries: [] }]));
     airlines = hubs;
@@ -71,40 +63,17 @@ window.HubView = (function () {
     state.airlines = Filters.set(saved.airlines, codes, codes);
     Filters.register("hubs", () => ({ airlines: [...state.airlines], pies: state.pies }));
 
-    geo = {
-      countries: topojson.feature(world, world.objects.countries).features.filter((feature) => {
-        const [lon, lat] = d3.geoCentroid(feature);
-        return lon > -170 && lon < -50 && lat > 5;
-      }),
-      nation: topojson.feature(us, us.objects.nation),
-      states: topojson.mesh(us, us.objects.states, (left, right) => left !== right),
-      graticule: d3.geoGraticule().extent([[-180, 0], [-40, 85]]).step([10, 10])(),
-    };
-    gBase.append("path").attr("class", "graticule").datum(geo.graticule);
-    gBase.selectAll("path.country").data(geo.countries).join("path")
-      .attr("class", (country) => "country" + (country.id === "840" ? " us" : ""));
-    gBase.append("path").attr("class", "country us").datum(geo.nation);
-    gBase.append("path").attr("class", "states").datum(geo.states);
-
     gMarks.selectAll("g").data(airports.filter((airport) => !airport.offMap), (airport) => airport.iata).join("g")
       .attr("class", "hub-mark")
       .on("click", (event, airport) => select(airport.iata))
       .on("pointerenter pointermove", renderTooltip)
-      .on("pointerleave", () => { tooltip.hidden = true; });
+      .on("pointerleave", basemap.hideTooltip);
 
-    new ResizeObserver(layout).observe(svg.node());
     document.getElementById("hub-status").textContent = "";
   }
 
-  function layout() {
-    const box = svg.node().getBoundingClientRect();
-    if (!box.width || !box.height || !geo) return;
-    svg.attr("viewBox", `0 0 ${box.width} ${box.height}`);
-    const frame = { type: "MultiPoint", coordinates: [[-125, 24], [-66, 24], [-125, 50], [-66, 50]] };
-    projection.fitExtent([[24, 24], [box.width - 24, box.height - 24]], frame);
-    zoom.translateExtent([[-box.width * 1.5, -box.height * 1.5], [box.width * 2, box.height * 2]]);
-    gBase.selectAll("path").attr("d", path);
-    for (const airport of airports) [airport.x, airport.y] = projection([airport.lon, airport.lat]);
+  function placeMarks() {
+    for (const airport of airports) [airport.x, airport.y] = basemap.projection([airport.lon, airport.lat]);
     renderMarks();
   }
 
@@ -194,14 +163,10 @@ window.HubView = (function () {
   }
 
   function renderTooltip(event, airport) {
-    tooltip.innerHTML = `<strong>${esc(airport.iata)} · ${esc(airport.name)}</strong>
+    basemap.showTooltip(event, `<strong>${esc(airport.iata)} · ${esc(airport.name)}</strong>
       <span>${state.pies && shares.airports[airport.iata]
         ? shares.airports[airport.iata].map((row) => `${esc(row.carrier)}: ${pct(row.share)}`).join("<br>")
-        : shownAt(airport).map((entry) => `${esc(entry.airline)}: ${esc(entry.label.toLowerCase())}${shareText(entry) ? ` · ${shareText(entry)} of passengers` : ""}`).join("<br>")}</span>`;
-    tooltip.hidden = false;
-    const wrap = svg.node().getBoundingClientRect();
-    tooltip.style.left = Math.min(event.clientX - wrap.left + 14, wrap.width - tooltip.offsetWidth - 8) + "px";
-    tooltip.style.top = Math.max(8, event.clientY - wrap.top - tooltip.offsetHeight - 10) + "px";
+        : shownAt(airport).map((entry) => `${esc(entry.airline)}: ${esc(entry.label.toLowerCase())}${shareText(entry) ? ` · ${shareText(entry)} of passengers` : ""}`).join("<br>")}</span>`);
   }
 
   // ---------- panel ----------
@@ -292,13 +257,7 @@ window.HubView = (function () {
     state.selected = airport ? airport.iata : null;
     renderMarks();
     renderPanel();
-    if (airport && !airport.offMap) {
-      const box = svg.node().getBoundingClientRect();
-      const scale = Math.max(zoomScale, 4);
-      const transform = d3.zoomIdentity.translate(box.width / 2 - airport.x * scale, box.height / 2 - airport.y * scale).scale(scale);
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      (reduce ? svg : svg.transition().duration(650)).call(zoom.transform, transform);
-    }
+    if (airport && !airport.offMap) basemap.flyTo(airport);
   }
 
   panel.addEventListener("click", (event) => {
@@ -323,9 +282,6 @@ window.HubView = (function () {
     state.pies = event.currentTarget.checked;
     renderMarks();
   });
-  document.getElementById("hub-zoom-in").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1.8));
-  document.getElementById("hub-zoom-out").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.8));
-  document.getElementById("hub-zoom-reset").addEventListener("click", () => svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity));
 
   return {
     /** Called each time the hub view becomes visible. */
@@ -334,7 +290,7 @@ window.HubView = (function () {
       if (!ready) ready = load().then(() => true, (err) => { console.error(err); return false; });
       ready.then((ok) => {
         if (!ok) { document.getElementById("hub-status").textContent = "The hub data could not be loaded."; return; }
-        layout();
+        basemap.layout();
         if (first || !panel.innerHTML) renderPanel();
       });
     },

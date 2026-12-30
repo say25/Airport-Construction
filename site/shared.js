@@ -1,4 +1,4 @@
-/* global d3, topojson */
+/* global d3 */
 // Constants, formatters and the airport data that the construction map, passenger chart and timeline share.
 window.Shared = (function () {
   "use strict";
@@ -15,7 +15,6 @@ window.Shared = (function () {
   const airports = [];   // busiest first
   const byCode = new Map();
   const shares = { period: "", airports: {} };
-  const geo = {};
 
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
   const safeUrl = (url) => (typeof url === "string" && /^https?:\/\//i.test(url) ? url : null);
@@ -31,8 +30,8 @@ window.Shared = (function () {
 
   async function load() {
     const get = (file) => fetch("data/" + file).then((response) => { if (!response.ok) throw new Error(file + " " + response.status); return response.json(); });
-    const [list, projects, grants, us, world, shareDoc] = await Promise.all([
-      get("airports.json"), get("projects.json"), get("grants.json"), get("states-10m.json"), get("countries-50m.json"),
+    const [list, projects, grants, shareDoc] = await Promise.all([
+      get("airports.json"), get("projects.json"), get("grants.json"),
       get("shares.json").catch(() => null),
     ]);
     if (shareDoc) Object.assign(shares, shareDoc);
@@ -62,21 +61,11 @@ window.Shared = (function () {
     airports.push(...loaded);
     for (const airport of airports) byCode.set(airport.iata, airport);
 
-    const countries = topojson.feature(world, world.objects.countries).features.filter((feature) => {
-      const [lon, lat] = d3.geoCentroid(feature);
-      return lon > -170 && lon < -50 && lat > 5;
-    });
-    Object.assign(geo, {
-      countries,
-      nation: topojson.feature(us, us.objects.nation),
-      states: topojson.mesh(us, us.objects.states, (left, right) => left !== right),
-      graticule: d3.geoGraticule().extent([[-180, 0], [-40, 85]]).step([10, 10])(),
-    });
   }
 
   return {
     LAST_YEAR, TODAY_YEAR, TODAY_POS, STATUS_LABELS, HUB_LABELS,
-    airports, byCode, shares, geo, load,
+    airports, byCode, shares, load,
     esc, safeUrl, fmtInt, fmtM, fmtPax, fmtPct, fmtMoney, host, pax,
   };
 })();

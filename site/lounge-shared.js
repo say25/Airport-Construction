@@ -1,4 +1,4 @@
-/* global d3, topojson */
+/* global d3 */
 // Lounge data and the pieces the lounge map, lounge timeline and lounges-by-airport views share.
 window.Lounges = (function () {
   "use strict";
@@ -14,7 +14,6 @@ window.Lounges = (function () {
   const airports = [];    // airports that have at least one lounge on record
   const byCode = new Map();
   const providers = [];   // [{ name, kind, count }]
-  const geo = {};
   // Providers shown in the timeline and the airport grid; the two views share one selection.
   const shown = new Set();
   let ready = null;
@@ -28,8 +27,8 @@ window.Lounges = (function () {
 
   async function fetchAll() {
     const get = (file) => fetch("data/" + file).then((response) => { if (!response.ok) throw new Error(file + " " + response.status); return response.json(); });
-    const [list, lounges, us, world] = await Promise.all([
-      get("airports.json"), get("lounges.json"), get("states-10m.json"), get("countries-50m.json"),
+    const [list, lounges] = await Promise.all([
+      get("airports.json"), get("lounges.json"),
     ]);
     const all = new Map(list.map((airport) => [airport.iata, { ...airport, lounges: [] }]));
     const counts = new Map();
@@ -49,15 +48,6 @@ window.Lounges = (function () {
     for (const name of Filters.set(Filters.saved("lounge-providers").shown, names, names)) shown.add(name);
     Filters.register("lounge-providers", () => ({ shown: [...shown] }));
 
-    Object.assign(geo, {
-      countries: topojson.feature(world, world.objects.countries).features.filter((feature) => {
-        const [lon, lat] = d3.geoCentroid(feature);
-        return lon > -170 && lon < -50 && lat > 5;
-      }),
-      nation: topojson.feature(us, us.objects.nation),
-      states: topojson.mesh(us, us.objects.states, (left, right) => left !== right),
-      graticule: d3.geoGraticule().extent([[-180, 0], [-40, 85]]).step([10, 10])(),
-    });
   }
 
   /** Loads the data once; resolves to false when it could not be loaded. */
@@ -124,7 +114,7 @@ window.Lounges = (function () {
   }
 
   return {
-    LAST_YEAR, TODAY_YEAR, GROUPS, airports, byCode, providers, geo, shown, load, yearOf,
+    LAST_YEAR, TODAY_YEAR, GROUPS, airports, byCode, providers, shown, load, yearOf,
     renderProviderChips, toggleProviders, bySize, renderDot, wireDots,
     has: (code) => byCode.has(code),
     /** The airport a dot click asked the lounge map to open, handed over once. */

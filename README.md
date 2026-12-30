@@ -36,6 +36,7 @@ separate projects.
   - `app.js` — search, menu, and routing between the views
   - `shared.js` — constants, formatters, and the airport data the construction views share
   - `filters.js` — keeps filter choices for the browser session
+  - `basemap.js` — the map the three map views draw on: shapes, zoom, zoom buttons, and tooltip
   - `map.js` — construction map and its airport panel
   - `timeline.js` — construction timeline
   - `passengers.js` — passenger chart

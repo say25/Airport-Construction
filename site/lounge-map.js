@@ -5,7 +5,7 @@ window.LoungeMapView = (function () {
 
   const { Filters, Lounges } = window;
   const { esc, safeUrl, host, fmtInt } = window.Shared;
-  const { LAST_YEAR, TODAY_YEAR, GROUPS, airports, byCode, providers, geo, yearOf } = Lounges;
+  const { LAST_YEAR, TODAY_YEAR, GROUPS, airports, byCode, providers, yearOf } = Lounges;
   const POS_ALL = LAST_YEAR + 1;
 
   const saved = Filters.saved("lounges");
@@ -13,25 +13,18 @@ window.LoungeMapView = (function () {
   let ready = null;
   let zoomScale = 1;
 
-  const svg = d3.select("#lounge-map");
-  const root = svg.append("g");
-  const gBase = root.append("g");
-  const gDots = root.append("g");
-  const gLabels = root.append("g");
-  const tooltip = document.getElementById("lounge-tooltip");
+  const basemap = window.Basemap.create({
+    svg: "#lounge-map", tooltip: "lounge-tooltip", zoomButtons: "lounge-zoom",
+    onZoom: (scale) => { zoomScale = scale; sizeMarks(); },
+    onLayout: placeDots,
+  });
+  const gDots = basemap.layer();
+  const gLabels = basemap.layer();
   const panel = document.getElementById("lounge-panel");
   const slider = document.getElementById("lounge-year");
   slider.value = Number.isInteger(saved.pos) ? saved.pos : TODAY_YEAR;
   state.pos = +slider.value;
-  const projection = d3.geoConicEqualArea().parallels([29.5, 45.5]).rotate([98, 0]).center([0, 38]);
-  const path = d3.geoPath(projection);
   const radius = d3.scaleSqrt().domain([0, 150000]).range([5, 30]).clamp(true);
-
-  const zoom = d3.zoom().scaleExtent([0.4, 40]).on("zoom", (event) => {
-    root.attr("transform", event.transform);
-    if (event.transform.k !== zoomScale) { zoomScale = event.transform.k; sizeMarks(); }
-  });
-  svg.call(zoom).on("dblclick.zoom", null);
 
   const fmtSqft = (sqft) => (sqft >= 1e6 ? (sqft / 1e6).toFixed(2) + "M" : sqft >= 10000 ? Math.round(sqft / 1000) + "K" : fmtInt(Math.round(sqft))) + " sq ft";
   const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -53,39 +46,25 @@ window.LoungeMapView = (function () {
   /** Space a lounge adds. A replacement's published size is its new total, so the space it replaces comes off. */
   const netSqft = (lounge) => (lounge.sqft ? Math.max(0, lounge.sqft - (lounge.replaces_sqft || 0)) : 0);
 
-  /** Draws the base map and marks once the data is in. */
+  /** Creates the marks once the data is in. */
   function setup() {
     const names = providers.map((provider) => provider.name);
     state.providers = Filters.set(saved.providers, names, names);
     Filters.register("lounges", () => ({ pos: state.pos, providers: [...state.providers] }));
 
-  gBase.append("path").attr("class", "graticule").datum(geo.graticule);
-  gBase.selectAll("path.country").data(geo.countries).join("path")
-    .attr("class", (country) => "country" + (country.id === "840" ? " us" : ""));
-  // The world shapes are coarse along the coast; the finer US outline keeps coastal airports on land.
-  gBase.append("path").attr("class", "country us").datum(geo.nation);
-  gBase.append("path").attr("class", "states").datum(geo.states);
-  gDots.selectAll("circle").data(airports, (airport) => airport.iata).join("circle")
-    .attr("class", "lounge-dot")
-    .on("click", (event, airport) => select(airport.iata))
-    .on("pointerenter pointermove", renderTooltip)
-    .on("pointerleave", () => { tooltip.hidden = true; });
-  gLabels.selectAll("text").data(airports, (airport) => airport.iata).join("text")
-    .attr("class", "airport-label").text((airport) => airport.iata);
+    gDots.selectAll("circle").data(airports, (airport) => airport.iata).join("circle")
+      .attr("class", "lounge-dot")
+      .on("click", (event, airport) => select(airport.iata))
+      .on("pointerenter pointermove", renderTooltip)
+      .on("pointerleave", basemap.hideTooltip);
+    gLabels.selectAll("text").data(airports, (airport) => airport.iata).join("text")
+      .attr("class", "airport-label").text((airport) => airport.iata);
 
-  new ResizeObserver(layout).observe(svg.node());
-  document.getElementById("lounge-status").textContent = "";
+    document.getElementById("lounge-status").textContent = "";
   }
 
-  function layout() {
-    const box = svg.node().getBoundingClientRect();
-    if (!box.width || !box.height || !geo.nation) return;
-    svg.attr("viewBox", `0 0 ${box.width} ${box.height}`);
-    const frame = { type: "MultiPoint", coordinates: [[-125, 24], [-66, 24], [-125, 50], [-66, 50]] };
-    projection.fitExtent([[24, 24], [box.width - 24, box.height - 24]], frame);
-    zoom.translateExtent([[-box.width * 1.5, -box.height * 1.5], [box.width * 2, box.height * 2]]);
-    gBase.selectAll("path").attr("d", path);
-    for (const airport of airports) [airport.x, airport.y] = projection([airport.lon, airport.lat]);
+  function placeDots() {
+    for (const airport of airports) [airport.x, airport.y] = basemap.projection([airport.lon, airport.lat]);
     gDots.selectAll("circle").attr("cx", (airport) => airport.x).attr("cy", (airport) => airport.y);
     renderDots();
   }
@@ -119,12 +98,8 @@ window.LoungeMapView = (function () {
   }
 
   function renderTooltip(event, airport) {
-    tooltip.innerHTML = `<strong>${esc(airport.iata)} · ${esc(airport.name)}</strong>
-      <span>${airport.loungeCount} lounge${airport.loungeCount > 1 ? "s" : ""}${airport.sqft ? ` · ${fmtSqft(airport.sqft)}` : " · size not published"}</span>`;
-    tooltip.hidden = false;
-    const wrap = svg.node().getBoundingClientRect();
-    tooltip.style.left = Math.min(event.clientX - wrap.left + 14, wrap.width - tooltip.offsetWidth - 8) + "px";
-    tooltip.style.top = Math.max(8, event.clientY - wrap.top - tooltip.offsetHeight - 10) + "px";
+    basemap.showTooltip(event, `<strong>${esc(airport.iata)} · ${esc(airport.name)}</strong>
+      <span>${airport.loungeCount} lounge${airport.loungeCount > 1 ? "s" : ""}${airport.sqft ? ` · ${fmtSqft(airport.sqft)}` : " · size not published"}</span>`);
   }
 
   // ---------- panel ----------
@@ -220,13 +195,7 @@ window.LoungeMapView = (function () {
     state.selected = airport ? airport.iata : null;
     renderDots();
     renderPanel();
-    if (airport) {
-      const box = svg.node().getBoundingClientRect();
-      const scale = Math.max(zoomScale, 4);
-      const transform = d3.zoomIdentity.translate(box.width / 2 - airport.x * scale, box.height / 2 - airport.y * scale).scale(scale);
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      (reduce ? svg : svg.transition().duration(650)).call(zoom.transform, transform);
-    }
+    if (airport) basemap.flyTo(airport);
   }
 
   function refresh() {
@@ -256,18 +225,15 @@ window.LoungeMapView = (function () {
     slider.setAttribute("aria-valuetext", whenLabel());
     refresh();
   });
-  document.getElementById("lounge-zoom-in").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1.8));
-  document.getElementById("lounge-zoom-out").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.8));
-  document.getElementById("lounge-zoom-reset").addEventListener("click", () => svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity));
 
   return {
     /** Called each time the lounge map becomes visible. */
     show() {
       const first = !ready;
-      if (!ready) ready = Lounges.load().then((ok) => { if (ok) setup(); return ok; });
+      if (!ready) ready = Promise.all([Lounges.load(), basemap.load()]).then(([ok]) => { if (ok) setup(); return ok; }, (err) => { console.error(err); return false; });
       ready.then((ok) => {
         if (!ok) { document.getElementById("lounge-status").textContent = "The lounge data could not be loaded."; return; }
-        layout();
+        basemap.layout();
         if (first || !panel.innerHTML) renderPanel();
         const pending = Lounges.takePending();
         if (pending) select(pending);
