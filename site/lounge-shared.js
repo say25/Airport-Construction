@@ -81,9 +81,11 @@ function renderProviderGroup([kind, label]) {
   }
   const on = list.filter((provider) => shown.has(provider.name)).length;
   const pressed = on === list.length ? "true" : on ? "mixed" : "false";
-  return `<span class="chip-break"></span>
-      <button type="button" class="chip chip-group" data-kind="${kind}" aria-pressed="${pressed}" title="Show or hide all ${label.toLowerCase()}">${label}</button>` +
-    list.map((provider) => renderChip("provider", escapeHtml(provider.name), escapeHtml(provider.name), shown.has(provider.name))).join("");
+  const chips = list.map((provider) => renderChip("provider", escapeHtml(provider.name), escapeHtml(provider.name), shown.has(provider.name)));
+  return `
+    <span class="chip-break"></span>
+    <button type="button" class="chip chip-group" data-kind="${kind}" aria-pressed="${pressed}" title="Show or hide all ${label.toLowerCase()}">${label}</button>
+    ${chips.join("")}`;
 }
 
 /** One row of chips per provider type: the first chip switches the whole type, the rest one provider each. */

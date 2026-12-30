@@ -108,15 +108,23 @@ function renderDots() {
 }
 
 function renderTooltip(event, airport) {
-  basemap.showTooltip(event, `<strong>${escapeHtml(airport.iata)} · ${escapeHtml(airport.name)}</strong>
-    <span>${airport.loungeCount} lounge${airport.loungeCount > 1 ? "s" : ""}${airport.sqft ? ` · ${formatSqft(airport.sqft)}` : " · size not published"}</span>`);
+  const size = airport.sqft ? formatSqft(airport.sqft) : "size not published";
+  basemap.showTooltip(event, `
+    <strong>${escapeHtml(airport.iata)} · ${escapeHtml(airport.name)}</strong>
+    <span>${airport.loungeCount} lounge${airport.loungeCount > 1 ? "s" : ""} · ${size}</span>`);
 }
 
 // ---------- panel ----------
 
 function renderProviderCheck(provider) {
-  return `<label><input type="checkbox" id="prov-${getSlug(provider.name)}" data-provider="${escapeHtml(provider.name)}"${state.providers.has(provider.name) ? " checked" : ""}>
-        <span>${escapeHtml(provider.name)}</span><span class="muted num">${provider.count}</span></label>`;
+  const name = escapeHtml(provider.name);
+  const checked = state.providers.has(provider.name) ? " checked" : "";
+  return `
+    <label>
+      <input type="checkbox" id="prov-${getSlug(provider.name)}" data-provider="${name}"${checked}>
+      <span>${name}</span>
+      <span class="muted num">${provider.count}</span>
+    </label>`;
 }
 
 function renderFilters() {
@@ -125,16 +133,21 @@ function renderFilters() {
     if (!list.length) {
       return "";
     }
-    return `<fieldset class="checks"><legend>${label}</legend>${list.map(renderProviderCheck).join("")}</fieldset>`;
+    return `
+      <fieldset class="checks">
+        <legend>${label}</legend>
+        ${list.map(renderProviderCheck).join("")}
+      </fieldset>`;
   }).join("");
 }
 
 function renderSources() {
-  return `<div class="sources">
-    <p><b>Lounges:</b> a curated snapshot from issuer and airline lounge pages, airport announcements and travel press, gathered December 2026. Each lounge links to its source.</p>
-    <p><b>Size:</b> dots add up published square footage only. Lounges with no published size are counted but add nothing to the dot.</p>
-    <p><b>Timeline:</b> an open lounge with no opening year on record is shown in every year.</p>
-  </div>`;
+  return `
+    <div class="sources">
+      <p><b>Lounges:</b> a curated snapshot from issuer and airline lounge pages, airport announcements and travel press, gathered December 2026. Each lounge links to its source.</p>
+      <p><b>Size:</b> dots add up published square footage only. Lounges with no published size are counted but add nothing to the dot.</p>
+      <p><b>Timeline:</b> an open lounge with no opening year on record is shown in every year.</p>
+    </div>`;
 }
 
 function getOverviewText() {
@@ -148,10 +161,16 @@ function getOverviewText() {
 }
 
 function renderAirportRow(airport) {
-  return `<li><button type="button" data-code="${escapeHtml(airport.iata)}">
-      <span class="code">${escapeHtml(airport.iata)}</span><span class="name">${escapeHtml(airport.city)} · ${airport.loungeCount} lounge${airport.loungeCount > 1 ? "s" : ""}</span>
-      <span class="meter">${airport.sqft ? `<b>${formatSqft(airport.sqft)}</b>` : `<span class="muted">no size</span>`}</span>
-    </button></li>`;
+  const code = escapeHtml(airport.iata);
+  const size = airport.sqft ? `<b>${formatSqft(airport.sqft)}</b>` : `<span class="muted">no size</span>`;
+  return `
+    <li>
+      <button type="button" data-code="${code}">
+        <span class="code">${code}</span>
+        <span class="name">${escapeHtml(airport.city)} · ${airport.loungeCount} lounge${airport.loungeCount > 1 ? "s" : ""}</span>
+        <span class="meter">${size}</span>
+      </button>
+    </li>`;
 }
 
 function renderOverview() {
@@ -166,11 +185,18 @@ function renderOverview() {
       ${renderTile(formatInteger(lounges.length), `lounges at ${shown.length} airports`)}
       ${renderTile(formatSqft(d3.sum(sized, getNetSqft)), `published size, from ${sized.length} lounges`)}
     </div>
+
     <h3>Lounge providers</h3>
-    <div class="check-actions"><button type="button" class="chip" id="prov-all">Select all</button><button type="button" class="chip" id="prov-none">Clear all</button></div>
+    <div class="check-actions">
+      <button type="button" class="chip" id="prov-all">Select all</button>
+      <button type="button" class="chip" id="prov-none">Clear all</button>
+    </div>
     ${renderFilters()}
+
     <h3>Airports by lounge space</h3>
-    <ol class="rank">${shown.map(renderAirportRow).join("") || `<li class="muted">No lounges match this year and these providers.</li>`}</ol>
+    <ol class="rank">
+      ${shown.map(renderAirportRow).join("") || `<li class="muted">No lounges match this year and these providers.</li>`}
+    </ol>
     ${renderSources()}`;
 }
 
@@ -196,12 +222,16 @@ function renderLoungeFacts(lounge) {
 function renderLounge(lounge) {
   const open = lounge.status === "open";
   const url = getSafeUrl(lounge.source);
-  return `<article class="project">
-    <div class="project-head"><h4>${escapeHtml(lounge.name)}</h4><span class="pill ${open ? "completed" : "planned"}">${open ? "Open" : "Announced"}</span></div>
-    <div class="facts">${renderLoungeFacts(lounge)}</div>
-    ${lounge.note ? `<p>${escapeHtml(lounge.note)}</p>` : ""}
-    ${url ? renderSourceLink(url, "Source: ") : ""}
-  </article>`;
+  return `
+    <article class="project">
+      <div class="project-head">
+        <h4>${escapeHtml(lounge.name)}</h4>
+        <span class="pill ${open ? "completed" : "planned"}">${open ? "Open" : "Announced"}</span>
+      </div>
+      <div class="facts">${renderLoungeFacts(lounge)}</div>
+      ${lounge.note ? `<p>${escapeHtml(lounge.note)}</p>` : ""}
+      ${url ? renderSourceLink(url, "Source: ") : ""}
+    </article>`;
 }
 
 function renderDetail(airport) {
@@ -215,6 +245,7 @@ function renderDetail(airport) {
       ${renderTile(lounges.length, `lounge${lounges.length === 1 ? "" : "s"} ${isAll() ? "on record" : "in " + state.position}`)}
       ${renderTile(airport.sqft ? formatSqft(airport.sqft) : "n/a", `published size${unsized ? `, ${unsized} not published` : ""}`)}
     </div>
+
     <h3>Lounges</h3>
     ${lounges.length ? lounges.map(renderLounge).join("") : `<p class="muted">No lounges here for this year and these providers.</p>`}
     ${hidden ? `<p class="muted small">${hidden} other lounge${hidden > 1 ? "s" : ""} at this airport ${hidden > 1 ? "are" : "is"} hidden by the year or the provider filters.</p>` : ""}

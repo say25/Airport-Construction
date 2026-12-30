@@ -120,6 +120,24 @@ alike:
 - Keep each template to one level. When a template would hold a `.map(...)` with its own
   markup, or a conditional that is more than a short phrase, move that piece into its own
   `render` function and call it: `${entries.map(renderEntry).join("")}`.
+- Lay a template out like an HTML file. Start it on the line after the opening backtick, put
+  each element on its own line, and indent children two spaces under their parent:
+
+  ```js
+  return `
+    <article class="project">
+      <div class="project-head">
+        <h4>${escapeHtml(project.name)}</h4>
+        <span class="pill ${phase}">${STATUS_LABELS[phase]}</span>
+      </div>
+      ${renderCapacityChange(project)}
+    </article>`;
+  ```
+
+  An element whose content is only text or short inline markup stays on one line. Keep
+  markup on one line where a space between elements would show, such as inside running text.
+  When an attribute value or a piece of text needs logic, work it out in a `const` above the
+  template instead of inside it.
 - Reuse the shared pieces in `shared.js` before writing markup again: `renderChip`,
   `renderClearChip`, `renderTile`, `renderAirportHead`, `renderSourceLink`, `renderShareBars`.
 - **Escape every value that comes from data** with the escaping helper before it goes into

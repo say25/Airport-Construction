@@ -32,15 +32,24 @@ const renderChip = (attribute, value, label, pressed) =>
   `<button type="button" class="chip" data-${attribute}="${value}" aria-pressed="${pressed}">${label}</button>`;
 
 /** The chip that shows a view is narrowed to one airport, and clears that when pressed. */
-const renderClearChip = (label, description) =>
-  `<span class="chip-gap"></span><button type="button" class="chip" data-clear aria-pressed="true" aria-label="${description}">${label} ✕</button>`;
+const renderClearChip = (label, description) => `
+  <span class="chip-gap"></span>
+  <button type="button" class="chip" data-clear aria-pressed="true" aria-label="${description}">${label} ✕</button>`;
 
-const renderTile = (value, label) => `<div class="tile"><b>${value}</b><span>${label}</span></div>`;
+const renderTile = (value, label) => `
+  <div class="tile">
+    <b>${value}</b>
+    <span>${label}</span>
+  </div>`;
 
 function renderAirportHead(airport, extra = "") {
-  return `<div class="airport-head">
+  return `
+    <div class="airport-head">
       <span class="iata">${escapeHtml(airport.iata)}</span>
-      <div><h2>${escapeHtml(airport.name)}</h2><div class="meta">${escapeHtml(airport.city)}, ${escapeHtml(airport.st)}${extra}</div></div>
+      <div>
+        <h2>${escapeHtml(airport.name)}</h2>
+        <div class="meta">${escapeHtml(airport.city)}, ${escapeHtml(airport.st)}${extra}</div>
+      </div>
     </div>`;
 }
 
@@ -48,12 +57,19 @@ const renderSourceLink = (url, prefix = "") =>
   `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${prefix}${escapeHtml(getHost(url))}</a>`;
 
 /** Bars for an airport's passenger share by carrier, scaled to the largest share. */
+function renderShareBar(row, top) {
+  const width = (row.share / top * 100).toFixed(1);
+  const color = getAirlineColor(row.carrier) || "var(--muted)";
+  return `
+    <span class="name">${escapeHtml(row.carrier)}</span>
+    <span class="bar"><i style="width:${width}%;background:${color}"></i></span>
+    <span class="num">${formatShare(row.share)}</span>`;
+}
+
+/** Bars for an airport's passenger share by carrier, scaled to the largest share. */
 function renderShareBars(rows) {
   const top = Math.max(...rows.map((row) => row.share));
-  return `<div class="hub-shares">${rows.map((row) => `
-      <span class="name">${escapeHtml(row.carrier)}</span>
-      <span class="bar"><i style="width:${(row.share / top * 100).toFixed(1)}%;background:${getAirlineColor(row.carrier) || "var(--muted)"}"></i></span>
-      <span class="num">${formatShare(row.share)}</span>`).join("")}</div>`;
+  return `<div class="hub-shares">${rows.map((row) => renderShareBar(row, top)).join("")}</div>`;
 }
 
 /** Fetches one of the site's data files. */

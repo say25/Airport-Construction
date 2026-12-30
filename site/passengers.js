@@ -48,7 +48,8 @@ function getLayout(rows) {
 }
 
 function renderGridLines({ ticks, margin, width, yScale }) {
-  return ticks.map((tick) => `<line class="grid" x1="${margin.left}" x2="${width - margin.right}" y1="${yScale(tick)}" y2="${yScale(tick)}"></line>
+  return ticks.map((tick) => `
+    <line class="grid" x1="${margin.left}" x2="${width - margin.right}" y1="${yScale(tick)}" y2="${yScale(tick)}"></line>
     <text class="tick" x="${margin.left - 8}" y="${yScale(tick) + 3.5}" text-anchor="end">${tick === 0 ? "0" : formatPassengers(tick)}</text>`).join("");
 }
 
@@ -56,7 +57,9 @@ function renderBars({ rows, xScale, yScale, log, base, barWidth, cornerRadius })
   return rows.map((airport, index) => {
     const barTop = yScale(Math.max(getPassengers(airport), log ? LOG_FLOOR : 0));
     const barHeight = Math.max(1, base - barTop);
-    return `<rect class="vbar${airport.iata === state.focus ? " found" : ""}" data-i="${index}" x="${xScale(index)}" y="${base - barHeight}" width="${barWidth}" height="${barHeight}" rx="${Math.min(cornerRadius, barHeight)}"></rect>`;
+    const classes = `vbar${airport.iata === state.focus ? " found" : ""}`;
+    const box = `x="${xScale(index)}" y="${base - barHeight}" width="${barWidth}" height="${barHeight}" rx="${Math.min(cornerRadius, barHeight)}"`;
+    return `<rect class="${classes}" data-i="${index}" ${box}></rect>`;
   }).join("");
 }
 
@@ -81,8 +84,10 @@ function renderFound({ rows, width, margin, xScale, base, barWidth }) {
   const airport = rows[index];
   const centerX = xScale(index) + barWidth / 2;
   const anchor = centerX > width - 170 ? "end" : centerX < margin.left + 90 ? "start" : "middle";
-  return `<line class="found-line" x1="${centerX}" x2="${centerX}" y1="${margin.top + 16}" y2="${base}"></line>
-      <text class="found-label" x="${centerX}" y="${margin.top + 11}" text-anchor="${anchor}">#${index + 1} · ${escapeHtml(airport.iata)} · ${formatPassengers(getPassengers(airport))} passengers</text>`;
+  const label = `#${index + 1} · ${escapeHtml(airport.iata)} · ${formatPassengers(getPassengers(airport))} passengers`;
+  return `
+    <line class="found-line" x1="${centerX}" x2="${centerX}" y1="${margin.top + 16}" y2="${base}"></line>
+    <text class="found-label" x="${centerX}" y="${margin.top + 11}" text-anchor="${anchor}">${label}</text>`;
 }
 
 function renderChart() {
@@ -115,8 +120,11 @@ function renderChart() {
 function renderTooltip(airport, index) {
   const change = airport.e24 ? (airport.e25 / airport.e24 - 1) * 100 : null;
   const yearOverYear = change == null ? "" : `<br>${change >= 0 ? "+" : "−"}${Math.abs(change).toFixed(1)}% from 2024`;
-  return `<strong>#${index + 1} · ${escapeHtml(airport.iata)} · ${escapeHtml(airport.name)}</strong>
-    <span>${escapeHtml(airport.city)}, ${escapeHtml(airport.st)} · ${HUB_LABELS[airport.hub] || ""}<br>${formatInteger(airport.e25 * 2)} passengers in 2025 (${formatInteger(airport.e25)} boardings)${yearOverYear}</span>`;
+  const place = `${escapeHtml(airport.city)}, ${escapeHtml(airport.st)} · ${HUB_LABELS[airport.hub] || ""}`;
+  const traffic = `${formatInteger(airport.e25 * 2)} passengers in 2025 (${formatInteger(airport.e25)} boardings)`;
+  return `
+    <strong>#${index + 1} · ${escapeHtml(airport.iata)} · ${escapeHtml(airport.name)}</strong>
+    <span>${place}<br>${traffic}${yearOverYear}</span>`;
 }
 
 function getBarAt(event) {

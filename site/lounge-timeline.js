@@ -40,9 +40,17 @@ function renderRow([key, items], columns, byAirport) {
   const cells = d3.group(items, (item) => getColumn(item.lounge));
   const airport = items[0].airport;
   const label = byAirport
-    ? `<span class="code">${escapeHtml(key)}</span><span class="name">${escapeHtml(airport.city || airport.name)}</span>`
+    ? `<span class="code">${escapeHtml(key)}</span>
+        <span class="name">${escapeHtml(airport.city || airport.name)}</span>`
     : `<span class="name">${escapeHtml(key)}</span>`;
-  return `<div class="ltl-row"><span class="ltl-label">${label}<b>${items.length}</b></span>${columns.map((column) => renderCell(cells.get(column), getColumnClass(column))).join("")}</div>`;
+  return `
+    <div class="ltl-row">
+      <span class="ltl-label">
+        ${label}
+        <b>${items.length}</b>
+      </span>
+      ${columns.map((column) => renderCell(cells.get(column), getColumnClass(column))).join("")}
+    </div>`;
 }
 
 function renderTimeline() {
@@ -67,7 +75,11 @@ function renderTimeline() {
     `${timelineItems.length} lounges at ${new Set(timelineItems.map((item) => item.airport.iata)).size} airports. ${undated} have no year on record: open ones sit in the first column, announced ones in the last.`;
 
   timelineRows.style.setProperty("--ltl-cols", `minmax(96px, 150px) 3fr repeat(${years.length}, minmax(0, 1fr)) 2fr`);
-  const head = `<div class="ltl-row ltl-head" aria-hidden="true"><span></span>${columns.map(renderColumnHead).join("")}</div>`;
+  const head = `
+    <div class="ltl-row ltl-head" aria-hidden="true">
+      <span></span>
+      ${columns.map(renderColumnHead).join("")}
+    </div>`;
   timelineRows.innerHTML = head + groups.map((group) => renderRow(group, columns, byAirport)).join("");
 }
 

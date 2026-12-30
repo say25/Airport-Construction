@@ -20,12 +20,13 @@ function renderPanel() {
 }
 
 function renderSources() {
-  return `<div class="sources">
-    <p><b>Passengers:</b> FAA commercial service enplanements for calendar years 2019, 2024 and 2025. Total passengers are estimated as twice boardings.</p>
-    <p><b>Capacity and projects:</b> a curated snapshot from airport authorities, master plans and news reports, gathered December 2026. Each project links to its source. Airports without a published design capacity are shown in gray.</p>
-    <p><b>Grants:</b> FAA Airport Terminal Program award announcements.</p>
-    <p><b>Locations:</b> OurAirports. <b>Map shapes:</b> US Census Bureau and Natural Earth.</p>
-  </div>`;
+  return `
+    <div class="sources">
+      <p><b>Passengers:</b> FAA commercial service enplanements for calendar years 2019, 2024 and 2025. Total passengers are estimated as twice boardings.</p>
+      <p><b>Capacity and projects:</b> a curated snapshot from airport authorities, master plans and news reports, gathered December 2026. Each project links to its source. Airports without a published design capacity are shown in gray.</p>
+      <p><b>Grants:</b> FAA Airport Terminal Program award announcements.</p>
+      <p><b>Locations:</b> OurAirports. <b>Map shapes:</b> US Census Bureau and Natural Earth.</p>
+    </div>`;
 }
 
 /** The overview's wording for the slider's three modes: one year, later, or everything. */
@@ -49,23 +50,45 @@ function getOverviewText() {
   }[state.mode];
 }
 
+function renderAirportRow(airport) {
+  const code = escapeHtml(airport.iata);
+  return `
+    <li>
+      <button type="button" data-code="${code}">
+        <span class="code">${code}</span>
+        <span class="name">${escapeHtml(airport.city)} · ${escapeHtml(airport.name)}</span>
+        <span class="pax">${formatPassengers(getPassengers(airport))}</span>
+      </button>
+    </li>`;
+}
+
 function renderAirportRows() {
   const shown = state.onlyProjects ? airports.filter((airport) => getProjects(airport).length || getStrainAt(airport, state.year) != null) : airports;
-  const rows = shown.slice().sort((left, right) => right.e25 - left.e25)
-    .map((airport) => `<li><button type="button" data-code="${escapeHtml(airport.iata)}">
-      <span class="code">${escapeHtml(airport.iata)}</span><span class="name">${escapeHtml(airport.city)} · ${escapeHtml(airport.name)}</span>
-      <span class="pax">${formatPassengers(getPassengers(airport))}</span>
-    </button></li>`).join("");
-  return `<li class="rank-head" aria-hidden="true"><span></span><span>Airport</span><span>2025 pax</span></li>` + rows;
+  const rows = shown.slice().sort((left, right) => right.e25 - left.e25).map(renderAirportRow).join("");
+  return `
+    <li class="rank-head" aria-hidden="true">
+      <span></span>
+      <span>Airport</span>
+      <span>2025 pax</span>
+    </li>
+    ${rows}`;
 }
 
 function renderProjectRow({ airport, project }) {
+  const code = escapeHtml(airport.iata);
   const phase = getPhase(project);
   const cost = project.cost_usd_m ? `<b>${formatMoney(project.cost_usd_m)}</b>` : `<span class="muted">no cost</span>`;
-  return `<li><button type="button" data-code="${escapeHtml(airport.iata)}">
-      <span class="code">${escapeHtml(airport.iata)}</span><span class="name">${escapeHtml(project.name)}</span>
-      <span class="meter">${cost}<i class="status-dot ${phase}" title="${STATUS_LABELS[phase]}"></i></span>
-    </button></li>`;
+  return `
+    <li>
+      <button type="button" data-code="${code}">
+        <span class="code">${code}</span>
+        <span class="name">${escapeHtml(project.name)}</span>
+        <span class="meter">
+          ${cost}
+          <i class="status-dot ${phase}" title="${STATUS_LABELS[phase]}"></i>
+        </span>
+      </button>
+    </li>`;
 }
 
 function renderProjectRows(tracked) {
@@ -79,11 +102,15 @@ function renderOverviewTiles(tracked, text) {
   const cost = d3.sum(projects, (project) => project.cost_usd_m || 0);
   const withCapacity = airports.filter((airport) => getStrainAt(airport, state.year) != null);
   const over = withCapacity.filter((airport) => getStrainAt(airport, state.year) >= 1);
-  return `<div class="tiles">
+  return `
+    <div class="tiles">
       ${renderTile(formatInteger(airports.length), "commercial airports mapped")}
       ${renderTile(projects.length, text.countLabel)}
       ${renderTile(cost ? formatMoney(cost) : "n/a", "reported cost of those projects")}
-      <div class="tile ${over.length ? "alert" : ""}"><b>${over.length} <small class="muted">of ${withCapacity.length}</small></b><span>at or over designed capacity</span></div>
+      <div class="tile ${over.length ? "alert" : ""}">
+        <b>${over.length} <small class="muted">of ${withCapacity.length}</small></b>
+        <span>at or over designed capacity</span>
+      </div>
     </div>`;
 }
 
@@ -93,13 +120,16 @@ function renderRankedLists(tracked, text) {
   const note = showProjects
     ? `${text.listNote} Whole-airport programs and long-range plans are left out because they overlap these projects; they still appear on each airport's page.`
     : "2025 passengers, largest first, estimated as twice FAA boardings. Select an airport for details.";
-  return `<h3>Ranked lists</h3>
+  return `
+    <h3>Ranked lists</h3>
     <div class="tabs" role="group" aria-label="Choose a list">
       <button type="button" class="tab" data-list="airports" aria-pressed="${!showProjects}">Airports by passengers</button>
       <button type="button" class="tab" data-list="projects" aria-pressed="${showProjects}">Projects by cost</button>
     </div>
     <p class="muted small">${note}</p>
-    <ol class="rank">${rows || `<li class="muted">Nothing matches these filters.</li>`}</ol>`;
+    <ol class="rank">
+      ${rows || `<li class="muted">Nothing matches these filters.</li>`}
+    </ol>`;
 }
 
 function renderOverview() {
@@ -112,7 +142,8 @@ function renderOverview() {
     ${renderOverviewTiles(tracked, text)}
 
     <h3>Project types</h3>
-    <div class="chips">${typeChips}
+    <div class="chips">
+      ${typeChips}
       <button type="button" class="chip" id="only-projects" aria-pressed="${state.onlyProjects}">Hide airports without projects</button>
     </div>
 
@@ -133,12 +164,15 @@ function renderBullet(airport, passengers, strain) {
   const { capNow, capFuture } = airport;
   const max = Math.max(passengers, capNow || 0, capFuture || 0) * 1.12;
   const getOffset = (value) => (value / max * 100).toFixed(1) + "%";
+  const renderMark = (kind, value, label) => `<div class="mark ${kind}" style="left:${getOffset(value)}"><span>${label}</span></div>`;
   const futureLabel = capFuture == null ? "" : airport.capFutureYear ? `${formatMillions(capFuture)} by ${airport.capFutureYear}` : `${formatMillions(capFuture)} planned`;
-  return `<div class="bullet" role="img" aria-label="Passengers compared with designed capacity">
+  const color = strain != null ? strainColor(strain) : "var(--unknown)";
+  return `
+    <div class="bullet" role="img" aria-label="Passengers compared with designed capacity">
       <div class="track"></div>
-      <div class="fill" style="width:${getOffset(passengers)};background:${strain != null ? strainColor(strain) : "var(--unknown)"}"></div>
-      ${capNow != null ? `<div class="mark now" style="left:${getOffset(capNow)}"><span>${formatMillions(capNow)} today</span></div>` : ""}
-      ${capFuture != null ? `<div class="mark future" style="left:${getOffset(capFuture)}"><span>${futureLabel}</span></div>` : ""}
+      <div class="fill" style="width:${getOffset(passengers)};background:${color}"></div>
+      ${capNow != null ? renderMark("now", capNow, `${formatMillions(capNow)} today`) : ""}
+      ${capFuture != null ? renderMark("future", capFuture, futureLabel) : ""}
     </div>`;
 }
 
@@ -146,24 +180,32 @@ function renderCapacity(airport) {
   const passengers = getPassengers(airport);
   const capacity = getCapacityAt(airport, state.year);
   if (capacity == null && airport.capFuture == null) {
-    return `<div class="capacity"><div class="headline"><b>${formatMillions(passengers)}</b><span class="muted">passengers in 2025</span></div>
-      <p class="muted small">No published design capacity found for this airport, so strain is not rated.</p></div>`;
+    return `
+      <div class="capacity">
+        <div class="headline">
+          <b>${formatMillions(passengers)}</b>
+          <span class="muted">passengers in 2025</span>
+        </div>
+        <p class="muted small">No published design capacity found for this airport, so strain is not rated.</p>
+      </div>`;
   }
   const strain = capacity ? passengers / capacity : null;
   const against = capacity ? ` against ${formatMillions(capacity)} of designed capacity in ${state.year}` : "";
-  return `<div class="capacity">
-    <div class="headline">
-      <b>${strain != null ? formatPercent(strain) : "n/a"}</b>
-      ${strain != null ? renderStrainPill(strain) : ""}
-    </div>
-    <div class="muted small">${formatMillions(passengers)} passengers in 2025${against}</div>
-    ${renderBullet(airport, passengers, strain)}
-    ${airport.capNote ? renderNote(airport.capNote, airport.capSource) : ""}
-  </div>`;
+  return `
+    <div class="capacity">
+      <div class="headline">
+        <b>${strain != null ? formatPercent(strain) : "n/a"}</b>
+        ${strain != null ? renderStrainPill(strain) : ""}
+      </div>
+      <div class="muted small">${formatMillions(passengers)} passengers in 2025${against}</div>
+      ${renderBullet(airport, passengers, strain)}
+      ${airport.capNote ? renderNote(airport.capNote, airport.capSource) : ""}
+    </div>`;
 }
 
-const renderGateRow = (project) =>
-  `<dt>${escapeHtml(project.name)}${project.open_year ? ` · ${project.open_year}` : ""}</dt><dd class="up">+${project.gates_added}</dd>`;
+const renderGateRow = (project) => `
+  <dt>${escapeHtml(project.name)}${project.open_year ? ` · ${project.open_year}` : ""}</dt>
+  <dd class="up">+${project.gates_added}</dd>`;
 
 /** Gates open today plus the gates that projects not yet open will add. Independent of the slider. */
 function renderGates(airport) {
@@ -175,11 +217,16 @@ function renderGates(airport) {
   const asOf = airport.gatesAsOf ? ` <span class="small">(${escapeHtml(airport.gatesAsOf)})</span>` : "";
   const today = airport.gatesNow != null ? formatInteger(airport.gatesNow) : `<span class="muted">not found</span>`;
   const after = airport.gatesNow + d3.sum(coming, (project) => project.gates_added);
-  return `<h3>Gates</h3>
+  const total = coming.length && airport.gatesNow != null ? `
+      <dt><b>After tracked projects</b></dt>
+      <dd><b>${formatInteger(after)}</b></dd>` : "";
+  return `
+    <h3>Gates</h3>
     <dl class="kv">
-      <dt>Gates today${asOf}</dt><dd>${today}</dd>
+      <dt>Gates today${asOf}</dt>
+      <dd>${today}</dd>
       ${coming.map(renderGateRow).join("")}
-      ${coming.length && airport.gatesNow != null ? `<dt><b>After tracked projects</b></dt><dd><b>${formatInteger(after)}</b></dd>` : ""}
+      ${total}
     </dl>
     ${airport.gatesNote || airport.gatesSource ? renderNote(airport.gatesNote, airport.gatesSource) : ""}`;
 }
@@ -193,25 +240,32 @@ function renderChange(now, then) {
 }
 
 function renderTraffic(airport) {
-  return `<h3>Traffic</h3>
+  return `
+    <h3>Traffic</h3>
     <dl class="kv">
-      <dt>Boardings, 2025</dt><dd>${formatInteger(airport.e25)}</dd>
-      <dt>Change from 2024</dt><dd>${renderChange(airport.e25, airport.e24)}</dd>
-      <dt>Change from 2019</dt><dd>${renderChange(airport.e25, airport.e19)}</dd>
+      <dt>Boardings, 2025</dt>
+      <dd>${formatInteger(airport.e25)}</dd>
+      <dt>Change from 2024</dt>
+      <dd>${renderChange(airport.e25, airport.e24)}</dd>
+      <dt>Change from 2019</dt>
+      <dd>${renderChange(airport.e25, airport.e19)}</dd>
     </dl>`;
 }
 
-const renderAward = (award) =>
-  `<dt>FY${escapeHtml(award.fy)}${award.purpose ? ` · ${escapeHtml(award.purpose)}` : ""}</dt><dd>${formatMoney(award.usd_m)}</dd>`;
+const renderAward = (award) => `
+  <dt>FY${escapeHtml(award.fy)}${award.purpose ? ` · ${escapeHtml(award.purpose)}` : ""}</dt>
+  <dd>${formatMoney(award.usd_m)}</dd>`;
 
 function renderGrants(airport) {
   const grant = airport.grant;
   if (!grant) {
     return "";
   }
-  return `<h3>Federal terminal grants</h3>
+  return `
+    <h3>Federal terminal grants</h3>
     <dl class="kv">
-      <dt>Airport Terminal Program total</dt><dd>${formatMoney(grant.atp_total_usd_m)}</dd>
+      <dt>Airport Terminal Program total</dt>
+      <dd>${formatMoney(grant.atp_total_usd_m)}</dd>
       ${(grant.awards || []).map(renderAward).join("")}
     </dl>`;
 }
@@ -247,13 +301,17 @@ function renderCapacityChange(project) {
 function renderProject(project) {
   const phase = getPhase(project);
   const url = getSafeUrl(project.source);
-  return `<article class="project">
-    <div class="project-head"><h4>${escapeHtml(project.name)}</h4><span class="pill ${phase}">${STATUS_LABELS[phase]}</span></div>
-    <div class="facts">${renderProjectFacts(project)}</div>
-    ${renderCapacityChange(project)}
-    ${project.summary ? `<p>${escapeHtml(project.summary)}</p>` : ""}
-    ${url ? renderSourceLink(url, "Source: ") : ""}
-  </article>`;
+  return `
+    <article class="project">
+      <div class="project-head">
+        <h4>${escapeHtml(project.name)}</h4>
+        <span class="pill ${phase}">${STATUS_LABELS[phase]}</span>
+      </div>
+      <div class="facts">${renderProjectFacts(project)}</div>
+      ${renderCapacityChange(project)}
+      ${project.summary ? `<p>${escapeHtml(project.summary)}</p>` : ""}
+      ${url ? renderSourceLink(url, "Source: ") : ""}
+    </article>`;
 }
 
 function renderShares(airport) {
@@ -261,7 +319,8 @@ function renderShares(airport) {
   if (!rows) {
     return "";
   }
-  return `<h3>Passenger share by airline</h3>
+  return `
+    <h3>Passenger share by airline</h3>
     ${renderShareBars(rows)}
     <p class="muted small">${escapeHtml(shares.period)}, five largest airlines. Regional airlines count toward the airline they fly for where that is known.</p>`;
 }

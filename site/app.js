@@ -15,8 +15,16 @@ let view = "map";
 
 const search = document.getElementById("airport-search");
 const results = document.getElementById("search-results");
-const renderHit = (airport) =>
-  `<li><button type="button" data-code="${escapeHtml(airport.iata)}"><span class="code">${escapeHtml(airport.iata)}</span><span>${escapeHtml(airport.name)}, ${escapeHtml(airport.st)}</span></button></li>`;
+function renderHit(airport) {
+  const code = escapeHtml(airport.iata);
+  return `
+    <li>
+      <button type="button" data-code="${code}">
+        <span class="code">${code}</span>
+        <span>${escapeHtml(airport.name)}, ${escapeHtml(airport.st)}</span>
+      </button>
+    </li>`;
+}
 
 function getNoResultsText() {
   if (view === "hubs") {

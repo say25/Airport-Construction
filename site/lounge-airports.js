@@ -45,19 +45,33 @@ function sortRows(rows, columns) {
 function renderAirportHeader() {
   const next = AIRPORT_SORTS[(Math.max(0, AIRPORT_SORTS.indexOf(state.sort)) + 1) % AIRPORT_SORTS.length];
   const direction = { code: "ascending", "code-desc": "descending", count: "descending" }[state.sort];
-  return `<span role="columnheader"${direction ? ` aria-sort="${direction}"` : ""}><button type="button" data-sort="${next}" title="${SORT_TITLES[next]}">${SORT_MARKS[state.sort] || "Airport"}</button></span>`;
+  return `
+    <span role="columnheader"${direction ? ` aria-sort="${direction}"` : ""}>
+      <button type="button" data-sort="${next}" title="${SORT_TITLES[next]}">${SORT_MARKS[state.sort] || "Airport"}</button>
+    </span>`;
 }
 
 function renderProviderHeader(provider, count) {
   const name = escapeHtml(provider.name);
   const sorted = state.sort === provider.name;
-  return `<span role="columnheader"${sorted ? ` aria-sort="descending"` : ""}><button type="button" data-sort="${name}" title="Sort by ${name} lounge space">${name}<b>${count}${sorted ? " ▼" : ""}</b></button></span>`;
+  return `
+    <span role="columnheader"${sorted ? ` aria-sort="descending"` : ""}>
+      <button type="button" data-sort="${name}" title="Sort by ${name} lounge space">${name}<b>${count}${sorted ? " ▼" : ""}</b></button>
+    </span>`;
 }
 
 function renderRow([code, items], columns) {
   const cells = d3.group(items, (item) => item.lounge.provider);
   const airport = items[0].airport;
-  return `<div class="ltl-row"><span class="ltl-label"><span class="code">${escapeHtml(code)}</span><span class="name">${escapeHtml(airport.city || airport.name)}</span><b>${items.length}</b></span>${columns.map((provider) => renderCell(cells.get(provider.name))).join("")}</div>`;
+  return `
+    <div class="ltl-row">
+      <span class="ltl-label">
+        <span class="code">${escapeHtml(code)}</span>
+        <span class="name">${escapeHtml(airport.city || airport.name)}</span>
+        <b>${items.length}</b>
+      </span>
+      ${columns.map((provider) => renderCell(cells.get(provider.name))).join("")}
+    </div>`;
 }
 
 function renderGrid() {
@@ -80,8 +94,11 @@ function renderGrid() {
     `${gridItems.length} lounges at ${rows.length} airports: ${open} open, ${gridItems.length - open} announced.`;
 
   gridRows.style.setProperty("--ltl-cols", `minmax(96px, 150px) repeat(${columns.length}, minmax(0, 1fr))`);
-  const head = `<div class="ltl-row ltl-head lgr-head" role="row">
-    ${renderAirportHeader()}${columns.map((provider) => renderProviderHeader(provider, countByProvider.get(provider.name) || 0)).join("")}</div>`;
+  const head = `
+    <div class="ltl-row ltl-head lgr-head" role="row">
+      ${renderAirportHeader()}
+      ${columns.map((provider) => renderProviderHeader(provider, countByProvider.get(provider.name) || 0)).join("")}
+    </div>`;
   gridRows.innerHTML = head + rows.map((row) => renderRow(row, columns)).join("") +
     (rows.length ? "" : `<p class="muted">No lounges match these filters.</p>`);
 }

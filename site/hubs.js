@@ -133,10 +133,17 @@ function renderMarks() {
 }
 
 function renderTooltip(event, airport) {
-  basemap.showTooltip(event, `<strong>${escapeHtml(airport.iata)} · ${escapeHtml(airport.name)}</strong>
-    <span>${state.pies && shares.airports[airport.iata]
-      ? shares.airports[airport.iata].map((row) => `${escapeHtml(row.carrier)}: ${formatShare(row.share)}`).join("<br>")
-      : getShownEntries(airport).map((entry) => `${escapeHtml(entry.airline)}: ${escapeHtml(entry.label.toLowerCase())}${getShareText(entry) ? ` · ${getShareText(entry)} of passengers` : ""}`).join("<br>")}</span>`);
+  const carriers = state.pies && shares.airports[airport.iata];
+  const renderEntry = (entry) => {
+    const share = getShareText(entry);
+    return `${escapeHtml(entry.airline)}: ${escapeHtml(entry.label.toLowerCase())}${share ? ` · ${share} of passengers` : ""}`;
+  };
+  const lines = carriers
+    ? carriers.map((row) => `${escapeHtml(row.carrier)}: ${formatShare(row.share)}`)
+    : getShownEntries(airport).map(renderEntry);
+  basemap.showTooltip(event, `
+    <strong>${escapeHtml(airport.iata)} · ${escapeHtml(airport.name)}</strong>
+    <span>${lines.join("<br>")}</span>`);
 }
 
 function select(code) {

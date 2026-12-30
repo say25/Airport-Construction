@@ -36,9 +36,16 @@ const SORTERS = {
 
 function renderAxis(years, getOffset) {
   const labels = years.filter((year) => year % 2 === 0 && year < TIMELINE_END).map((year) => `<b style="left:${getOffset(year)}%">${year}</b>`).join("");
-  return `<div class="tl-row tl-axis" aria-hidden="true"><span></span><span></span>
-    <div class="tl-track">${labels}
-      <b class="today-label" style="left:${getOffset(TODAY_POSITION)}%">Today</b></div><span></span></div>`;
+  return `
+    <div class="tl-row tl-axis" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <div class="tl-track">
+        ${labels}
+        <b class="today-label" style="left:${getOffset(TODAY_POSITION)}%">Today</b>
+      </div>
+      <span></span>
+    </div>`;
 }
 
 /** One project's row. The bar runs from its first year to its opening, or to the end of the axis if it has none. */
@@ -47,9 +54,15 @@ function renderRow({ airport, project }, index, grid, getOffset) {
   const done = project.status === "completed";
   const to = project.open_year != null ? project.open_year + 1 : done ? Math.max(from + 1, TODAY_POSITION) : TIMELINE_END;
   const barClass = `tl-bar ${project.status}${project.open_year == null && !done ? " open-ended" : ""}${project.start_year == null ? " no-start" : ""}`;
-  return `<button type="button" class="tl-row" data-i="${index}">
-      <span class="code">${escapeHtml(airport.iata)}</span><span class="name">${escapeHtml(project.name)}</span>
-      <span class="tl-track">${grid}<span class="${barClass}" style="left:${getOffset(from)}%;width:${Math.max(0.6, getOffset(to) - getOffset(from))}%"></span></span>
+  const barStyle = `left:${getOffset(from)}%;width:${Math.max(0.6, getOffset(to) - getOffset(from))}%`;
+  return `
+    <button type="button" class="tl-row" data-i="${index}">
+      <span class="code">${escapeHtml(airport.iata)}</span>
+      <span class="name">${escapeHtml(project.name)}</span>
+      <span class="tl-track">
+        ${grid}
+        <span class="${barClass}" style="${barStyle}"></span>
+      </span>
       <span class="val">${project.cost_usd_m ? formatMoney(project.cost_usd_m) : ""}</span>
     </button>`;
 }
@@ -85,7 +98,8 @@ function getSpanText(project) {
 function renderTooltip({ airport, project }) {
   const cost = project.cost_usd_m ? `<br>${formatMoney(project.cost_usd_m)}` : "";
   const gates = project.gates_added ? ` · +${project.gates_added} gates` : "";
-  return `<strong>${escapeHtml(airport.iata)} · ${escapeHtml(project.name)}</strong>
+  return `
+    <strong>${escapeHtml(airport.iata)} · ${escapeHtml(project.name)}</strong>
     <span>${escapeHtml(airport.name)}<br>${STATUS_LABELS[project.status]} · construction ${getSpanText(project)}${cost}${gates}</span>`;
 }
 

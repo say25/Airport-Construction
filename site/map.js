@@ -84,10 +84,13 @@ function renderAirports() {
 }
 
 function renderTooltip(event, airport) {
-  const spend = getSpend(airport);
   const projectCount = getProjects(airport).length;
-  basemap.showTooltip(event, `<strong>${escapeHtml(airport.iata)} · ${escapeHtml(airport.name)}</strong>
-    <span>${formatMillions(getPassengers(airport))} passengers in 2025${projectCount ? ` · ${projectCount} project${projectCount > 1 ? "s" : ""}` : ""}${spend > 0 ? ` · ${formatMoney(spend)}` : ""}</span>`);
+  const spend = getSpend(airport);
+  const projects = projectCount ? ` · ${projectCount} project${projectCount > 1 ? "s" : ""}` : "";
+  const cost = spend > 0 ? ` · ${formatMoney(spend)}` : "";
+  basemap.showTooltip(event, `
+    <strong>${escapeHtml(airport.iata)} · ${escapeHtml(airport.name)}</strong>
+    <span>${formatMillions(getPassengers(airport))} passengers in 2025${projects}${cost}</span>`);
 }
 
 function select(code, options = {}) {
