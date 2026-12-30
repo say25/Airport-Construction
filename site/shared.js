@@ -1,13 +1,5 @@
 /* global d3 */
-// Constants, formatters and the airport data that the construction map, passenger chart and timeline share.
-const LAST_YEAR = 2035;
-const NOW = new Date();
-const TODAY_YEAR = Math.min(NOW.getFullYear(), LAST_YEAR);
-// Position of today on a year axis, e.g. 2026.5 for the start of July.
-const TODAY_POS = Math.min(LAST_YEAR + 1, TODAY_YEAR + (NOW - new Date(TODAY_YEAR, 0, 1)) / (new Date(TODAY_YEAR + 1, 0, 1) - new Date(TODAY_YEAR, 0, 1)));
-const STATUS_LABELS = { completed: "Open", construction: "Under construction", planned: "Planned" };
-const HUB_LABELS = { L: "Large hub", M: "Medium hub", S: "Small hub", N: "Nonhub", CS: "Commercial service" };
-
+// Formatters and the airport data that the views share.
 // Filled in place by load(), so views can hold on to these from the start.
 const airports = [];   // busiest first
 const byCode = new Map();
@@ -25,11 +17,13 @@ const host = (url) => { try { return new URL(url).hostname.replace(/^www\./, "")
 /** Annual passengers in millions. FAA counts boardings, so total passengers are about twice that. */
 const pax = (airport) => (airport.e25 * 2) / 1e6;
 
+/** Fetches one of the site's data files. */
+const getJson = (file) => fetch("data/" + file).then((response) => { if (!response.ok) throw new Error(file + " " + response.status); return response.json(); });
+
 async function load() {
-  const get = (file) => fetch("data/" + file).then((response) => { if (!response.ok) throw new Error(file + " " + response.status); return response.json(); });
   const [list, projects, grants, shareDoc] = await Promise.all([
-    get("airports.json"), get("projects.json"), get("grants.json"),
-    get("shares.json").catch(() => null),
+    getJson("airports.json"), getJson("projects.json"), getJson("grants.json"),
+    getJson("shares.json").catch(() => null),
   ]);
   if (shareDoc) Object.assign(shares, shareDoc);
 
@@ -61,7 +55,6 @@ async function load() {
 }
 
 export {
-  LAST_YEAR, TODAY_YEAR, TODAY_POS, STATUS_LABELS, HUB_LABELS,
-  airports, byCode, shares, load,
+  airports, byCode, shares, load, getJson,
   esc, safeUrl, fmtInt, fmtM, fmtPax, fmtPct, fmtMoney, host, pax,
 };

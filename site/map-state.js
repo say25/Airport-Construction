@@ -1,7 +1,8 @@
 /* global d3 */
 // Construction map state: the slider position and filters, and what they make of each airport's projects.
 import * as Filters from "./filters.js";
-import { LAST_YEAR, TODAY_YEAR, pax } from "./shared.js";
+import { LAST_YEAR, TODAY_YEAR } from "./constants.js";
+import { pax } from "./shared.js";
 
 // The slider runs past the last year into two extra stops.
 const POS_LATER = LAST_YEAR + 1;

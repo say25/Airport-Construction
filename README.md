@@ -35,7 +35,8 @@ separate projects.
   ES modules: `index.html` loads `app.js`, which imports the rest.
   - `index.html`, `styles.css`
   - `app.js` — search, menu, and routing between the views
-  - `shared.js` — constants, formatters, and the airport data the construction views share
+  - `constants.js` — constants more than one view uses, including airline brand colors
+  - `shared.js` — formatters, the data-file loader, and the airport data the views share
   - `filters.js` — keeps filter choices for the browser session
   - `basemap.js` — the map the three map views draw on: shapes, zoom, zoom buttons, and tooltip
   - `map.js` — construction map: marks, year slider, and selection

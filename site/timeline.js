@@ -1,7 +1,8 @@
 /* global d3 */
 // Construction timeline: one bar per dated project, from construction start to opening.
 import * as Filters from "./filters.js";
-import { TODAY_POS, STATUS_LABELS, airports, byCode, esc, fmtMoney } from "./shared.js";
+import { TODAY_POS, STATUS_LABELS } from "./constants.js";
+import { airports, byCode, esc, fmtMoney } from "./shared.js";
 
 const saved = Filters.saved("timeline");
 const state = {

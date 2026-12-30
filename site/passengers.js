@@ -1,7 +1,8 @@
 /* global d3 */
 // Passenger chart: every airport ranked by 2025 passengers.
 import * as Filters from "./filters.js";
-import { HUB_LABELS, airports, byCode, esc, fmtInt, fmtPax, pax } from "./shared.js";
+import { HUB_LABELS } from "./constants.js";
+import { airports, byCode, esc, fmtInt, fmtPax, pax } from "./shared.js";
 
 const saved = Filters.saved("passengers");
 const state = {

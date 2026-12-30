@@ -2,10 +2,9 @@
 // Airline hub map: one badge per airline at each airport it uses as a hub or focus city.
 import * as Filters from "./filters.js";
 import * as Basemap from "./basemap.js";
+import { AIRLINE_COLORS, airlineColor } from "./constants.js";
+import { esc, getJson } from "./shared.js";
 
-// Badges carry the airline code, so the color only has to help the eye, not identify the airline alone.
-// Brand colors, lightened where needed to hold up on the dark map.
-const COLORS = { AA: "#e5484d", DL: "#9a6cf0", UA: "#3d85f0", WN: "#f0b323", AS: "#00a99d", B6: "#5cc8ff", HA: "#e24d9c", F9: "#6cc24a", G4: "#f47b20" };
 const BADGE = { width: 20, height: 13, gap: 2 };
 
 const PIE_RADIUS = 13;
@@ -27,10 +26,9 @@ const basemap = Basemap.create({
 const gMarks = basemap.layer();
 const panel = document.getElementById("hub-panel");
 
-const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 const fmtPax = (airport) => (airport.e25 ? (2 * airport.e25 / 1e6).toFixed(1) + "M" : "n/a");
 const shownAt = (airport) => airport.entries.filter((entry) => state.airlines.has(entry.code));
-const renderBadge = (entry) => `<span class="hub-badge${entry.role === "hub" ? "" : " focus"}" style="--c:${COLORS[entry.code]}">${esc(entry.code)}</span>`;
+const renderBadge = (entry) => `<span class="hub-badge${entry.role === "hub" ? "" : " focus"}" style="--c:${AIRLINE_COLORS[entry.code]}">${esc(entry.code)}</span>`;
 
 const pct = (value) => value.toFixed(1) + "%";
 /** The airline's share of the airport's passengers, as short text, or "" where the source has none. */
@@ -41,9 +39,8 @@ function shareText(entry) {
 }
 
 async function load() {
-  const get = (file) => fetch("data/" + file).then((response) => { if (!response.ok) throw new Error(file + " " + response.status); return response.json(); });
   const [list, hubs, shareData] = await Promise.all([
-    get("airports.json"), get("hubs.json"), get("shares.json"), basemap.load(),
+    getJson("airports.json"), getJson("hubs.json"), getJson("shares.json"), basemap.load(),
   ]);
   const all = new Map(list.map((airport) => [airport.iata, { ...airport, entries: [] }]));
   airlines = hubs;
@@ -85,8 +82,7 @@ const pieArc = d3.arc().innerRadius(0).outerRadius(PIE_RADIUS);
 const pieSlices = d3.pie().sort(null).value((row) => row.share);
 function sliceColor(carrier) {
   if (carrier === "Other") return "#2b3650";
-  const airline = airlines.find((candidate) => candidate.airline === carrier);
-  return airline ? COLORS[airline.code] : "#8793ab";
+  return airlineColor(carrier) || "#8793ab";
 }
 
 /**
@@ -153,7 +149,7 @@ function renderMarks() {
         const x = -badgesWidth / 2 + index * (BADGE.width + BADGE.gap);
         mark.append("rect").attr("class", "hub-badge-rect" + (entry.role === "hub" ? "" : " focus"))
           .attr("x", x).attr("y", -BADGE.height / 2).attr("width", BADGE.width).attr("height", BADGE.height).attr("rx", 3)
-          .style("--c", COLORS[entry.code]);
+          .style("--c", AIRLINE_COLORS[entry.code]);
         mark.append("text").attr("class", "hub-badge-text" + (entry.role === "hub" ? "" : " focus"))
           .attr("x", x + BADGE.width / 2).attr("y", 3.2).attr("text-anchor", "middle").text(entry.code);
       });
@@ -210,11 +206,10 @@ function renderCarriers(airport) {
   const rows = shares.airports[airport.iata];
   if (!rows) return "";
   const top = Math.max(...rows.map((row) => row.share));
-  const color = (name) => { const airline = airlines.find((candidate) => candidate.airline === name); return airline ? COLORS[airline.code] : "var(--muted)"; };
   return `<h3>Passenger share by carrier</h3>
     <div class="hub-shares">${rows.map((row) => `
       <span class="name">${esc(row.carrier)}</span>
-      <span class="bar"><i style="width:${(row.share / top * 100).toFixed(1)}%;background:${color(row.carrier)}"></i></span>
+      <span class="bar"><i style="width:${(row.share / top * 100).toFixed(1)}%;background:${airlineColor(row.carrier) || "var(--muted)"}"></i></span>
       <span class="num">${pct(row.share)}</span>`).join("")}</div>
     <p class="muted small">${esc(shares.period)}. Regional airlines count toward the airline they fly for. SkyWest flies for several, so it is assigned to the hub airline where one dominates and shown under its own name elsewhere.</p>`;
 }

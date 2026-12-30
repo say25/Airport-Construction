@@ -1,7 +1,7 @@
 /* global d3 */
 // Lounge data and the pieces the lounge map, lounge timeline and lounges-by-airport views share.
 import * as Filters from "./filters.js";
-import { esc, fmtInt } from "./shared.js";
+import { esc, fmtInt, getJson } from "./shared.js";
 
 const LAST_YEAR = 2030;
 const TODAY_YEAR = Math.min(new Date().getFullYear(), LAST_YEAR);
@@ -24,9 +24,8 @@ function yearOf(lounge) {
 }
 
 async function fetchAll() {
-  const get = (file) => fetch("data/" + file).then((response) => { if (!response.ok) throw new Error(file + " " + response.status); return response.json(); });
   const [list, lounges] = await Promise.all([
-    get("airports.json"), get("lounges.json"),
+    getJson("airports.json"), getJson("lounges.json"),
   ]);
   const all = new Map(list.map((airport) => [airport.iata, { ...airport, lounges: [] }]));
   const counts = new Map();

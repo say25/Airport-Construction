@@ -1,12 +1,12 @@
 /* global d3, topojson */
 // The map every map view draws on: North America with state lines, zoom and pan, zoom buttons and a hover tooltip.
+import { getJson } from "./shared.js";
 let shapes = null;
 
 /** Loads the map shapes once for all maps. */
 function loadShapes() {
   if (!shapes) {
-    const get = (file) => fetch("data/" + file).then((response) => { if (!response.ok) throw new Error(file + " " + response.status); return response.json(); });
-    shapes = Promise.all([get("states-10m.json"), get("countries-50m.json")]).then(([us, world]) => ({
+    shapes = Promise.all([getJson("states-10m.json"), getJson("countries-50m.json")]).then(([us, world]) => ({
       countries: topojson.feature(world, world.objects.countries).features.filter((feature) => {
         const [lon, lat] = d3.geoCentroid(feature);
         return lon > -170 && lon < -50 && lat > 5;

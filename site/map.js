@@ -2,7 +2,8 @@
 // Construction map: airports sized by passengers and colored by project spend.
 import * as Filters from "./filters.js";
 import * as Basemap from "./basemap.js";
-import { LAST_YEAR, TODAY_YEAR, airports, byCode, esc, fmtM, fmtMoney, pax } from "./shared.js";
+import { LAST_YEAR, TODAY_YEAR } from "./constants.js";
+import { airports, byCode, esc, fmtM, fmtMoney, pax } from "./shared.js";
 import { POS_LATER, POS_ALL, saved, state, projectsOf, whenLabel, spendOf } from "./map-state.js";
 import { panel, renderPanel } from "./map-panel.js";
 

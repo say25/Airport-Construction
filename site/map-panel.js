@@ -1,15 +1,8 @@
 /* global d3 */
 // Construction map side panel: the overview with ranked lists, and one airport's details.
-import {
-  LAST_YEAR, STATUS_LABELS, HUB_LABELS, airports, byCode, shares,
-  esc, fmtInt, fmtM, fmtPax, fmtPct, fmtMoney, host, pax, safeUrl,
-} from "./shared.js";
+import { LAST_YEAR, STATUS_LABELS, HUB_LABELS, airlineColor } from "./constants.js";
+import { airports, byCode, shares, esc, fmtInt, fmtM, fmtPax, fmtPct, fmtMoney, host, pax, safeUrl } from "./shared.js";
 import { TYPE_LABELS, state, typedProjects, projectsOf, phaseOf, capacityAt, strainAt, strainClass } from "./map-state.js";
-
-const CARRIER_COLORS = {
-  American: "#e5484d", Delta: "#9a6cf0", United: "#3d85f0", Southwest: "#f0b323", Alaska: "#00a99d",
-  JetBlue: "#5cc8ff", Hawaiian: "#e24d9c", Frontier: "#6cc24a", Allegiant: "#f47b20",
-};
 
 const panel = document.getElementById("panel");
 const strainColor = d3.scaleLinear()
@@ -196,7 +189,7 @@ function renderShares(airport) {
   return `<h3>Passenger share by airline</h3>
     <div class="hub-shares">${rows.map((row) => `
       <span class="name">${esc(row.carrier)}</span>
-      <span class="bar"><i style="width:${(row.share / top * 100).toFixed(1)}%;background:${CARRIER_COLORS[row.carrier] || "var(--muted)"}"></i></span>
+      <span class="bar"><i style="width:${(row.share / top * 100).toFixed(1)}%;background:${airlineColor(row.carrier) || "var(--muted)"}"></i></span>
       <span class="num">${row.share.toFixed(1)}%</span>`).join("")}</div>
     <p class="muted small">${esc(shares.period)}, five largest airlines. Regional airlines count toward the airline they fly for where that is known.</p>`;
 }
