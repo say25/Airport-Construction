@@ -88,6 +88,11 @@ In VS Code, the "Serve site" launch profile (Run and Debug, or F5) starts the sa
 The `site/` folder is fully static, so it can also be served as is by GitHub Pages or any
 static host.
 
+## Contributing
+
+[STYLE.md](STYLE.md) is the coding style guide: naming, how the modules are organized, where
+shared code goes, and what to check before finishing a change.
+
 ## Rebuild the data
 
 ```bash
