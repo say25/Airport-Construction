@@ -5,8 +5,8 @@ import { LAST_YEAR, TODAY_YEAR } from "./constants.js";
 import { getPassengers } from "./shared.js";
 
 // The slider runs past the last year into two extra stops.
-const POS_LATER = LAST_YEAR + 1;
-const POS_ALL = LAST_YEAR + 2;
+const POSITION_LATER = LAST_YEAR + 1;
+const POSITION_ALL = LAST_YEAR + 2;
 const TYPE_LABELS = { terminal: "Terminals", runway: "Runways and airfield", new_airport: "New airports", transit: "Transit links", other: "Other" };
 
 const saved = Filters.saved("construction");
@@ -86,6 +86,6 @@ function getStrainClass(strain) {
 }
 
 export {
-  POS_LATER, POS_ALL, TYPE_LABELS, saved, state,
+  POSITION_LATER, POSITION_ALL, TYPE_LABELS, saved, state,
   getTypedProjects, getProjects, getPhase, getWhenLabel, getCapacityAt, getStrainAt, getSpend, getStrainClass,
 };

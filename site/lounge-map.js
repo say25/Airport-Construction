@@ -5,10 +5,10 @@ import * as Basemap from "./basemap.js";
 import { escapeHtml, getSafeUrl, getHost, formatInteger } from "./shared.js";
 import { LAST_YEAR, TODAY_YEAR, GROUPS, airports, byCode, providers, getYear, load as loadLounges, takePending } from "./lounge-shared.js";
 
-const POS_ALL = LAST_YEAR + 1;
+const POSITION_ALL = LAST_YEAR + 1;
 
 const saved = Filters.saved("lounges");
-const state = { pos: TODAY_YEAR, providers: new Set(), selected: null };
+const state = { position: TODAY_YEAR, providers: new Set(), selected: null };
 let ready = null;
 let zoomScale = 1;
 
@@ -24,14 +24,14 @@ const dotLayer = basemap.layer();
 const labelLayer = basemap.layer();
 const panel = document.getElementById("lounge-panel");
 const slider = document.getElementById("lounge-year");
-slider.value = Number.isInteger(saved.pos) ? saved.pos : TODAY_YEAR;
-state.pos = +slider.value;
+slider.value = Number.isInteger(saved.position) ? saved.position : TODAY_YEAR;
+state.position = +slider.value;
 const radius = d3.scaleSqrt().domain([0, 150000]).range([5, 30]).clamp(true);
 
 const formatSqft = (sqft) => (sqft >= 1e6 ? (sqft / 1e6).toFixed(2) + "M" : sqft >= 10000 ? Math.round(sqft / 1000) + "K" : formatInteger(Math.round(sqft))) + " sq ft";
 const getSlug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-const isAll = () => state.pos === POS_ALL;
-const getWhenLabel = () => (isAll() ? "All" : String(state.pos));
+const isAll = () => state.position === POSITION_ALL;
+const getWhenLabel = () => (isAll() ? "All" : String(state.position));
 document.getElementById("lounge-year-out").textContent = getWhenLabel();
 slider.setAttribute("aria-valuetext", getWhenLabel());
 
@@ -47,7 +47,7 @@ function isVisible(lounge) {
   if (year == null) {
     return lounge.status === "open";
   }
-  return year <= state.pos;
+  return year <= state.position;
 }
 
 const getLounges = (airport) => airport.lounges.filter(isVisible);
@@ -58,7 +58,7 @@ const getNetSqft = (lounge) => (lounge.sqft ? Math.max(0, lounge.sqft - (lounge.
 function setup() {
   const names = providers.map((provider) => provider.name);
   state.providers = Filters.set(saved.providers, names, names);
-  Filters.register("lounges", () => ({ pos: state.pos, providers: [...state.providers] }));
+  Filters.register("lounges", () => ({ position: state.position, providers: [...state.providers] }));
 
   dotLayer.selectAll("circle").data(airports, (airport) => airport.iata).join("circle")
     .attr("class", "lounge-dot")
@@ -143,8 +143,8 @@ function renderOverview() {
       <span class="meter">${airport.sqft ? `<b>${formatSqft(airport.sqft)}</b>` : `<span class="muted">no size</span>`}</span>
     </button></li>`).join("");
   return `
-    <h2>${isAll() ? "All lounges, open and announced" : `Airport lounges in ${state.pos}`}</h2>
-    <p class="muted">${isAll() ? "Every lounge on record, including announced ones with no opening date." : state.pos > TODAY_YEAR ? "Lounges open today plus those due to open by this year." : "Lounges that were open by this year."}</p>
+    <h2>${isAll() ? "All lounges, open and announced" : `Airport lounges in ${state.position}`}</h2>
+    <p class="muted">${isAll() ? "Every lounge on record, including announced ones with no opening date." : state.position > TODAY_YEAR ? "Lounges open today plus those due to open by this year." : "Lounges that were open by this year."}</p>
     <div class="tiles">
       <div class="tile"><b>${formatInteger(lounges.length)}</b><span>lounges at ${shown.length} airports</span></div>
       <div class="tile"><b>${formatSqft(d3.sum(sized, getNetSqft))}</b><span>published size, from ${sized.length} lounges</span></div>
@@ -193,7 +193,7 @@ function renderDetail(airport) {
       <div><h2>${escapeHtml(airport.name)}</h2><div class="meta">${escapeHtml(airport.city)}, ${escapeHtml(airport.st)}</div></div>
     </div>
     <div class="tiles">
-      <div class="tile"><b>${lounges.length}</b><span>lounge${lounges.length === 1 ? "" : "s"} ${isAll() ? "on record" : "in " + state.pos}</span></div>
+      <div class="tile"><b>${lounges.length}</b><span>lounge${lounges.length === 1 ? "" : "s"} ${isAll() ? "on record" : "in " + state.position}</span></div>
       <div class="tile"><b>${airport.sqft ? formatSqft(airport.sqft) : "n/a"}</b><span>published size${unsized ? `, ${unsized} not published` : ""}</span></div>
     </div>
     <h3>Lounges</h3>
@@ -257,7 +257,7 @@ panel.addEventListener("change", (event) => {
   refresh();
 });
 slider.addEventListener("input", () => {
-  state.pos = +slider.value;
+  state.position = +slider.value;
   document.getElementById("lounge-year-out").textContent = getWhenLabel();
   slider.setAttribute("aria-valuetext", getWhenLabel());
   refresh();
@@ -271,8 +271,8 @@ async function prepare() {
       setup();
     }
     return ok;
-  } catch (err) {
-    console.error(err);
+  } catch (error) {
+    console.error(error);
     return false;
   }
 }

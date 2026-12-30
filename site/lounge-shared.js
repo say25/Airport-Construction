@@ -62,8 +62,8 @@ async function tryFetchAll() {
   try {
     await fetchAll();
     return true;
-  } catch (err) {
-    console.error(err);
+  } catch (error) {
+    console.error(error);
     return false;
   }
 }

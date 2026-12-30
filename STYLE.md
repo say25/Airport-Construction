@@ -1,7 +1,7 @@
 # Coding style guide
 
 How code in this repository is written. Follow it for new code, and bring older code in line
-when you are already changing it. The last section lists the places that do not follow it yet.
+when you are already changing it. The last section lists any places that do not follow it yet.
 
 ## Ground rules
 
@@ -38,9 +38,10 @@ Event handlers are named for what they do (`select`, `toggleProviders`), not for
 
 ### Whole words
 
-Spell names out: `airport`, `button`, `event`, `index`, `passengers`, not `a`, `btn`, `ev`,
-`i`, `pax`. Sort callbacks take `left` and `right`. The only short names are the ones the
-domain already uses (`iata`, `sqft`) and field names that come from the data files (`e25`).
+Spell names out: `airport`, `button`, `event`, `error`, `index`, `position`, `passengers`, not
+`a`, `btn`, `ev`, `err`, `i`, `pos`, `pax`. Sort callbacks take `left` and `right`. The only
+short names are the ones the domain already uses (`iata`, `sqft`) and field names that come
+from the data files (`e25`).
 
 ### Case
 
@@ -207,7 +208,5 @@ alike:
 
 ## Known gaps
 
-These predate the guide. Fix them when you are next in the file; do not copy them.
-
-- A few short local names remain where a slider position is read or saved: `pos` in `map.js`
-  and `lounge-map.js`. The saved filter key is also `pos`, so renaming it drops saved values.
+None at present. When code that breaks a rule here has to stay for now, list it in this section
+so it is not copied.

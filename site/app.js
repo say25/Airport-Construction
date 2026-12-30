@@ -158,8 +158,8 @@ try {
   await load();
   await MapView.start();
   route();
-} catch (err) {
+} catch (error) {
   document.getElementById("map-status").textContent =
     "The map data could not be loaded. If you opened this file directly, serve the folder with a local web server instead.";
-  console.error(err);
+  console.error(error);
 }

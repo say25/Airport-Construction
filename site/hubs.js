@@ -193,8 +193,8 @@ async function tryLoad() {
   try {
     await load();
     return true;
-  } catch (err) {
-    console.error(err);
+  } catch (error) {
+    console.error(error);
     return false;
   }
 }

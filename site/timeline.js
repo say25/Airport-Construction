@@ -1,7 +1,7 @@
 /* global d3 */
 // Construction timeline: one bar per dated project, from construction start to opening.
 import * as Filters from "./filters.js";
-import { TODAY_POS, STATUS_LABELS } from "./constants.js";
+import { TODAY_POSITION, STATUS_LABELS } from "./constants.js";
 import { airports, byCode, escapeHtml, formatMoney } from "./shared.js";
 
 const saved = Filters.saved("timeline");
@@ -45,17 +45,17 @@ function renderTimeline() {
   const getOffset = (year) => ((Math.min(Math.max(year, axisStart), TIMELINE_END) - axisStart) / (TIMELINE_END - axisStart)) * 100;
   const years = d3.range(axisStart, TIMELINE_END + 1);
   const grid = years.map((year) => `<i style="left:${getOffset(year)}%"></i>`).join("") +
-    `<i class="today" style="left:${getOffset(TODAY_POS)}%"></i>`;
+    `<i class="today" style="left:${getOffset(TODAY_POSITION)}%"></i>`;
   document.getElementById("tl-count").textContent =
     `${items.length} projects shown. ${all.length - dated.length} tracked projects have no start or opening year and are left out, as are whole-airport programs.`;
 
   const axis = `<div class="tl-row tl-axis" aria-hidden="true"><span></span><span></span>
     <div class="tl-track">${years.filter((year) => year % 2 === 0 && year < TIMELINE_END).map((year) => `<b style="left:${getOffset(year)}%">${year}</b>`).join("")}
-      <b class="today-label" style="left:${getOffset(TODAY_POS)}%">Today</b></div><span></span></div>`;
+      <b class="today-label" style="left:${getOffset(TODAY_POSITION)}%">Today</b></div><span></span></div>`;
   timelineRows.innerHTML = axis + items.map(({ airport, project }, index) => {
     const from = project.start_year ?? project.open_year;
     const done = project.status === "completed";
-    const to = project.open_year != null ? project.open_year + 1 : done ? Math.max(from + 1, TODAY_POS) : TIMELINE_END;
+    const to = project.open_year != null ? project.open_year + 1 : done ? Math.max(from + 1, TODAY_POSITION) : TIMELINE_END;
     const barClass = `tl-bar ${project.status}${project.open_year == null && !done ? " open-ended" : ""}${project.start_year == null ? " no-start" : ""}`;
     return `<button type="button" class="tl-row" data-i="${index}">
       <span class="code">${escapeHtml(airport.iata)}</span><span class="name">${escapeHtml(project.name)}</span>

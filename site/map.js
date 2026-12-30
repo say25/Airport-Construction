@@ -4,7 +4,7 @@ import * as Filters from "./filters.js";
 import * as Basemap from "./basemap.js";
 import { LAST_YEAR, TODAY_YEAR } from "./constants.js";
 import { airports, byCode, escapeHtml, formatMillions, formatMoney, getPassengers } from "./shared.js";
-import { POS_LATER, POS_ALL, saved, state, getProjects, getWhenLabel, getSpend } from "./map-state.js";
+import { POSITION_LATER, POSITION_ALL, saved, state, getProjects, getWhenLabel, getSpend } from "./map-state.js";
 import { panel, renderPanel } from "./map-panel.js";
 
 let zoomScale = 1;
@@ -129,16 +129,16 @@ panel.addEventListener("click", (event) => {
 
 const yearInput = document.getElementById("year");
 function readYear() {
-  const pos = +yearInput.value;
-  state.mode = pos === POS_ALL ? "all" : pos === POS_LATER ? "later" : "year";
+  const position = +yearInput.value;
+  state.mode = position === POSITION_ALL ? "all" : position === POSITION_LATER ? "later" : "year";
   // Capacity figures need a real year: the last one for 2035+, today for All.
-  state.year = state.mode === "all" ? TODAY_YEAR : Math.min(pos, LAST_YEAR);
+  state.year = state.mode === "all" ? TODAY_YEAR : Math.min(position, LAST_YEAR);
   document.getElementById("year-out").textContent = getWhenLabel();
   yearInput.setAttribute("aria-valuetext", getWhenLabel());
 }
-yearInput.value = Number.isInteger(saved.pos) ? saved.pos : TODAY_YEAR;
+yearInput.value = Number.isInteger(saved.position) ? saved.position : TODAY_YEAR;
 readYear();
-Filters.register("construction", () => ({ pos: +yearInput.value, types: [...state.types], onlyProjects: state.onlyProjects, list: state.list }));
+Filters.register("construction", () => ({ position: +yearInput.value, types: [...state.types], onlyProjects: state.onlyProjects, list: state.list }));
 yearInput.addEventListener("input", () => {
   readYear();
   const top = panel.scrollTop;
