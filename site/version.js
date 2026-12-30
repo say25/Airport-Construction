@@ -1,1 +1,1 @@
-document.getElementById("site-version").textContent = "Version 2026.12.30.17.42";
+document.getElementById("site-version").textContent = "Version 2026.12.30.17.45";

@@ -292,6 +292,13 @@ button, input { font: inherit; color: inherit; }
 .vchart .found-line { stroke: var(--warn); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
 .vchart .found-label { font: 500 12px var(--font-mono); fill: var(--warn); paint-order: stroke; stroke: var(--ink); stroke-width: 4px; }
 .vchart .hit { fill: transparent; }
+.vstack.on rect { filter: brightness(1.4); }
+.vstack.found rect { stroke: var(--warn); stroke-width: 1; }
+.vswatch { display: block; flex: none; width: 10px; height: 10px; border-radius: 2px; }
+.tl-legend:empty { display: none; }
+.vtip-rows { display: grid; grid-template-columns: auto 1fr auto auto; gap: 2px 8px; align-items: center; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.vtip-rows b { font: 500 12px var(--font-mono); color: var(--text); text-align: right; }
+.vtip-rows span:last-child, .vtip-rows span:nth-child(4n) { font-family: var(--font-mono); text-align: right; }
 @media (max-width: 860px) {
   .chart-view { overflow: visible; }
 }

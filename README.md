@@ -17,7 +17,7 @@ linked directly.
 | Lounge map | `#lounges` | Airports sized by total lounge square footage, with provider checkboxes and a year slider. |
 | Lounge timeline | `#lounge-timeline` | One dot per lounge in the year it opened or is due to open, grouped by provider or airport. Filter by provider type or by single provider. |
 | Lounges by airport | `#lounge-airports` | One row per airport and one column per lounge provider, with a dot per lounge. Select a column header to sort: the airport column steps through code A to Z, code Z to A, most lounges, and unsorted (busiest airport first), and a provider column sorts by that provider's lounge space; filter by provider type, single provider, and status. The provider selection is shared with the lounge timeline. |
-| Passenger chart | `#passengers` | Every airport as a bar by 2025 passengers, on a linear or log scale, with hub-size filters. |
+| Passenger chart | `#passengers` | Every airport as a bar by 2025 passengers, on a linear or log scale, with hub-size filters and each bar split by airline. |
 
 ### Construction map year slider
 
