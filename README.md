@@ -89,6 +89,16 @@ this before `build_hubs.py`:
 cd scripts && python3 -I fetch_shares.py
 ```
 
+## Version
+
+The footer shows a date and time version (`YYYY.MM.DD.HH.MM`) from `site/version.js`. The deploy workflow
+(`.github/workflows/deploy.yml`) stamps it with the deploy date and time (US Central time) on every push
+to `main`, so the committed copy only matters for local previews. To stamp it by hand:
+
+```bash
+cd scripts && python3 -I stamp_version.py
+```
+
 ## How the numbers are calculated
 
 - **Passengers.** The FAA reports boardings, so total passengers are estimated as twice
