@@ -225,17 +225,30 @@ slider.addEventListener("input", () => {
   refresh();
 });
 
+/** Loads the data and the base map together; resolves to false when either could not be loaded. */
+async function prepare() {
+  try {
+    const [ok] = await Promise.all([loadLounges(), basemap.load()]);
+    if (ok) setup();
+    return ok;
+  } catch (err) {
+    console.error(err);
+    return false;
+  }
+}
+
 /** Called each time the lounge map becomes visible. */
-function show() {
+async function show() {
   const first = !ready;
-  if (!ready) ready = Promise.all([loadLounges(), basemap.load()]).then(([ok]) => { if (ok) setup(); return ok; }, (err) => { console.error(err); return false; });
-  ready.then((ok) => {
-    if (!ok) { document.getElementById("lounge-status").textContent = "The lounge data could not be loaded."; return; }
-    basemap.layout();
-    if (first || !panel.innerHTML) renderPanel();
-    const pending = takePending();
-    if (pending) select(pending);
-  });
+  ready ??= prepare();
+  if (!(await ready)) {
+    document.getElementById("lounge-status").textContent = "The lounge data could not be loaded.";
+    return;
+  }
+  basemap.layout();
+  if (first || !panel.innerHTML) renderPanel();
+  const pending = takePending();
+  if (pending) select(pending);
 }
 
 export { show, select };

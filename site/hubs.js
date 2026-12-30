@@ -277,15 +277,27 @@ document.getElementById("hub-pies").addEventListener("change", (event) => {
   renderMarks();
 });
 
+/** Resolves to false when the hub data could not be loaded. */
+async function tryLoad() {
+  try {
+    await load();
+    return true;
+  } catch (err) {
+    console.error(err);
+    return false;
+  }
+}
+
 /** Called each time the hub view becomes visible. */
-function show() {
+async function show() {
   const first = !ready;
-  if (!ready) ready = load().then(() => true, (err) => { console.error(err); return false; });
-  ready.then((ok) => {
-    if (!ok) { document.getElementById("hub-status").textContent = "The hub data could not be loaded."; return; }
-    basemap.layout();
-    if (first || !panel.innerHTML) renderPanel();
-  });
+  ready ??= tryLoad();
+  if (!(await ready)) {
+    document.getElementById("hub-status").textContent = "The hub data could not be loaded.";
+    return;
+  }
+  basemap.layout();
+  if (first || !panel.innerHTML) renderPanel();
 }
 
 const has = (code) => byCode.has(code);

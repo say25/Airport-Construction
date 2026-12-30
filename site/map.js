@@ -127,14 +127,13 @@ yearInput.addEventListener("input", () => {
 });
 
 /** Draws the map once the airport data is in. */
-function start() {
-  return basemap.load().then(() => {
-    document.getElementById("map-status").textContent = "";
-    createMarks();
-    basemap.layout();
-    renderPanel();
-    renderAirports();
-  });
+async function start() {
+  await basemap.load();
+  document.getElementById("map-status").textContent = "";
+  createMarks();
+  basemap.layout();
+  renderPanel();
+  renderAirports();
 }
 
 /** Shows the map with this airport selected, or with nothing selected when the code is not an airport. */

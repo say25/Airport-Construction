@@ -66,11 +66,9 @@ document.getElementById("ltl-controls").addEventListener("click", (event) => {
 });
 wireDots(tlRows, tlTip, () => tlItems);
 
-function show() {
-  loadLounges().then((ok) => {
-    if (ok) renderTimeline();
-    else tlRows.textContent = "The lounge data could not be loaded.";
-  });
+async function show() {
+  if (await loadLounges()) renderTimeline();
+  else tlRows.textContent = "The lounge data could not be loaded.";
 }
 
 function focus(code) {

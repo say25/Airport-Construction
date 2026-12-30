@@ -75,11 +75,9 @@ gridRows.addEventListener("click", (event) => {
 });
 wireDots(gridRows, document.getElementById("lgr-tip"), () => gridItems);
 
-function show() {
-  loadLounges().then((ok) => {
-    if (ok) renderGrid();
-    else gridRows.textContent = "The lounge data could not be loaded.";
-  });
+async function show() {
+  if (await loadLounges()) renderGrid();
+  else gridRows.textContent = "The lounge data could not be loaded.";
 }
 
 function focus(code) {

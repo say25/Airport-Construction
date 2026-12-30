@@ -120,6 +120,18 @@ alike:
   positions its marks in `onLayout`. Do not set up a projection or zoom in a view.
 - D3 is for scales, geography, and SVG marks. Lists, panels, and controls are HTML.
 
+### Asynchronous code
+
+- Use `async` functions and `await`. Do not chain `.then()` or `.catch()`; handle failures
+  with `try`/`catch`.
+- Run independent requests together with `await Promise.all([...])`.
+- To load something only once, store the promise and hand the same one to every caller:
+  `ready ??= fetchAll(); return ready;`. The function that makes the promise is still `async`.
+- A function that can fail in a way the caller should show, not crash on, resolves to `false`
+  and logs the error (`tryLoad`). The caller checks the result and writes the message.
+- `app.js` may use top-level `await`; other modules must not, since it would delay every
+  module that imports them.
+
 ### Formatting
 
 - Two-space indent, double quotes, semicolons, trailing commas in multi-line lists.

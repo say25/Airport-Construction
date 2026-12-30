@@ -47,9 +47,19 @@ async function fetchAll() {
 
 }
 
+async function tryFetchAll() {
+  try {
+    await fetchAll();
+    return true;
+  } catch (err) {
+    console.error(err);
+    return false;
+  }
+}
+
 /** Loads the data once; resolves to false when it could not be loaded. */
 function load() {
-  if (!ready) ready = fetchAll().then(() => true, (err) => { console.error(err); return false; });
+  ready ??= tryFetchAll();
   return ready;
 }
 

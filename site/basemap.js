@@ -3,19 +3,22 @@
 import { getJson } from "./shared.js";
 let shapes = null;
 
+async function fetchShapes() {
+  const [us, world] = await Promise.all([getJson("states-10m.json"), getJson("countries-50m.json")]);
+  return {
+    countries: topojson.feature(world, world.objects.countries).features.filter((feature) => {
+      const [lon, lat] = d3.geoCentroid(feature);
+      return lon > -170 && lon < -50 && lat > 5;
+    }),
+    nation: topojson.feature(us, us.objects.nation),
+    states: topojson.mesh(us, us.objects.states, (left, right) => left !== right),
+    graticule: d3.geoGraticule().extent([[-180, 0], [-40, 85]]).step([10, 10])(),
+  };
+}
+
 /** Loads the map shapes once for all maps. */
 function loadShapes() {
-  if (!shapes) {
-    shapes = Promise.all([getJson("states-10m.json"), getJson("countries-50m.json")]).then(([us, world]) => ({
-      countries: topojson.feature(world, world.objects.countries).features.filter((feature) => {
-        const [lon, lat] = d3.geoCentroid(feature);
-        return lon > -170 && lon < -50 && lat > 5;
-      }),
-      nation: topojson.feature(us, us.objects.nation),
-      states: topojson.mesh(us, us.objects.states, (left, right) => left !== right),
-      graticule: d3.geoGraticule().extent([[-180, 0], [-40, 85]]).step([10, 10])(),
-    }));
-  }
+  shapes ??= fetchShapes();
   return shapes;
 }
 
@@ -46,6 +49,17 @@ function create({ svg: selector, tooltip: tooltipId, zoomButtons, onZoom, onLayo
   document.getElementById(zoomButtons + "-out").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.8));
   document.getElementById(zoomButtons + "-reset").addEventListener("click", () => svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity));
 
+  async function draw() {
+    const geo = await loadShapes();
+    gBase.append("path").attr("class", "graticule").datum(geo.graticule);
+    gBase.selectAll("path.country").data(geo.countries).join("path")
+      .attr("class", (country) => "country" + (country.id === "840" ? " us" : ""));
+    // The world shapes are coarse along the coast; the finer US outline keeps coastal airports on land.
+    gBase.append("path").attr("class", "country us").datum(geo.nation);
+    gBase.append("path").attr("class", "states").datum(geo.states);
+    new ResizeObserver(layout).observe(svg.node());
+  }
+
   function layout() {
     const box = svg.node().getBoundingClientRect();
     if (!box.width || !box.height || gBase.selectAll("path").empty()) return;
@@ -64,17 +78,7 @@ function create({ svg: selector, tooltip: tooltipId, zoomButtons, onZoom, onLayo
     layer: () => root.append("g"),
     /** Draws the base map once; the view lays out after this resolves. */
     load() {
-      if (!drawn) {
-        drawn = loadShapes().then((geo) => {
-          gBase.append("path").attr("class", "graticule").datum(geo.graticule);
-          gBase.selectAll("path.country").data(geo.countries).join("path")
-            .attr("class", (country) => "country" + (country.id === "840" ? " us" : ""));
-          // The world shapes are coarse along the coast; the finer US outline keeps coastal airports on land.
-          gBase.append("path").attr("class", "country us").datum(geo.nation);
-          gBase.append("path").attr("class", "states").datum(geo.states);
-          new ResizeObserver(layout).observe(svg.node());
-        });
-      }
+      drawn ??= draw();
       return drawn;
     },
     layout,

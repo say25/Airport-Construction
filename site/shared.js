@@ -18,14 +18,17 @@ const host = (url) => { try { return new URL(url).hostname.replace(/^www\./, "")
 const pax = (airport) => (airport.e25 * 2) / 1e6;
 
 /** Fetches one of the site's data files. */
-const getJson = (file) => fetch("data/" + file).then((response) => { if (!response.ok) throw new Error(file + " " + response.status); return response.json(); });
+async function getJson(file) {
+  const response = await fetch("data/" + file);
+  if (!response.ok) throw new Error(file + " " + response.status);
+  return response.json();
+}
 
 async function load() {
   const [list, projects, grants, shareDoc] = await Promise.all([
-    getJson("airports.json"), getJson("projects.json"), getJson("grants.json"),
-    getJson("shares.json").catch(() => null),
+    getJson("airports.json"), getJson("projects.json"), getJson("grants.json"), getJson("shares.json"),
   ]);
-  if (shareDoc) Object.assign(shares, shareDoc);
+  Object.assign(shares, shareDoc);
 
   const projectsByCode = new Map(projects.map((entry) => [entry.iata, entry]));
   const grantByCode = new Map(grants.map((grant) => [grant.iata, grant]));
