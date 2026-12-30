@@ -5,21 +5,28 @@ import { AIRLINE_CODES, HUB_LABELS, getAirlineColor } from "./constants.js";
 import { airports, byCode, shares, escapeHtml, formatInteger, formatPassengers, formatShare, getPassengers, renderChip, renderClearChip } from "./shared.js";
 
 const saved = Filters.saved("passengers");
+// Segments stack in this order in every bar, so an airline keeps its place and color from airport to airport.
+const SPLIT_AIRLINES = Object.keys(AIRLINE_CODES);
+const OTHER_CARRIERS = "Other carriers";
 const state = {
   hub: typeof saved.hub === "string" ? saved.hub : "all",
   scale: typeof saved.scale === "string" ? saved.scale : "linear",
   split: saved.split ?? true,
+  hiddenCarriers: Filters.set(saved.hiddenCarriers, [...SPLIT_AIRLINES, OTHER_CARRIERS], []),
   focus: null,
 };
-Filters.register("passengers", () => ({ hub: state.hub, scale: state.scale, split: state.split }));
+Filters.register("passengers", () => ({ hub: state.hub, scale: state.scale, split: state.split, hiddenCarriers: [...state.hiddenCarriers] }));
 
 const HUB_FILTERS = [["all", "All airports"], ["L", "Large hubs"], ["M", "Medium hubs"], ["S", "Small hubs"], ["other", "Nonhub and other"]];
 // The log axis starts at 1,000 passengers; the few airports below that sit on the baseline.
 const LOG_FLOOR = 0.001;
-// Segments stack in this order in every bar, so an airline keeps its place and color from airport to airport.
-const SPLIT_AIRLINES = Object.keys(AIRLINE_CODES);
-const OTHER_CARRIERS = "Other carriers";
 const OTHER_COLOR = "#5a6885";
+// Regionals that fly for several airlines, which the source reports under their own name without saying for whom.
+// Here each one's passengers go to its largest partner at the airport, or stay with other carriers where no partner is listed.
+const SHARED_REGIONALS = {
+  SkyWest: ["United", "Delta", "American", "Alaska"],
+  "Republic Airline": ["American", "Delta", "United"],
+};
 // Stacked lengths only add up on a linear axis, so the split is not drawn on the log scale.
 const isSplit = () => state.split && state.scale === "linear";
 const bars = document.getElementById("bars");
@@ -41,18 +48,33 @@ function getSegments(airport) {
   const total = getPassengers(airport);
   const rows = shares.airports[airport.iata];
   if (!rows) {
-    return [{ carrier: "No airline breakdown", color: OTHER_COLOR, share: null, passengers: total }];
+    return [{ carrier: OTHER_CARRIERS, color: OTHER_COLOR, share: null, passengers: total }];
   }
   const whole = d3.sum(rows, (row) => row.share) || 1;
   const shareByCarrier = new Map(rows.map((row) => [row.carrier, row.share]));
+  const assignedByCarrier = new Map();
+  for (const [regional, partners] of Object.entries(SHARED_REGIONALS)) {
+    const partner = d3.greatest(partners.filter((name) => shareByCarrier.has(name)), (name) => shareByCarrier.get(name));
+    if (partner && shareByCarrier.has(regional)) {
+      const share = shareByCarrier.get(regional);
+      shareByCarrier.set(partner, shareByCarrier.get(partner) + share);
+      shareByCarrier.delete(regional);
+      assignedByCarrier.set(partner, [...(assignedByCarrier.get(partner) || []), { carrier: regional, share: share / whole * 100 }]);
+    }
+  }
   const segments = SPLIT_AIRLINES.filter((carrier) => shareByCarrier.has(carrier))
-    .map((carrier) => ({ carrier, color: getAirlineColor(carrier), share: shareByCarrier.get(carrier) }));
+    .map((carrier) => ({ carrier, color: getAirlineColor(carrier), share: shareByCarrier.get(carrier), assigned: assignedByCarrier.get(carrier) }));
   const rest = whole - d3.sum(segments, (segment) => segment.share);
   if (rest > 0.005) {
     segments.push({ carrier: OTHER_CARRIERS, color: OTHER_COLOR, share: rest });
   }
   return segments.map((segment) => ({ ...segment, share: segment.share / whole * 100, passengers: total * segment.share / whole }));
 }
+
+const getShownSegments = (airport) => getSegments(airport).filter((segment) => !state.hiddenCarriers.has(segment.carrier));
+
+/** The height of an airport's bar: all its passengers, or only those on the carriers left switched on when the bars are split. */
+const getBarPassengers = (airport) => (isSplit() ? d3.sum(getShownSegments(airport), (segment) => segment.passengers) : getPassengers(airport));
 
 function renderLegend(rows) {
   if (!isSplit()) {
@@ -61,7 +83,13 @@ function renderLegend(rows) {
   const present = new Set(rows.flatMap((airport) => getSegments(airport).map((segment) => segment.carrier)));
   const entries = SPLIT_AIRLINES.filter((carrier) => present.has(carrier)).map((carrier) => [carrier, getAirlineColor(carrier)]);
   entries.push([OTHER_CARRIERS, OTHER_COLOR]);
-  return entries.map(([carrier, color]) => `<span><i class="vswatch" style="background:${color}"></i>${escapeHtml(carrier)}</span>`).join("");
+  const actions = `
+    <button type="button" class="chip" data-carriers="all">Select all</button>
+    <button type="button" class="chip" data-carriers="none">Clear all</button>`;
+  return actions + entries.map(([carrier, color]) => `
+    <button type="button" class="vlegend" data-carrier="${escapeHtml(carrier)}" aria-pressed="${!state.hiddenCarriers.has(carrier)}" title="Show or hide ${escapeHtml(carrier)}">
+      <i class="vswatch" style="--c:${color}"></i>${escapeHtml(carrier)}
+    </button>`).join("");
 }
 
 /** The chart's size and scales for the rows it will draw. */
@@ -71,7 +99,7 @@ function getLayout(rows) {
   const margin = { top: 14, right: 10, bottom: 46, left: 54 };
   const count = rows.length;
   const xScale = d3.scaleBand().domain(d3.range(count)).range([margin.left, width - margin.right]).paddingInner(count <= 90 ? 0.22 : 0);
-  const top = d3.max(rows, getPassengers) || 1;
+  const top = d3.max(rows, getBarPassengers) || 1;
   const log = state.scale === "log";
   const yScale = log
     ? d3.scaleLog().domain([LOG_FLOOR, top]).range([height - margin.bottom, margin.top]).nice().clamp(true)
@@ -103,11 +131,12 @@ function renderBars({ rows, xScale, yScale, log, base, barWidth, cornerRadius })
 function renderStacks({ rows, xScale, yScale, base, barWidth }) {
   const gap = barWidth >= 8 ? 2 : 0;
   return rows.map((airport, index) => {
-    const full = base - yScale(getPassengers(airport));
+    const shown = getShownSegments(airport);
+    const full = base - yScale(d3.sum(shown, (segment) => segment.passengers));
     // Bars shorter than a pixel are stretched to one so the smallest airports still show.
-    const stretch = Math.max(1, full) / (full || 1);
+    const stretch = full > 0 ? Math.max(1, full) / full : 1;
     let top = base;
-    const segments = getSegments(airport).map((segment) => {
+    const segments = shown.map((segment) => {
       const height = (base - yScale(segment.passengers)) * stretch;
       top -= height;
       return `<rect x="${xScale(index)}" y="${top}" width="${barWidth}" height="${Math.max(0, height - gap)}" fill="${segment.color}"></rect>`;
@@ -192,11 +221,14 @@ function renderBreakdown(airport) {
   const isOther = (segment) => segment.carrier === OTHER_CARRIERS;
   const ordered = segments.slice().sort((left, right) => isOther(left) - isOther(right) || right.share - left.share);
   const rows = ordered.map((segment) => `
-      <i class="vswatch" style="background:${segment.color}"></i>
+      <i class="vswatch" style="--c:${segment.color}"></i>
       <span>${escapeHtml(segment.carrier)}</span>
       <b>${formatShare(segment.share)}</b>
       <span>${formatPassengers(segment.passengers)}</span>`);
-  return `<div class="vtip-rows">${rows.join("")}</div>`;
+  const assigned = segments.flatMap((segment) => (segment.assigned || []).map((part) =>
+    `${escapeHtml(segment.carrier)} includes ${formatShare(part.share)} flown by ${escapeHtml(part.carrier)}, assigned to its largest partner here`));
+  const note = assigned.length ? `<span class="vtip-note">${assigned.join("<br>")}</span>` : "";
+  return `<div class="vtip-rows">${rows.join("")}${note}</div>`;
 }
 
 function getBarAt(event) {
@@ -224,6 +256,18 @@ document.getElementById("hub-filter").addEventListener("click", (event) => {
     state.focus = null;
   } else {
     return;
+  }
+  renderChart();
+});
+document.getElementById("chart-legend").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) {
+    return;
+  }
+  if (button.dataset.carriers) {
+    state.hiddenCarriers = new Set(button.dataset.carriers === "none" ? [...SPLIT_AIRLINES, OTHER_CARRIERS] : []);
+  } else if (!state.hiddenCarriers.delete(button.dataset.carrier)) {
+    state.hiddenCarriers.add(button.dataset.carrier);
   }
   renderChart();
 });

@@ -294,9 +294,14 @@ button, input { font: inherit; color: inherit; }
 .vchart .hit { fill: transparent; }
 .vstack.on rect { filter: brightness(1.4); }
 .vstack.found rect { stroke: var(--warn); stroke-width: 1; }
-.vswatch { display: block; flex: none; width: 10px; height: 10px; border-radius: 2px; }
+.vswatch { display: block; flex: none; width: 10px; height: 10px; border-radius: 2px; background: var(--c); border: 1.5px solid var(--c); }
+.vlegend { display: flex; align-items: center; gap: 6px; padding: 2px 0; border: 0; background: none; color: var(--text); font: inherit; cursor: pointer; }
+.vlegend:hover { text-decoration: underline; }
+.vlegend[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+.vlegend[aria-pressed="false"] .vswatch { background: none; }
 .tl-legend:empty { display: none; }
 .vtip-rows { display: grid; grid-template-columns: auto 1fr auto auto; gap: 2px 8px; align-items: center; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.vtip-rows span.vtip-note:last-child { grid-column: 1 / -1; margin-top: 4px; font-family: inherit; text-align: left; max-width: 34ch; }
 .vtip-rows b { font: 500 12px var(--font-mono); color: var(--text); text-align: right; }
 .vtip-rows span:last-child, .vtip-rows span:nth-child(4n) { font-family: var(--font-mono); text-align: right; }
 @media (max-width: 860px) {
@@ -473,6 +478,7 @@ button.ltl-dot:hover { outline: 2px solid var(--text); outline-offset: 1px; }
   .checks label { padding: 8px 6px; }
   .fold > summary { padding: 8px 0; margin: 12px 0 0; }
   .fold-legend { padding: 8px 0; }
+  .vlegend { padding: 8px 2px; }
   .checks input, .legend-toggle input { width: 18px; height: 18px; }
   .timeline input { height: 28px; }
   .tl-row { height: 32px; }
