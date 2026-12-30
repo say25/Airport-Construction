@@ -1,5 +1,7 @@
 /* global d3 */
-// Formatters and the airport data that the views share.
+// Formatters, small HTML pieces, and the airport data that the views share.
+import { getAirlineColor } from "./constants.js";
+
 // Filled in place by load(), so views can hold on to these from the start.
 const airports = [];   // busiest first
 const byCode = new Map();
@@ -22,6 +24,37 @@ const getHost = (url) => {
 
 /** Annual passengers in millions. FAA counts boardings, so total passengers are about twice that. */
 const getPassengers = (airport) => (airport.e25 * 2) / 1e6;
+
+const formatShare = (value) => value.toFixed(1) + "%";
+
+/** A toggle chip. The value and label go into the page as given, so escape them first if they come from data. */
+const renderChip = (attribute, value, label, pressed) =>
+  `<button type="button" class="chip" data-${attribute}="${value}" aria-pressed="${pressed}">${label}</button>`;
+
+/** The chip that shows a view is narrowed to one airport, and clears that when pressed. */
+const renderClearChip = (label, description) =>
+  `<span class="chip-gap"></span><button type="button" class="chip" data-clear aria-pressed="true" aria-label="${description}">${label} ✕</button>`;
+
+const renderTile = (value, label) => `<div class="tile"><b>${value}</b><span>${label}</span></div>`;
+
+function renderAirportHead(airport, extra = "") {
+  return `<div class="airport-head">
+      <span class="iata">${escapeHtml(airport.iata)}</span>
+      <div><h2>${escapeHtml(airport.name)}</h2><div class="meta">${escapeHtml(airport.city)}, ${escapeHtml(airport.st)}${extra}</div></div>
+    </div>`;
+}
+
+const renderSourceLink = (url, prefix = "") =>
+  `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${prefix}${escapeHtml(getHost(url))}</a>`;
+
+/** Bars for an airport's passenger share by carrier, scaled to the largest share. */
+function renderShareBars(rows) {
+  const top = Math.max(...rows.map((row) => row.share));
+  return `<div class="hub-shares">${rows.map((row) => `
+      <span class="name">${escapeHtml(row.carrier)}</span>
+      <span class="bar"><i style="width:${(row.share / top * 100).toFixed(1)}%;background:${getAirlineColor(row.carrier) || "var(--muted)"}"></i></span>
+      <span class="num">${formatShare(row.share)}</span>`).join("")}</div>`;
+}
 
 /** Fetches one of the site's data files. */
 async function getJson(file) {
@@ -69,5 +102,7 @@ async function load() {
 
 export {
   airports, byCode, shares, load, getJson,
-  escapeHtml, getSafeUrl, formatInteger, formatMillions, formatPassengers, formatPercent, formatMoney, getHost, getPassengers,
+  escapeHtml, getSafeUrl, getHost, getPassengers,
+  formatInteger, formatMillions, formatPassengers, formatPercent, formatMoney, formatShare,
+  renderChip, renderClearChip, renderTile, renderAirportHead, renderSourceLink, renderShareBars,
 };

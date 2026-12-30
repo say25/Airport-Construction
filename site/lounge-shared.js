@@ -1,7 +1,7 @@
 /* global d3 */
 // Lounge data and the pieces the lounge map, lounge timeline and lounges-by-airport views share.
 import * as Filters from "./filters.js";
-import { escapeHtml, formatInteger, getJson } from "./shared.js";
+import { escapeHtml, formatInteger, getJson, renderChip } from "./shared.js";
 
 const LAST_YEAR = 2030;
 const TODAY_YEAR = Math.min(new Date().getFullYear(), LAST_YEAR);
@@ -74,19 +74,20 @@ function load() {
   return ready;
 }
 
-/** One row of chips per provider type: the first chip switches the whole type, the rest one provider each. */
-function renderProviderChips() {
-  return GROUPS.map(([kind, label]) => {
-    const list = providers.filter((provider) => provider.kind === kind);
-    if (!list.length) {
-      return "";
-    }
-    const on = list.filter((provider) => shown.has(provider.name)).length;
-    return `<span class="chip-break"></span>
-      <button type="button" class="chip chip-group" data-kind="${kind}" aria-pressed="${on === list.length ? "true" : on ? "mixed" : "false"}" title="Show or hide all ${label.toLowerCase()}">${label}</button>` +
-      list.map((provider) => `<button type="button" class="chip" data-provider="${escapeHtml(provider.name)}" aria-pressed="${shown.has(provider.name)}">${escapeHtml(provider.name)}</button>`).join("");
-  }).join("");
+function renderProviderGroup([kind, label]) {
+  const list = providers.filter((provider) => provider.kind === kind);
+  if (!list.length) {
+    return "";
+  }
+  const on = list.filter((provider) => shown.has(provider.name)).length;
+  const pressed = on === list.length ? "true" : on ? "mixed" : "false";
+  return `<span class="chip-break"></span>
+      <button type="button" class="chip chip-group" data-kind="${kind}" aria-pressed="${pressed}" title="Show or hide all ${label.toLowerCase()}">${label}</button>` +
+    list.map((provider) => renderChip("provider", escapeHtml(provider.name), escapeHtml(provider.name), shown.has(provider.name))).join("");
 }
+
+/** One row of chips per provider type: the first chip switches the whole type, the rest one provider each. */
+const renderProviderChips = () => GROUPS.map(renderProviderGroup).join("");
 
 function toggleProviders(button) {
   if (button.dataset.provider) {
@@ -117,8 +118,14 @@ const compareBySize = (left, right) => (right.lounge.sqft || 0) - (left.lounge.s
 
 function renderDot({ airport, lounge, index }) {
   const size = lounge.sqft ? Math.round(dotSize(lounge.sqft)) : 10;
-  return `<button type="button" class="ltl-dot ${lounge.status === "open" ? "open" : "planned"}${lounge.sqft ? "" : " no-size"}" data-i="${index}" style="width:${size}px;height:${size}px" aria-label="${escapeHtml(`${lounge.provider} ${lounge.name}, ${airport.iata}`)}"></button>`;
+  const classes = `ltl-dot ${lounge.status === "open" ? "open" : "planned"}${lounge.sqft ? "" : " no-size"}`;
+  const label = escapeHtml(`${lounge.provider} ${lounge.name}, ${airport.iata}`);
+  return `<button type="button" class="${classes}" data-i="${index}" style="width:${size}px;height:${size}px" aria-label="${label}"></button>`;
 }
+
+/** One grid cell: its lounges as dots, largest first. */
+const renderCell = (items = [], className = "") =>
+  `<span class="ltl-cell${className}">${items.sort(compareBySize).map(renderDot).join("")}</span>`;
 
 /** Dots in a grid open their airport on the lounge map and show a tooltip on hover. */
 function wireDots(rows, tooltip, items) {
@@ -163,5 +170,5 @@ function takePending() {
 
 export {
   LAST_YEAR, TODAY_YEAR, GROUPS, airports, byCode, providers, shown, load, getYear,
-  renderProviderChips, toggleProviders, compareBySize, renderDot, wireDots, has, takePending,
+  renderProviderChips, toggleProviders, renderCell, wireDots, has, takePending,
 };

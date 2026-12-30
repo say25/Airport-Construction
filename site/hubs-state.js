@@ -1,6 +1,6 @@
 // Airline hub data and the filter state shared by the hub map and its panel.
 import * as Filters from "./filters.js";
-import { getJson } from "./shared.js";
+import { formatShare, getJson } from "./shared.js";
 
 const saved = Filters.saved("hubs");
 const state = { airlines: new Set(), selected: null, pies: saved.pies === true };
@@ -11,7 +11,6 @@ const shares = { period: "", source: "", airports: {} };
 
 const getShownEntries = (airport) => airport.entries.filter((entry) => state.airlines.has(entry.code));
 
-const formatShare = (value) => value.toFixed(1) + "%";
 /** The airline's share of the airport's passengers, as short text, or "" where the source has none. */
 function getShareText(entry) {
   if (entry.share != null) {
@@ -49,4 +48,4 @@ async function load() {
   Filters.register("hubs", () => ({ airlines: [...state.airlines], pies: state.pies }));
 }
 
-export { state, airlines, airports, byCode, shares, load, getShownEntries, formatShare, getShareText };
+export { state, airlines, airports, byCode, shares, load, getShownEntries, getShareText };

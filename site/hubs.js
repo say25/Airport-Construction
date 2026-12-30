@@ -2,8 +2,8 @@
 // Airline hub map: one badge per airline at each airport it uses as a hub or focus city.
 import * as Basemap from "./basemap.js";
 import { AIRLINE_COLORS, getAirlineColor } from "./constants.js";
-import { escapeHtml } from "./shared.js";
-import { state, airlines, airports, byCode, shares, load as loadHubs, getShownEntries, formatShare, getShareText } from "./hubs-state.js";
+import { escapeHtml, formatShare } from "./shared.js";
+import { state, airlines, airports, byCode, shares, load as loadHubs, getShownEntries, getShareText } from "./hubs-state.js";
 import { panel, renderPanel } from "./hubs-panel.js";
 
 const BADGE = { width: 20, height: 13, gap: 2 };

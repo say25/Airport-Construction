@@ -15,6 +15,19 @@ let view = "map";
 
 const search = document.getElementById("airport-search");
 const results = document.getElementById("search-results");
+const renderHit = (airport) =>
+  `<li><button type="button" data-code="${escapeHtml(airport.iata)}"><span class="code">${escapeHtml(airport.iata)}</span><span>${escapeHtml(airport.name)}, ${escapeHtml(airport.st)}</span></button></li>`;
+
+function getNoResultsText() {
+  if (view === "hubs") {
+    return "No hub airport found";
+  }
+  if (view.startsWith("lounge")) {
+    return "No airport with lounges found";
+  }
+  return view === "timeline" ? "No airport with dated projects found" : "No airport found";
+}
+
 function runSearch() {
   const query = search.value.trim().toLowerCase();
   if (!query) {
@@ -31,8 +44,8 @@ function runSearch() {
     .sort((left, right) => (right.iata.toLowerCase() === query) - (left.iata.toLowerCase() === query))
     .slice(0, 8);
   results.innerHTML = hits.length
-    ? hits.map((airport) => `<li><button type="button" data-code="${escapeHtml(airport.iata)}"><span class="code">${escapeHtml(airport.iata)}</span><span>${escapeHtml(airport.name)}, ${escapeHtml(airport.st)}</span></button></li>`).join("")
-    : `<li class="muted" style="padding:6px 8px">${view === "hubs" ? "No hub airport found" : lounge ? "No airport with lounges found" : view === "timeline" ? "No airport with dated projects found" : "No airport found"}</li>`;
+    ? hits.map(renderHit).join("")
+    : `<li class="muted" style="padding:6px 8px">${getNoResultsText()}</li>`;
   results.hidden = false;
 }
 search.addEventListener("input", runSearch);

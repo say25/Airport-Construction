@@ -82,7 +82,7 @@ Put the unit in the name when a number has one: `cost_usd_m`, `passengers_k`, `s
 |---|---|
 | A constant used by more than one view | `constants.js` |
 | A constant used by one view | at the top of that view's file |
-| Formatters, escaping, the data-file loader, shared airport data | `shared.js` |
+| Formatters, escaping, small shared HTML pieces, the data-file loader, shared airport data | `shared.js` |
 | Map setup, zoom, tooltip | `basemap.js` |
 | Saving and restoring filters | `filters.js` |
 | Search, menu, routing | `app.js` |
@@ -117,6 +117,11 @@ alike:
 
 - HTML is built as template strings and assigned with `innerHTML`. A `render` function returns
   a string unless its job is to update one element.
+- Keep each template to one level. When a template would hold a `.map(...)` with its own
+  markup, or a conditional that is more than a short phrase, move that piece into its own
+  `render` function and call it: `${entries.map(renderEntry).join("")}`.
+- Reuse the shared pieces in `shared.js` before writing markup again: `renderChip`,
+  `renderClearChip`, `renderTile`, `renderAirportHead`, `renderSourceLink`, `renderShareBars`.
 - **Escape every value that comes from data** with the escaping helper before it goes into
   HTML, including attributes. Pass links through the URL check and skip the link if it fails.
 - Listen on a container and find the target with `event.target.closest(...)`. Carry what the
