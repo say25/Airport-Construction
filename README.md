@@ -49,6 +49,8 @@ separate projects.
   - `lounge-timeline.js` — lounge timeline
   - `lounge-airports.js` — lounges by airport
   - `hubs.js` — airline hub map
+  - `hubs-panel.js` — the hub map's side panel
+  - `hubs-state.js` — hub data and airline filter state
   - `data/airports.json` — 516 airports with coordinates and FAA boardings (2019, 2024, 2025)
   - `data/projects.json` — projects, start and opening years, costs, gate counts, and
     design-capacity figures per airport

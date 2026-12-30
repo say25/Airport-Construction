@@ -209,6 +209,5 @@ alike:
 
 These predate the guide. Fix them when you are next in the file; do not copy them.
 
-- `hubs.js` still holds its panel and map in one file.
 - A few short local names remain where a slider position is read or saved: `pos` in `map.js`
   and `lounge-map.js`. The saved filter key is also `pos`, so renaming it drops saved values.
