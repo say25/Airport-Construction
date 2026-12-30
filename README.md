@@ -33,8 +33,16 @@ separate projects.
 
 - `site/` — the page itself. Plain HTML, CSS, and JavaScript; no build step.
   - `index.html`, `styles.css`
-  - `app.js` — construction map, construction timeline, passenger chart, menu, and routing
-  - `lounges.js` — lounge map, lounge timeline, and lounges by airport
+  - `app.js` — search, menu, and routing between the views
+  - `shared.js` — constants, formatters, and the airport data the construction views share
+  - `filters.js` — keeps filter choices for the browser session
+  - `map.js` — construction map and its airport panel
+  - `timeline.js` — construction timeline
+  - `passengers.js` — passenger chart
+  - `lounge-shared.js` — lounge data and the pieces the three lounge views share
+  - `lounge-map.js` — lounge map and its airport panel
+  - `lounge-timeline.js` — lounge timeline
+  - `lounge-airports.js` — lounges by airport
   - `hubs.js` — airline hub map
   - `data/airports.json` — 516 airports with coordinates and FAA boardings (2019, 2024, 2025)
   - `data/projects.json` — projects, start and opening years, costs, gate counts, and
