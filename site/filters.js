@@ -13,13 +13,15 @@ function save() {
 for (const type of ["click", "change", "input"]) document.addEventListener(type, save);
 
 /** What a view saved earlier in this session, or an empty object. */
-export const saved = (name) => store[name] || {};
+const saved = (name) => store[name] || {};
 
-export function register(name, snapshot) {
+function register(name, snapshot) {
   snapshots[name] = snapshot;
 }
 
 /** A saved list as a Set, keeping only values that still exist; the fallback when nothing was saved. */
-export const set = (list, known, fallback) => (Array.isArray(list) ? new Set(list.filter((value) => known.includes(value))) : new Set(fallback));
+const set = (list, known, fallback) => (Array.isArray(list) ? new Set(list.filter((value) => known.includes(value))) : new Set(fallback));
 
-export const pick = (value, options, fallback) => (options.includes(value) ? value : fallback);
+const pick = (value, options, fallback) => (options.includes(value) ? value : fallback);
+
+export { saved, register, set, pick };

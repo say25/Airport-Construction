@@ -2,7 +2,7 @@
 // Airline hub map: one badge per airline at each airport it uses as a hub or focus city.
 import * as Filters from "./filters.js";
 import * as Basemap from "./basemap.js";
-import { AIRLINE_COLORS, airlineColor } from "./constants.js";
+import { AIRLINE_COLORS, getAirlineColor } from "./constants.js";
 import { esc, getJson } from "./shared.js";
 
 const BADGE = { width: 20, height: 13, gap: 2 };
@@ -82,7 +82,7 @@ const pieArc = d3.arc().innerRadius(0).outerRadius(PIE_RADIUS);
 const pieSlices = d3.pie().sort(null).value((row) => row.share);
 function sliceColor(carrier) {
   if (carrier === "Other") return "#2b3650";
-  return airlineColor(carrier) || "#8793ab";
+  return getAirlineColor(carrier) || "#8793ab";
 }
 
 /**
@@ -209,7 +209,7 @@ function renderCarriers(airport) {
   return `<h3>Passenger share by carrier</h3>
     <div class="hub-shares">${rows.map((row) => `
       <span class="name">${esc(row.carrier)}</span>
-      <span class="bar"><i style="width:${(row.share / top * 100).toFixed(1)}%;background:${airlineColor(row.carrier) || "var(--muted)"}"></i></span>
+      <span class="bar"><i style="width:${(row.share / top * 100).toFixed(1)}%;background:${getAirlineColor(row.carrier) || "var(--muted)"}"></i></span>
       <span class="num">${pct(row.share)}</span>`).join("")}</div>
     <p class="muted small">${esc(shares.period)}. Regional airlines count toward the airline they fly for. SkyWest flies for several, so it is assigned to the hub airline where one dominates and shown under its own name elsewhere.</p>`;
 }

@@ -13,4 +13,4 @@ export const AIRLINE_COLORS = { AA: "#e5484d", DL: "#9a6cf0", UA: "#3d85f0", WN:
 const AIRLINE_CODES = { American: "AA", Delta: "DL", United: "UA", Southwest: "WN", Alaska: "AS", JetBlue: "B6", Hawaiian: "HA", Frontier: "F9", Allegiant: "G4" };
 
 /** The brand color for an airline name as the share data spells it, or undefined for any other carrier. */
-export const airlineColor = (name) => AIRLINE_COLORS[AIRLINE_CODES[name]];
+export const getAirlineColor = (name) => AIRLINE_COLORS[AIRLINE_CODES[name]];
