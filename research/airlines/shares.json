@@ -2,8 +2,33 @@
   "source": "https://www.transtats.bts.gov/airports.asp?20=E",
   "period": "October 2025 - September 2026",
   "retrieved": "2026-12-30",
-  "note": "BTS airport snapshot, carrier shares of enplaned passengers (thousands, arriving and departing, US flights only). The site lists the five largest operating carriers; regional affiliates are reported under their own names. BNA had no carrier table on the site.",
+  "note": "BTS airport snapshot, carrier shares of enplaned passengers (thousands, arriving and departing, US flights only). The site lists the five largest operating carriers; regional affiliates are reported under their own names. BNA has no carrier table on the site, so its rows come from the BTS-sourced table on Wikipedia for the same period.",
+  "airport_sources": {"BNA": "https://en.wikipedia.org/wiki/Nashville_International_Airport#Airline_market_share"},
   "airports": {
+    "CLE": [
+      {"carrier": "United", "passengers_k": 2235, "share": 23.83},
+      {"carrier": "Frontier", "passengers_k": 2009, "share": 21.42},
+      {"carrier": "Southwest", "passengers_k": 1247, "share": 13.3},
+      {"carrier": "American", "passengers_k": 1043, "share": 11.12},
+      {"carrier": "Delta", "passengers_k": 886, "share": 9.44},
+      {"carrier": "Other", "passengers_k": 1959, "share": 20.89}
+    ],
+    "PIT": [
+      {"carrier": "Southwest", "passengers_k": 2480, "share": 27.02},
+      {"carrier": "American", "passengers_k": 1419, "share": 15.45},
+      {"carrier": "Republic Airline", "passengers_k": 1277, "share": 13.91},
+      {"carrier": "United", "passengers_k": 993, "share": 10.82},
+      {"carrier": "Delta", "passengers_k": 835, "share": 9.1},
+      {"carrier": "Other", "passengers_k": 2175, "share": 23.69}
+    ],
+    "BNA": [
+      {"carrier": "Southwest", "passengers_k": 15534, "share": 58.5},
+      {"carrier": "American", "passengers_k": 3348, "share": 12.6},
+      {"carrier": "Delta", "passengers_k": 2984, "share": 11.2},
+      {"carrier": "United", "passengers_k": 1973, "share": 7.4},
+      {"carrier": "Allegiant", "passengers_k": 595, "share": 2.2},
+      {"carrier": "Other", "passengers_k": 2100, "share": 8.0}
+    ],
     "DFW": [
       {"carrier": "American", "passengers_k": 46582, "share": 66.96},
       {"carrier": "Envoy Air", "passengers_k": 7525, "share": 10.82},

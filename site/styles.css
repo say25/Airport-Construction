@@ -370,3 +370,6 @@ button.ltl-dot:hover { outline: 2px solid var(--text); outline-offset: 1px; }
 .hub-shares { display: grid; grid-template-columns: auto 1fr auto; gap: 5px 10px; align-items: center; font-size: 12.5px; }
 .hub-shares .bar { height: 8px; }
 .hub-shares .bar i { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; }
+.hub-pie path { stroke: var(--ink); stroke-width: .8; pointer-events: none; }
+.legend-toggle { display: flex; align-items: center; gap: 7px; margin-top: 8px; cursor: pointer; }
+.legend-toggle input { margin: 0; accent-color: var(--accent); }

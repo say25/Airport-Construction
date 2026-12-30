@@ -8,7 +8,8 @@ window.HubView = (function () {
   const COLORS = { AA: "#e5484d", DL: "#9a6cf0", UA: "#3d85f0", WN: "#f0b323", AS: "#00a99d", B6: "#5cc8ff", HA: "#e24d9c", F9: "#6cc24a", G4: "#f47b20" };
   const BADGE = { w: 20, h: 13, gap: 2 };
 
-  const state = { airlines: new Set(), selected: null };
+  const PIE_R = 13;
+  const state = { airlines: new Set(), selected: null, pies: false };
   let ready = null;
   let airlines = [];   // [{ airline, code, note, hubs }]
   let airports = [];   // airports with at least one hub entry, each with entries: [{ code, airline, role, label, note }]
@@ -111,16 +112,24 @@ window.HubView = (function () {
    * Where they would still overlap, the smaller airport's mark moves to the nearest free spot
    * and a leader line ties it back to the airport.
    */
+  const MARK_TOP = -BADGE.h / 2 - 14;
+  const pieArc = d3.arc().innerRadius(0).outerRadius(PIE_R);
+  const pieSlices = d3.pie().sort(null).value((r) => r.share);
+  function sliceColor(carrier) {
+    if (carrier === "Other") return "#2b3650";
+    const al = airlines.find((x) => x.airline === carrier);
+    return al ? COLORS[al.code] : "#8793ab";
+  }
+
   function place() {
     const s = 1 / Math.pow(zoomK, 0.85);
-    const top = -BADGE.h / 2 - 14;
-    const height = BADGE.h + 18;
     const taken = [];
     const free = (r) => taken.every((t) => r.x + r.w <= t.x || t.x + t.w <= r.x || r.y + r.h <= t.y || t.y + t.h <= r.y);
     const marks = gMarks.selectAll("g.hub-mark").filter((d) => shownAt(d).length);
     for (const d of marks.data().sort((x, y) => (y.e25 || 0) - (x.e25 || 0))) {
       const w = (d.w + 8) * s;
-      const h = height * s;
+      const h = (BADGE.h + 18 + d.pie) * s;
+      const top = MARK_TOP - d.pie;
       let spot = null;
       for (const [i, j] of SLOTS) {
         const r = { x: d.x - w / 2 + i * w * 0.55, y: d.y + top * s + j * h, w, h, i, j };
@@ -135,7 +144,7 @@ window.HubView = (function () {
     marks.select(".hub-leader")
       .attr("display", (d) => (d.ox || d.oy ? null : "none"))
       .attr("x1", (d) => -d.ox / s).attr("y1", (d) => -d.oy / s)
-      .attr("y2", (d) => (d.oy < 0 ? BADGE.h / 2 : d.oy > 0 ? top : 0));
+      .attr("y2", (d) => (d.oy < 0 ? BADGE.h / 2 : d.oy > 0 ? MARK_TOP - d.pie : 0));
     marks.select(".hub-anchor")
       .attr("display", (d) => (d.ox || d.oy ? null : "none"))
       .attr("cx", (d) => -d.ox / s).attr("cy", (d) => -d.oy / s);
@@ -149,13 +158,20 @@ window.HubView = (function () {
       .each(function (d) {
         const list = shownAt(d);
         const width = list.length * BADGE.w + (list.length - 1) * BADGE.gap;
+        const rows = state.pies ? shares.airports[d.iata] : null;
         const g = d3.select(this);
         g.selectAll("*").remove();
-        d.w = width;
+        d.pie = rows ? PIE_R * 2 + 4 : 0;
+        d.w = rows ? Math.max(width, PIE_R * 2) : width;
         g.append("line").attr("class", "hub-leader").attr("x2", 0);
         g.append("circle").attr("class", "hub-anchor").attr("r", 2.2);
         g.append("rect").attr("class", "hub-hit")
-          .attr("x", -width / 2 - 3).attr("y", -BADGE.h / 2 - 14).attr("width", width + 6).attr("height", BADGE.h + 17).attr("rx", 4);
+          .attr("x", -d.w / 2 - 3).attr("y", MARK_TOP - d.pie).attr("width", d.w + 6).attr("height", BADGE.h + 17 + d.pie).attr("rx", 4);
+        if (rows) {
+          g.append("g").attr("class", "hub-pie").attr("transform", `translate(0,${MARK_TOP - PIE_R - 2})`)
+            .selectAll("path").data(pieSlices(rows)).join("path")
+            .attr("d", pieArc).attr("fill", (sl) => sliceColor(sl.data.carrier));
+        }
         g.append("text").attr("class", "hub-code").attr("y", -BADGE.h / 2 - 4).attr("text-anchor", "middle").text(d.iata);
         list.forEach((e, i) => {
           const x = -width / 2 + i * (BADGE.w + BADGE.gap);
@@ -171,7 +187,9 @@ window.HubView = (function () {
 
   function showTip(ev, d) {
     tooltip.innerHTML = `<strong>${esc(d.iata)} · ${esc(d.name)}</strong>
-      <span>${shownAt(d).map((e) => `${esc(e.airline)}: ${esc(e.label.toLowerCase())}${shareText(e) ? ` · ${shareText(e)} of passengers` : ""}`).join("<br>")}</span>`;
+      <span>${state.pies && shares.airports[d.iata]
+        ? shares.airports[d.iata].map((r) => `${esc(r.carrier)}: ${pct(r.share)}`).join("<br>")
+        : shownAt(d).map((e) => `${esc(e.airline)}: ${esc(e.label.toLowerCase())}${shareText(e) ? ` · ${shareText(e)} of passengers` : ""}`).join("<br>")}</span>`;
     tooltip.hidden = false;
     const wrap = svg.node().getBoundingClientRect();
     tooltip.style.left = Math.min(ev.clientX - wrap.left + 14, wrap.width - tooltip.offsetWidth - 8) + "px";
@@ -184,7 +202,7 @@ window.HubView = (function () {
     return `<div class="sources">
       <p><b>Hubs:</b> a curated list from each airline's own description of its network, as of 2026. Airlines add and drop hubs, so treat it as a snapshot.</p>
       <p><b>Terms:</b> a filled badge is a hub or main base; an outlined badge is a secondary focus city. Southwest and JetBlue do not use the word hub, so operating bases (Southwest, Frontier, Allegiant) and JetBlue's focus cities are shown as hubs.</p>
-      <p><b>Passenger share:</b> each carrier's share of the airport's passengers on US flights, ${esc(shares.period)}, from the Bureau of Transportation Statistics. It lists the five largest carriers at each airport and counts regional partners separately, so an airline's full share is often higher.</p>
+      <p><b>Passenger share:</b> each carrier's share of the airport's passengers on US flights, ${esc(shares.period)}, from the Bureau of Transportation Statistics. It lists the five largest carriers at each airport. Regional airlines count toward the airline they fly for: Envoy to American, Endeavor to Delta, Horizon to Alaska, Mesa to United. SkyWest flies for several airlines and the source does not split it, so it is assigned to Delta at Detroit, Minneapolis and Salt Lake City, to United at Denver and San Francisco, and to American at Phoenix, and left separate at other airports.</p>
       <p><b>Not covered:</b> Spirit, Sun Country, Breeze, Avelo and regional carriers.</p>
     </div>`;
   }
@@ -226,7 +244,7 @@ window.HubView = (function () {
         <span class="name">${esc(r.carrier)}</span>
         <span class="bar"><i style="width:${(r.share / top * 100).toFixed(1)}%;background:${color(r.carrier)}"></i></span>
         <span class="num">${pct(r.share)}</span>`).join("")}</div>
-      <p class="muted small">${esc(shares.period)}. Carriers are listed as they operate, so regional partners appear under their own names.</p>`;
+      <p class="muted small">${esc(shares.period)}. Regional airlines count toward the airline they fly for. SkyWest flies for several, so it is assigned to the hub airline where one dominates and shown under its own name elsewhere.</p>`;
   }
 
   function detailHtml(a) {
@@ -245,7 +263,7 @@ window.HubView = (function () {
       <h3>Airlines</h3>
       ${list.map((e) => `<article class="project">
         <div class="project-head"><h4>${badgeHtml(e)} ${esc(e.airline)}</h4><span class="pill">${esc(e.label)}</span></div>
-        ${shareText(e) ? `<div class="facts"><span>Passenger share <b>${shareText(e)}</b></span>${e.regional ? `<span>plus <b>${pct(e.regional.share)}</b> on ${esc(e.regional.carriers.join(", "))}</span>` : ""}</div>` : ""}
+        ${shareText(e) ? `<div class="facts"><span>Passenger share <b>${shareText(e)}</b></span>${e.regional ? `<span>including ${e.regional.map((r) => `<b>${pct(r.share)}</b> on ${esc(r.carrier)}${r.assumed ? " (assigned)" : ""}`).join(", ")}</span>` : ""}</div>` : ""}
         ${e.note ? `<p>${esc(e.note)}</p>` : ""}
       </article>`).join("") || `<p class="muted">No selected airline has a hub here.</p>`}
       ${hidden ? `<p class="muted small">${hidden} other airline${hidden > 1 ? "s are" : " is"} hidden by the airline filter.</p>` : ""}
@@ -292,6 +310,10 @@ window.HubView = (function () {
     if (box.checked) state.airlines.add(box.dataset.airline); else state.airlines.delete(box.dataset.airline);
     paint();
     renderPanel(true);
+  });
+  document.getElementById("hub-pies").addEventListener("change", (ev) => {
+    state.pies = ev.currentTarget.checked;
+    paint();
   });
   document.getElementById("hub-zoom-in").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1.8));
   document.getElementById("hub-zoom-out").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1 / 1.8));

@@ -18,17 +18,46 @@ OWNED_REGIONALS = {
 }
 
 
+PARENT = {regional: airline for airline, names in OWNED_REGIONALS.items() for regional in names}
+PARENT["Mesa"] = "United"
+# SkyWest flies for several airlines and the source does not split it, so it is assigned to the
+# airline whose hub it feeds. Airports where no single partner dominates are left out on purpose.
+SKYWEST_PARTNER = {
+    "DTW": "Delta", "MSP": "Delta", "SLC": "Delta",
+    "DEN": "United", "SFO": "United",
+    "PHX": "American",
+}
+
+
+def by_brand(carriers, code):
+    """Folds regional carriers into the airline they fly for, largest first with Other last."""
+    rows = {}
+    for c in carriers:
+        name = PARENT.get(c["carrier"], c["carrier"])
+        assumed = c["carrier"] == "SkyWest" and code in SKYWEST_PARTNER
+        if assumed:
+            name = SKYWEST_PARTNER[code]
+        row = rows.setdefault(name, {"carrier": name, "passengers_k": 0, "share": 0})
+        row["passengers_k"] += c["passengers_k"]
+        row["share"] = round(row["share"] + c["share"], 2)
+        if name != c["carrier"]:
+            part = {"carrier": c["carrier"], "share": c["share"]}
+            if assumed:
+                part["assumed"] = True
+            row.setdefault("includes", []).append(part)
+    return sorted(rows.values(), key=lambda r: (r["carrier"] == "Other", -r["share"]))
+
+
 def add_share(airline, hub, carriers):
     """Attaches the airline's passenger share at this airport, where the source lists it."""
-    by_name = {c["carrier"]: c["share"] for c in carriers}
+    by_name = {c["carrier"]: c for c in carriers}
     if airline in by_name:
-        hub["share"] = by_name[airline]
+        hub["share"] = by_name[airline]["share"]
+        if "includes" in by_name[airline]:
+            hub["regional"] = by_name[airline]["includes"]
     elif "Other" in by_name:
         # Only the five largest carriers are listed, so an unlisted airline is smaller than the fifth.
-        hub["share_below"] = min(v for k, v in by_name.items() if k != "Other")
-    regionals = [name for name in OWNED_REGIONALS.get(airline, []) if name in by_name]
-    if regionals:
-        hub["regional"] = {"carriers": regionals, "share": round(sum(by_name[n] for n in regionals), 2)}
+        hub["share_below"] = min(c["share"] for c in by_name.values() if c["carrier"] != "Other")
 
 
 def main():
@@ -38,6 +67,7 @@ def main():
         airlines = json.load(f)
     with open(SHARES, encoding="utf-8") as f:
         shares = json.load(f)
+    shares["airports"] = {code: by_brand(rows, code) for code, rows in shares["airports"].items()}
 
     for airline in airlines:
         seen = set()
