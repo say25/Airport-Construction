@@ -19,7 +19,7 @@ OWNED_REGIONALS = {
 
 
 PARENT = {regional: airline for airline, names in OWNED_REGIONALS.items() for regional in names}
-PARENT["Mesa"] = "United"
+PARENT.update({"Mesa": "United", "GoJet": "United", "Commute": "United"})
 # SkyWest flies for several airlines and the source does not split it, so it is assigned to the
 # airline whose hub it feeds. Airports where no single partner dominates are left out on purpose.
 SKYWEST_PARTNER = {
