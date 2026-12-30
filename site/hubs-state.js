@@ -3,7 +3,10 @@ import * as Filters from "./filters.js";
 import { formatShare, getJson, isStacked } from "./shared.js";
 
 const saved = Filters.saved("hubs");
-const state = { airlines: new Set(), selected: null, pies: saved.pies === true, filtersOpen: saved.filtersOpen ?? !isStacked() };
+const state = {
+  airlines: new Set(), selected: null, pies: saved.pies === true, filtersOpen: saved.filtersOpen ?? !isStacked(),
+  closedAirlines: new Set(),
+};
 const airlines = [];   // [{ airline, code, note, hubs }]
 const airports = [];   // airports with at least one hub entry, each with entries: [{ code, airline, role, label, note }]
 const byCode = new Map();
@@ -45,7 +48,8 @@ async function load() {
   }
   const codes = airlines.map((airline) => airline.code);
   state.airlines = Filters.set(saved.airlines, codes, codes);
-  Filters.register("hubs", () => ({ airlines: [...state.airlines], pies: state.pies, filtersOpen: state.filtersOpen }));
+  state.closedAirlines = Filters.set(saved.closedAirlines, codes, codes);
+  Filters.register("hubs", () => ({ airlines: [...state.airlines], pies: state.pies, filtersOpen: state.filtersOpen, closedAirlines: [...state.closedAirlines] }));
 }
 
 export { state, airlines, airports, byCode, shares, load, getShownEntries, getShareText };

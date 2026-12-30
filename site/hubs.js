@@ -173,6 +173,12 @@ panel.addEventListener("click", (event) => {
   if (button.id === "hub-back") {
     return select(null);
   }
+  if (button.dataset.group) {
+    if (!state.closedAirlines.delete(button.dataset.group)) {
+      state.closedAirlines.add(button.dataset.group);
+    }
+    return renderPanel(true);
+  }
   if (button.id === "hub-all") {
     state.airlines = new Set(airlines.map((airline) => airline.code));
   } else if (button.id === "hub-none") {

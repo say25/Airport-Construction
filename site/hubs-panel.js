@@ -29,15 +29,20 @@ function renderHubChip(hub) {
 }
 
 function renderAirlineHubs(airline) {
+  const open = !state.closedAirlines.has(airline.code);
+  const hubs = `
+      ${airline.note ? `<p class="muted small">${escapeHtml(airline.note)}</p>` : ""}
+      <div class="chips">${airline.hubs.map(renderHubChip).join("")}</div>`;
   return `
     <div class="hub-airline">
       <div class="hub-airline-head">
-        ${renderAirlineBadge(airline)}
-        <b>${escapeHtml(airline.airline)}</b>
+        <button type="button" class="fold-legend" data-group="${escapeHtml(airline.code)}" aria-expanded="${open}">
+          ${renderAirlineBadge(airline)}
+          <b>${escapeHtml(airline.airline)}</b>
+        </button>
         <span class="muted num">${airline.hubs.length}</span>
       </div>
-      ${airline.note ? `<p class="muted small">${escapeHtml(airline.note)}</p>` : ""}
-      <div class="chips">${airline.hubs.map(renderHubChip).join("")}</div>
+      ${open ? hubs : ""}
     </div>`;
 }
 
