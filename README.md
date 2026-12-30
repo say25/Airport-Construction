@@ -38,7 +38,9 @@ separate projects.
   - `shared.js` — constants, formatters, and the airport data the construction views share
   - `filters.js` — keeps filter choices for the browser session
   - `basemap.js` — the map the three map views draw on: shapes, zoom, zoom buttons, and tooltip
-  - `map.js` — construction map and its airport panel
+  - `map.js` — construction map: marks, year slider, and selection
+  - `map-panel.js` — the construction map's side panel: overview lists and airport details
+  - `map-state.js` — the construction map's filters and the project calculations both use
   - `timeline.js` — construction timeline
   - `passengers.js` — passenger chart
   - `lounge-shared.js` — lounge data and the pieces the three lounge views share

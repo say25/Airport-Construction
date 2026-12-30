@@ -1,0 +1,76 @@
+/* global d3 */
+// Construction map state: the slider position and filters, and what they make of each airport's projects.
+import * as Filters from "./filters.js";
+import { LAST_YEAR, TODAY_YEAR, pax } from "./shared.js";
+
+// The slider runs past the last year into two extra stops.
+const POS_LATER = LAST_YEAR + 1;
+const POS_ALL = LAST_YEAR + 2;
+const TYPE_LABELS = { terminal: "Terminals", runway: "Runways and airfield", new_airport: "New airports", transit: "Transit links", other: "Other" };
+
+const saved = Filters.saved("construction");
+const state = {
+  year: TODAY_YEAR,   // year used for capacity figures
+  mode: "year",       // "year" | "later" | "all"
+  selected: null,
+  types: Filters.set(saved.types, Object.keys(TYPE_LABELS), Object.keys(TYPE_LABELS)),
+  onlyProjects: saved.onlyProjects === true,
+  list: typeof saved.list === "string" ? saved.list : "airports",
+};
+
+function typedProjects(airport) {
+  return (airport.projects || []).filter((project) => state.types.has(project.type in TYPE_LABELS ? project.type : "other"));
+}
+
+/** No construction start is scheduled within the slider's range. */
+function isUnscheduled(project) {
+  if (project.start_year != null) return project.start_year > LAST_YEAR;
+  return project.status === "planned";
+}
+
+/** In a year, a project shows only while it is being built: from its start year through its opening year. */
+function isVisible(project) {
+  if (state.mode === "all") return true;
+  if (state.mode === "later") return isUnscheduled(project);
+  const year = state.year;
+  if (project.open_year != null && project.open_year < year) return false;
+  if (project.start_year != null) return project.start_year <= year;
+  // No start year on record: unscheduled plans wait for the 2035+ stop; work already begun shows until it opens.
+  return project.status !== "planned" && project.open_year != null;
+}
+
+function projectsOf(airport) {
+  return typedProjects(airport).filter(isVisible);
+}
+
+function phaseOf(project) {
+  if (state.mode === "all") return project.status;
+  return state.mode === "later" ? "planned" : "construction";
+}
+
+const whenLabel = () => (state.mode === "all" ? "All" : state.mode === "later" ? LAST_YEAR + "+" : String(state.year));
+
+/** Designed capacity (million annual passengers) in a given year, or null when none is published. */
+function capacityAt(airport, year) {
+  if (airport.capFuture != null && airport.capFutureYear != null && year >= airport.capFutureYear) return airport.capFuture;
+  return airport.capNow;
+}
+
+function strainAt(airport, year) {
+  const capacity = capacityAt(airport, year);
+  return capacity ? pax(airport) / capacity : null;
+}
+
+/** Reported cost ($M) of the airport's individual projects at the current slider stop. */
+function spendOf(airport) {
+  return d3.sum(projectsOf(airport), (project) => (project.program ? 0 : project.cost_usd_m || 0));
+}
+
+function strainClass(strain) {
+  return strain >= 1 ? "strain-crit" : strain >= 0.85 ? "strain-warn" : "strain-ok";
+}
+
+export {
+  POS_LATER, POS_ALL, TYPE_LABELS, saved, state,
+  typedProjects, projectsOf, phaseOf, whenLabel, capacityAt, strainAt, spendOf, strainClass,
+};
