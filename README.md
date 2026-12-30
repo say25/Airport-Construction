@@ -40,7 +40,9 @@ separate projects.
   - `data/projects.json` — projects, start and opening years, costs, gate counts, and
     design-capacity figures per airport
   - `data/grants.json` — FAA Airport Terminal Program awards per airport
-  - `data/hubs.json` — hubs, main bases, and focus cities for nine airlines
+  - `data/hubs.json` — hubs, main bases, and focus cities for nine airlines, with each airline's
+    passenger share at the airport where known
+  - `data/shares.json` — the five largest carriers by passenger share at each hub airport
   - `data/lounges.json` — 426 lounges with provider, size, opening year, and status
   - `data/states-10m.json`, `data/countries-50m.json` — map shapes
 - `research/` — the curated research files that feed the data files. Add or correct entries here.

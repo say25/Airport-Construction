@@ -13,6 +13,7 @@ window.HubView = (function () {
   let airlines = [];   // [{ airline, code, note, hubs }]
   let airports = [];   // airports with at least one hub entry, each with entries: [{ code, airline, role, label, note }]
   let byCode = new Map();
+  let shares = { period: "", source: "", airports: {} };
   let geo = null;
   let zoomK = 1;
 
@@ -36,13 +37,22 @@ window.HubView = (function () {
   const shownAt = (a) => a.entries.filter((e) => state.airlines.has(e.code));
   const badgeHtml = (e) => `<span class="hub-badge${e.role === "hub" ? "" : " focus"}" style="--c:${COLORS[e.code]}">${esc(e.code)}</span>`;
 
+  const pct = (v) => v.toFixed(1) + "%";
+  /** The airline's share of the airport's passengers, as short text, or "" where the source has none. */
+  function shareText(e) {
+    if (e.share != null) return pct(e.share);
+    if (e.share_below != null) return "under " + pct(e.share_below);
+    return "";
+  }
+
   async function load() {
     const get = (f) => fetch("data/" + f).then((r) => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
-    const [list, hubs, us, world] = await Promise.all([
-      get("airports.json"), get("hubs.json"), get("states-10m.json"), get("countries-50m.json"),
+    const [list, hubs, shareData, us, world] = await Promise.all([
+      get("airports.json"), get("hubs.json"), get("shares.json"), get("states-10m.json"), get("countries-50m.json"),
     ]);
     const all = new Map(list.map((a) => [a.iata, { ...a, entries: [] }]));
     airlines = hubs;
+    shares = shareData;
     for (const al of airlines) {
       for (const h of al.hubs) {
         const a = all.get(h.iata);
@@ -161,7 +171,7 @@ window.HubView = (function () {
 
   function showTip(ev, d) {
     tooltip.innerHTML = `<strong>${esc(d.iata)} · ${esc(d.name)}</strong>
-      <span>${shownAt(d).map((e) => `${esc(e.airline)}: ${esc(e.label.toLowerCase())}`).join("<br>")}</span>`;
+      <span>${shownAt(d).map((e) => `${esc(e.airline)}: ${esc(e.label.toLowerCase())}${shareText(e) ? ` · ${shareText(e)} of passengers` : ""}`).join("<br>")}</span>`;
     tooltip.hidden = false;
     const wrap = svg.node().getBoundingClientRect();
     tooltip.style.left = Math.min(ev.clientX - wrap.left + 14, wrap.width - tooltip.offsetWidth - 8) + "px";
@@ -174,6 +184,7 @@ window.HubView = (function () {
     return `<div class="sources">
       <p><b>Hubs:</b> a curated list from each airline's own description of its network, as of 2026. Airlines add and drop hubs, so treat it as a snapshot.</p>
       <p><b>Terms:</b> a filled badge is a hub or main base; an outlined badge is a secondary focus city. Southwest and JetBlue do not use the word hub, so operating bases (Southwest, Frontier, Allegiant) and JetBlue's focus cities are shown as hubs.</p>
+      <p><b>Passenger share:</b> each carrier's share of the airport's passengers on US flights, ${esc(shares.period)}, from the Bureau of Transportation Statistics. It lists the five largest carriers at each airport and counts regional partners separately, so an airline's full share is often higher.</p>
       <p><b>Not covered:</b> Spirit, Sun Country, Breeze, Avelo and regional carriers.</p>
     </div>`;
   }
@@ -186,7 +197,7 @@ window.HubView = (function () {
         <div class="hub-airline-head">${badgeHtml({ code: al.code, role: "hub" })}<b>${esc(al.airline)}</b><span class="muted num">${al.hubs.length}</span></div>
         ${al.note ? `<p class="muted small">${esc(al.note)}</p>` : ""}
         <div class="chips">${al.hubs.map((h) =>
-          `<button type="button" class="chip${h.role === "hub" ? "" : " dashed"}" data-code="${esc(h.iata)}" title="${esc(h.label)}">${esc(h.iata)}</button>`).join("")}</div>
+          `<button type="button" class="chip${h.role === "hub" ? "" : " dashed"}" data-code="${esc(h.iata)}" title="${esc(h.label)}">${esc(h.iata)}${h.share != null ? ` <span class="hub-share">${Math.round(h.share)}%</span>` : ""}</button>`).join("")}</div>
       </div>`).join("");
     return `
       <h2>Airline hubs</h2>
@@ -205,6 +216,19 @@ window.HubView = (function () {
       ${sourcesHtml()}`;
   }
 
+  function carriersHtml(a) {
+    const rows = shares.airports[a.iata];
+    if (!rows) return "";
+    const top = Math.max(...rows.map((r) => r.share));
+    const color = (name) => { const al = airlines.find((x) => x.airline === name); return al ? COLORS[al.code] : "var(--muted)"; };
+    return `<h3>Passenger share by carrier</h3>
+      <div class="hub-shares">${rows.map((r) => `
+        <span class="name">${esc(r.carrier)}</span>
+        <span class="bar"><i style="width:${(r.share / top * 100).toFixed(1)}%;background:${color(r.carrier)}"></i></span>
+        <span class="num">${pct(r.share)}</span>`).join("")}</div>
+      <p class="muted small">${esc(shares.period)}. Carriers are listed as they operate, so regional partners appear under their own names.</p>`;
+  }
+
   function detailHtml(a) {
     const list = shownAt(a);
     const hidden = a.entries.length - list.length;
@@ -221,10 +245,12 @@ window.HubView = (function () {
       <h3>Airlines</h3>
       ${list.map((e) => `<article class="project">
         <div class="project-head"><h4>${badgeHtml(e)} ${esc(e.airline)}</h4><span class="pill">${esc(e.label)}</span></div>
+        ${shareText(e) ? `<div class="facts"><span>Passenger share <b>${shareText(e)}</b></span>${e.regional ? `<span>plus <b>${pct(e.regional.share)}</b> on ${esc(e.regional.carriers.join(", "))}</span>` : ""}</div>` : ""}
         ${e.note ? `<p>${esc(e.note)}</p>` : ""}
       </article>`).join("") || `<p class="muted">No selected airline has a hub here.</p>`}
       ${hidden ? `<p class="muted small">${hidden} other airline${hidden > 1 ? "s are" : " is"} hidden by the airline filter.</p>` : ""}
       ${a.offMap ? `<p class="muted small">This airport is outside the area the map covers.</p>` : ""}
+      ${carriersHtml(a)}
       ${sourcesHtml()}`;
   }
 
