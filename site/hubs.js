@@ -9,7 +9,10 @@ window.HubView = (function () {
   const BADGE = { width: 20, height: 13, gap: 2 };
 
   const PIE_RADIUS = 13;
-  const state = { airlines: new Set(), selected: null, pies: false };
+  const { Filters } = window;
+  const saved = Filters.saved("hubs");
+  const state = { airlines: new Set(), selected: null, pies: saved.pies === true };
+  document.getElementById("hub-pies").checked = state.pies;
   let ready = null;
   let airlines = [];   // [{ airline, code, note, hubs }]
   let airports = [];   // airports with at least one hub entry, each with entries: [{ code, airline, role, label, note }]
@@ -64,7 +67,9 @@ window.HubView = (function () {
     // The projection is centered on the contiguous US, so an airport across the date line (Guam) is listed but not drawn.
     for (const airport of airports) airport.offMap = airport.lon > 0;
     byCode = new Map(airports.map((airport) => [airport.iata, airport]));
-    state.airlines = new Set(airlines.map((airline) => airline.code));
+    const codes = airlines.map((airline) => airline.code);
+    state.airlines = Filters.set(saved.airlines, codes, codes);
+    Filters.register("hubs", () => ({ airlines: [...state.airlines], pies: state.pies }));
 
     geo = {
       countries: topojson.feature(world, world.objects.countries).features.filter((feature) => {

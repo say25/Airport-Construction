@@ -10,6 +10,8 @@ window.LoungeView = (function () {
   const GROUPS = [["card", "Card issuers"], ["airline", "Airlines"], ["other", "Other operators"]];
   const ORDER = ["Amex", "Chase", "Capital One", "United", "American", "Delta", "Alaska", "Southwest", "JetBlue", "Hawaiian"];
 
+  const { Filters } = window;
+  const saved = Filters.saved("lounges");
   const state = { pos: TODAY_YEAR, providers: new Set(), selected: null };
   let ready = null;
   let airports = [];      // airports that have at least one lounge on record
@@ -26,9 +28,8 @@ window.LoungeView = (function () {
   const tooltip = document.getElementById("lounge-tooltip");
   const panel = document.getElementById("lounge-panel");
   const slider = document.getElementById("lounge-year");
-  slider.value = TODAY_YEAR;
-  slider.setAttribute("aria-valuetext", TODAY_YEAR);
-  document.getElementById("lounge-year-out").textContent = TODAY_YEAR;
+  slider.value = Number.isInteger(saved.pos) ? saved.pos : TODAY_YEAR;
+  state.pos = +slider.value;
   const projection = d3.geoConicEqualArea().parallels([29.5, 45.5]).rotate([98, 0]).center([0, 38]);
   const path = d3.geoPath(projection);
   const radius = d3.scaleSqrt().domain([0, 150000]).range([5, 30]).clamp(true);
@@ -47,6 +48,8 @@ window.LoungeView = (function () {
   const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const isAll = () => state.pos === POS_ALL;
   const whenLabel = () => (isAll() ? "All" : String(state.pos));
+  document.getElementById("lounge-year-out").textContent = whenLabel();
+  slider.setAttribute("aria-valuetext", whenLabel());
 
   /** The year a lounge counts from. Announced lounges whose date has slipped past count from next year. */
   function yearOf(lounge) {
@@ -86,8 +89,13 @@ window.LoungeView = (function () {
     byCode = new Map(airports.map((airport) => [airport.iata, airport]));
     const rank = (name) => { const index = ORDER.indexOf(name); return index < 0 ? ORDER.length : index; };
     providers = [...counts.values()].sort((left, right) => rank(left.name) - rank(right.name) || right.count - left.count);
-    state.providers = new Set(providers.map((provider) => provider.name));
-    shown = new Set(state.providers);
+    const names = providers.map((provider) => provider.name);
+    state.providers = Filters.set(saved.providers, names, names);
+    shown = Filters.set(saved.shown, names, names);
+    Filters.register("lounges", () => ({
+      pos: state.pos, providers: [...state.providers], shown: [...shown],
+      group: timeline.group, sort: grid.sort, status: [...grid.status],
+    }));
 
     geo = {
       countries: topojson.feature(world, world.objects.countries).features.filter((feature) => {
@@ -303,7 +311,7 @@ window.LoungeView = (function () {
   // ---------- timeline ----------
 
   const TL_FIRST = 2013;
-  const timeline = { group: "provider", focus: null };
+  const timeline = { group: Filters.pick(saved.group, ["provider", "airport"], "provider"), focus: null };
   // Providers shown in the timeline and the airport grid; the two views share one selection.
   let shown = new Set();
   const tlRows = document.getElementById("ltl-rows");
@@ -427,7 +435,11 @@ window.LoungeView = (function () {
 
   // The airport header steps through these in order; "none" keeps the data order, busiest airport first.
   const AIRPORT_SORTS = ["none", "code", "code-desc", "count"];
-  const grid = { sort: "none", status: new Set(["open", "planned"]), focus: null };
+  const grid = {
+    sort: typeof saved.sort === "string" ? saved.sort : "none",
+    status: Filters.set(saved.status, ["open", "planned"], ["open", "planned"]),
+    focus: null,
+  };
   const gridRows = document.getElementById("lgr-rows");
   let gridItems = [];
 

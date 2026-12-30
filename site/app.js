@@ -1,4 +1,29 @@
 /* global d3, topojson */
+// Filter choices last for the browser session. Each view registers a snapshot of its own filters;
+// a view whose data has not loaded yet returns null and keeps what was saved before.
+window.Filters = (function () {
+  "use strict";
+  const KEY = "airport-filters";
+  const snapshots = {};
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch { /* storage blocked */ }
+
+  function save() {
+    for (const [name, snapshot] of Object.entries(snapshots)) saved[name] = snapshot() ?? saved[name];
+    try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* storage blocked */ }
+  }
+  // View handlers run on the elements themselves, so by the time an event reaches the document the state is current.
+  for (const type of ["click", "change", "input"]) document.addEventListener(type, save);
+
+  return {
+    saved: (name) => saved[name] || {},
+    register: (name, snapshot) => { snapshots[name] = snapshot; },
+    /** A saved list as a Set, keeping only values that still exist; the fallback when nothing was saved. */
+    set: (list, known, fallback) => (Array.isArray(list) ? new Set(list.filter((value) => known.includes(value))) : new Set(fallback)),
+    pick: (value, options, fallback) => (options.includes(value) ? value : fallback),
+  };
+})();
+
 (function () {
   "use strict";
 
@@ -14,17 +39,20 @@
   const STATUS_LABELS = { completed: "Open", construction: "Under construction", planned: "Planned" };
   const HUB_LABELS = { L: "Large hub", M: "Medium hub", S: "Small hub", N: "Nonhub", CS: "Commercial service" };
 
+  const { Filters } = window;
+  const saved = Filters.saved("construction");
+  const TL_STATUSES = ["completed", "construction", "planned"];
   const state = {
     year: TODAY_YEAR,   // year used for capacity figures
     mode: "year",       // "year" | "later" | "all"
     selected: null,
-    types: new Set(Object.keys(TYPE_LABELS)),
-    onlyProjects: false,
-    list: "airports",
-    hub: "all",
-    scale: "linear",
-    tlSort: "start",
-    tlStatus: new Set(["completed", "construction", "planned"]),
+    types: Filters.set(saved.types, Object.keys(TYPE_LABELS), Object.keys(TYPE_LABELS)),
+    onlyProjects: saved.onlyProjects === true,
+    list: typeof saved.list === "string" ? saved.list : "airports",
+    hub: typeof saved.hub === "string" ? saved.hub : "all",
+    scale: typeof saved.scale === "string" ? saved.scale : "linear",
+    tlSort: typeof saved.tlSort === "string" ? saved.tlSort : "start",
+    tlStatus: Filters.set(saved.tlStatus, TL_STATUSES, TL_STATUSES),
     tlFocus: null,
     chartFocus: null,
     view: "map",
@@ -513,16 +541,22 @@
   });
 
   const yearInput = document.getElementById("year");
-  yearInput.value = TODAY_YEAR;
-  yearInput.setAttribute("aria-valuetext", TODAY_YEAR);
-  document.getElementById("year-out").textContent = TODAY_YEAR;
-  yearInput.addEventListener("input", () => {
+  function readYear() {
     const pos = +yearInput.value;
     state.mode = pos === POS_ALL ? "all" : pos === POS_LATER ? "later" : "year";
     // Capacity figures need a real year: the last one for 2035+, today for All.
     state.year = state.mode === "all" ? TODAY_YEAR : Math.min(pos, LAST_YEAR);
     document.getElementById("year-out").textContent = whenLabel();
     yearInput.setAttribute("aria-valuetext", whenLabel());
+  }
+  yearInput.value = Number.isInteger(saved.pos) ? saved.pos : TODAY_YEAR;
+  readYear();
+  Filters.register("construction", () => ({
+    pos: +yearInput.value, types: [...state.types], onlyProjects: state.onlyProjects, list: state.list,
+    hub: state.hub, scale: state.scale, tlSort: state.tlSort, tlStatus: [...state.tlStatus],
+  }));
+  yearInput.addEventListener("input", () => {
+    readYear();
     const top = panel.scrollTop;
     renderPanel();
     panel.scrollTop = top;
